@@ -196,6 +196,8 @@ def main() -> None:
     for pid, cid in pairs.items():
         p = places.pop(pid)
         p["id"] = cid
+        p["reg_name"] = p["name"]                 # 인허가 상호(검색 보조용)
+        p["name"] = by_cid[cid]["name"]           # 화면·맛 근거 표는 조사 이름 기준
         places[cid] = p
     for c in curated:
         if c["id"] not in places:

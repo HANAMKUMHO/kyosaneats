@@ -773,7 +773,7 @@ function renderFilters() {
 
 function filtered() {
   const m = MODES.find(x => x.id === S.mode);
-  const q = S.q.trim().toLowerCase();
+  const q = S.q.replace(/\s+/g, "").toLowerCase();   // 띄어쓰기 무시 ('몽촌토성보리밥' = '몽촌토성 보리밥')
   let list = S.data.restaurants.filter(r => {
     if (m.key && (r.tpo[m.key] || 0) < 50) return false;
     if (m.party && (!r.party || /식사 위주|단체석·홀/.test(r.party[m.party].cut || ""))) return false;
@@ -789,7 +789,7 @@ function filtered() {
     if (S.opts.has("graded") && !(eff(r).grade >= 1)) return false;
     if (S.opts.has("unvisited") && S.visited.has(r.id)) return false;
     if (q) {
-      const hay = [r.name, r.category.main, r.category.sub, ...(r.facts.keywords || []), ...r.menu.map(x => x.name)].join(" ").toLowerCase();
+      const hay = [r.name, r.reg_name, r.category.main, r.category.sub, ...(r.facts.keywords || []), ...r.menu.map(x => x.name)].join("|").replace(/\s+/g, "").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -931,7 +931,7 @@ function drawDetail() {
     <button class="close cut-s cutb" data-act="close">닫기</button>
     <h2>${esc(r.name)}</h2>
     <div class="sub">${esc(r.category.main)}${r.category.sub ? " · " + esc(r.category.sub) : ""} · ${esc(zoneLabel(r.access.zone))} · 차량 ${Math.round(r.access.drive_min)}분${r.access.drive_src === "est" ? "(추정)" : ""}${misaWalk(r) <= 25 ? ` · ${MISA.label} 도보 ${misaWalk(r)}분` : ""}</div>
-    <div class="sub">${esc(r.address)}${r.geo && r.geo.approx ? ' <span class="tag">위치 대략 · 거리 오차 있음</span>' : ""}</div>
+    <div class="sub">${esc(r.address)}${r.reg_name ? ` · 등록 상호 ${esc(r.reg_name)}` : ""}${r.geo && r.geo.approx ? ' <span class="tag">위치 대략 · 거리 오차 있음</span>' : ""}</div>
     <div class="acts">
       <a class="act cut-s" href="${esc(kakaoUrl(r))}" target="_blank" rel="noopener">카카오맵</a>
       <a class="act cut-s" href="${esc(naverUrl(r))}" target="_blank" rel="noopener">네이버 지도</a>

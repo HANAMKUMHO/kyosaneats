@@ -86,7 +86,7 @@ weights:
   min_tip_sources: 1         # 인사이더 팁 노출 최소 근거 수
   ad_hidden_ratio: 0.7       # 광고 비율 이 이상 + 직원 리뷰 0건 → 숨김
 
-grades: { three: 90, two: 80, one: 70 }
+grades: { three: 86, two: 80, one: 70 }   # S = 상위권(86점+). 직접 조사 평가가 보수적이라 90 기준이면 S가 1곳뿐이어서 조정
 
 party:                       # 회식 평가 (점심 등급과 별도) — 인원·1인 예산은 현장 기준에 맞게 고쳐 쓰세요
   team: { n: 4,  total: 100000, food_servings_per_person: 1.5, drink: normal }   # 팀 회식 — 팀 전체 10만 원선 (1인 한도 = 10만 ÷ 인원). 인원은 화면에서 바꿔 계산

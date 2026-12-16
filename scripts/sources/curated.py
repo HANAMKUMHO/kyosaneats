@@ -75,34 +75,85 @@ def _road_no(addr: str) -> str | None:
     return f"{m.group(1)}{m.group(2)}" if m else None
 
 
+GENERIC = re.compile(r"주식회사|\(주\)|하남미사|하남|미사역|미사리|미사|검단산|본점|직영점|[0-9]*호점|식당|\([^)]*\)|[^가-힣A-Za-z0-9]")
+
+
+def _stem(name: str) -> str:
+    """짝짓기용 상호 핵심: 지역명·본점·괄호·기호를 뺀 글자."""
+    return GENERIC.sub("", core_name(name)) or core_name(name)
+
+
+def _variants(name: str) -> list[str]:
+    """괄호 안 이름도 후보로 ('OSTERIA 308(오스테리아308)' → 오스테리아308)."""
+    return [name] + re.findall(r"\(([^)]+)\)", str(name or ""))
+
+
+def _branch(name: str) -> str:
+    """지점명 핵심: 괄호 속 '…점' 또는 마지막 낱말 '…점'에서 하남·직영·역·점을 뺀 글자 ('하남점' → '', '본점' → '본')."""
+    n = str(name or "").strip()
+    m = re.search(r"\(([^)]*점)\)\s*$", n) or re.search(r"(?:^|\s)(\S+점)$", n)
+    if not m:
+        return ""
+    return re.sub(r"하남|직영|역|점|\s", "", m.group(1))
+
+
+def branch_conflict(a: str, b: str) -> bool:
+    """둘 다 지점명이 있는데 서로 다르면 다른 가게 (예: 본점 ↔ 풍산직영점). 한쪽이 '하남점'처럼 비면 같은 가게로 본다."""
+    x, y = _branch(a), _branch(b)
+    return bool(x and y and x != y)
+
+
+def name_sim(a: str, b: str) -> float:
+    """두 상호의 닮은 정도(0~1). 괄호 안 이름까지 비교해 가장 높은 값."""
+    return max(_sim1(x, y) for x in _variants(a) for y in _variants(b))
+
+
+def _sim1(a: str, b: str) -> float:
+    """가장 긴 공통 글자열 ÷ 짧은 쪽 길이. 한 글자 겹침은 0."""
+    x, y = _stem(a), _stem(b)
+    if not x or not y:
+        return 0.0
+    if x == y:
+        return 1.0
+    short, long_ = (x, y) if len(x) <= len(y) else (y, x)
+    best = 0
+    for i in range(len(short)):
+        for k in range(len(short), i + best, -1):
+            if short[i:k] in long_:
+                best = max(best, k - i)
+                break
+    return best / len(short) if best >= 2 else 0.0
+
+
 def match(places: dict[str, dict], curated: list[dict], max_m: int = 1500) -> dict[str, str]:
     """공공데이터 식당 ↔ 조사 식당 짝짓기. 반환: 공공데이터 id → 조사 id
-    1순위: 도로명+건물번호가 같고 상호 핵심어가 겹침 (거리 무관)
-    2순위: 상호 핵심어 일치 + 거리 (조사 좌표가 대략적일수록 허용 거리 확대)
-    짝이 지어지면 화면 좌표는 공공데이터(인허가) 좌표를 쓴다."""
-    by_name: dict[str, list[dict]] = {}
+    후보: 같은 도로명+건물번호이거나, 조사 좌표에서 허용 거리 안.
+    조건: 상호 핵심(지역명·지점명 뺀 글자)이 짧은 쪽의 70% 이상 겹쳐야 함 — '수'·'하남' 같은 우연한 겹침 제외.
+    여러 조사 식당이 한 곳을 노리면 닮은 정도·거리가 가장 좋은 짝부터 확정한다.
+    짝이 지어지면 화면 좌표는 공공데이터(인허가) 좌표를 쓰고, 이름은 조사 이름을 그대로 쓴다."""
     by_addr: dict[str, list[dict]] = {}
     for p in places.values():
-        by_name.setdefault(core_name(p["name"]), []).append(p)
         rn = _road_no(p.get("address"))
         if rn:
             by_addr.setdefault(rn, []).append(p)
-    out: dict[str, str] = {}
+    cands = []
     for c in curated:
-        key = core_name(c["name"])
         rn = _road_no(c.get("address"))
-        hit = None
-        if rn:
-            hit = next((p for p in by_addr.get(rn, []) if p["id"] not in out
-                        and (key in core_name(p["name"]) or core_name(p["name"]) in key or key[:2] == core_name(p["name"])[:2])), None)
-        if hit is None:
-            cands = by_name.get(key) or [p for k, ps in by_name.items() if len(key) >= 3 and (key in k or k in key) for p in ps]
-            best = min(cands, key=lambda p: haversine_m(p["geo"]["lat"], p["geo"]["lng"], c["geo"]["lat"], c["geo"]["lng"]),
-                       default=None)
-            lim = RADIUS_BY_SRC.get((c.get("geo") or {}).get("src"), max_m)
-            if best and best["id"] not in out and \
-                    haversine_m(best["geo"]["lat"], best["geo"]["lng"], c["geo"]["lat"], c["geo"]["lng"]) <= lim:
-                hit = best
-        if hit:
-            out[hit["id"]] = c["id"]
+        lim = RADIUS_BY_SRC.get((c.get("geo") or {}).get("src"), max_m)
+        same_addr = {p["id"] for p in by_addr.get(rn, [])} if rn else set()
+        for p in places.values():
+            sim = name_sim(c["name"], p["name"])
+            if sim < 0.7:
+                continue
+            d = haversine_m(p["geo"]["lat"], p["geo"]["lng"], c["geo"]["lat"], c["geo"]["lng"])
+            if p["id"] not in same_addr and (d > lim or branch_conflict(c["name"], p["name"])):
+                continue
+            cands.append((sim + (0.3 if p["id"] in same_addr else 0), -d, p["id"], c["id"]))
+    out: dict[str, str] = {}
+    used: set[str] = set()
+    for _, _, pid, cid in sorted(cands, reverse=True):
+        if pid in out or cid in used:
+            continue
+        out[pid] = cid
+        used.add(cid)
     return out

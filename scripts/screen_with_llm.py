@@ -375,7 +375,7 @@ def main() -> None:
             continue
         tips_min = cfg["weights"]["min_tip_sources"]
         items.append({
-            "id": p["id"], "name": p["name"], "category": {"main": p["category"]["main"], "sub": p["category"]["sub"]},
+            "id": p["id"], "name": p["name"], "reg_name": p.get("reg_name") if p.get("reg_name") != p["name"] else None, "category": {"main": p["category"]["main"], "sub": p["category"]["sub"]},
             "address": p["address"], "geo": p["geo"],
             "links": {"kakao": p["links"].get("kakao", ""), "google_place_id": None,
                       "naver_search": "https://map.naver.com/p/search/" + urllib.parse.quote(place_query(p["name"]))},

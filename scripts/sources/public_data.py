@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import re
+import urllib.parse
 
 from pyproj import Transformer
 
@@ -132,7 +133,7 @@ class PublicRestaurants:
     def __init__(self, service_key: str, http: Http, cfg: dict):
         if not service_key:
             raise SystemExit("DATA_GO_KR_KEY(공공데이터포털 인증키)가 없습니다.")
-        self.key = service_key
+        self.key = urllib.parse.unquote(str(service_key))   # Encoding 형태(%2B 등)로 넣어도 동작
         self.http = http
         self.pd = cfg["public_data"]
 
