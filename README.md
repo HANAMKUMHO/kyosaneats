@@ -8,6 +8,6 @@
 | 2 | 직원 리뷰 백엔드 `gas/` (Apps Script) | 완료 · 운영 보류 |
 | 3 | 자동 수집·채점 `scripts/`, 워크플로 `.github/workflows/update-guide.yml`, 실행 가이드 `docs/RUN_GUIDE.md` | 완료 |
 | 4 | 웹앱 `index.html` · 홈 화면 설치(`manifest.webmanifest`·`sw.js`) · 내장 샘플 데이터 | 완료 |
-| 1차판 | 직접 조사 193곳(후기 2건 이상·메뉴 가격 확인된 곳만 채택) `config/curated.yml` → 암호화 데이터 `data/` 포함 (S 4 · A 49 · B 96 · C 44, S는 86점 이상 + 맛 근거 필요), 미사역 기준 보기 | 완료 |
+| 1차판 | 직접 조사 193곳(후기 2건 이상·메뉴 가격 확인된 곳만 채택) `config/curated.yml` → 암호화 데이터 `data/` 포함 (S 4 · A 66 · B 80 · C 43, S는 86점 이상 + 맛 근거 필요. 주차 확인 158곳), 미사역 기준 보기 | 완료 |
 
 시작하기: `docs/RUN_GUIDE.md`

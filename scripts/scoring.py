@@ -18,7 +18,7 @@ def _ts_table() -> dict:
         _TS_TABLE = _ts.load()
     return _TS_TABLE
 
-PARKING_PTS = {"전용무료": 12, "전용유료": 9, "공영": 8, "노상": 5, "없음": 1, "미확인": 6}
+PARKING_PTS = {"전용무료": 12, "건물": 10, "전용유료": 9, "공영": 8, "노상": 5, "없음": 1, "미확인": 6}
 PENALTY_CODES = {"SLOW_SERVING", "PARKING_STRICT", "RUDE"}
 FLAG_LABELS = {
     "PORTION_DOWN": "최근 양 줄어듦", "OWNER_CHANGED": "사장님 변경", "PRICE_UP": "최근 가격 인상",

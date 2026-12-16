@@ -208,8 +208,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 넓음
   hours:
     lunch_open: null
     break_time: null
@@ -281,8 +282,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 공영
     peak: null
+    note: 덕풍시장 공영주차장 이용(유료)
   hours:
     lunch_open: null
     break_time: null
@@ -365,8 +367,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -977,8 +980,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 공간 넓음
   hours:
     lunch_open: null
     break_time: null
@@ -1109,8 +1113,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 가능(매장 주차장)
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -1192,8 +1197,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 넓음
   hours:
     lunch_open: null
     break_time: null
@@ -1259,8 +1265,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -1328,8 +1335,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -1487,8 +1495,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 가게 앞 주차
   hours:
     lunch_open: null
     break_time: null
@@ -1558,8 +1567,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 주차
   hours:
     lunch_open: null
     break_time: null
@@ -1626,8 +1636,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 무료주차
   hours:
     lunch_open: '11:30'
     break_time: '15:00'
@@ -1706,8 +1717,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -1767,8 +1779,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 전용 주차장(식사 후 주차 등록)
   hours:
     lunch_open: null
     break_time: null
@@ -1858,8 +1871,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
-    peak: null
+    type: 전용무료
+    peak: 4
+    note: 무료주차 2대 정도(협소)
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -1937,8 +1951,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 전용 주차장 20대 이상
   hours:
     lunch_open: null
     break_time: null
@@ -2489,8 +2504,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -2571,8 +2587,9 @@ places:
     serves: 1
     kind: alcohol
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 옆 전용주차장 약 7대
   hours:
     lunch_open: null
     break_time: null
@@ -2629,8 +2646,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 덕풍프라자 주차장 무료
   hours:
     lunch_open: null
     break_time: null
@@ -2702,8 +2720,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 없음
     peak: null
+    note: 전용 주차 없음
   hours:
     lunch_open: null
     break_time: null
@@ -2780,8 +2799,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 홈플러스 건물 주차장(등록 시 무료)
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -2988,8 +3008,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 가능 표시(규모 미확인)
   hours:
     lunch_open: null
     break_time: null
@@ -3114,8 +3135,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 5~6대 + 뒤편 주차장
   hours:
     lunch_open: null
     break_time: null
@@ -3187,8 +3209,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차장 넓음
   hours:
     lunch_open: null
     break_time: null
@@ -3258,8 +3281,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 자체 주차장 넓음
   hours:
     lunch_open: '10:00'
     break_time: null
@@ -3326,8 +3350,9 @@ places:
     serves: 2
     kind: rice
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 전용 야외 주차장
   hours:
     lunch_open: null
     break_time: null
@@ -3414,8 +3439,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 지하주차장
   hours:
     lunch_open: 09:00
     break_time: null
@@ -3635,8 +3661,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 4~5대
   hours:
     lunch_open: null
     break_time: null
@@ -3753,8 +3780,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 소수(무료주차)
   hours:
     lunch_open: null
     break_time: null
@@ -3821,8 +3849,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 주차
   hours:
     lunch_open: null
     break_time: null
@@ -3884,8 +3913,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 없음
     peak: null
+    note: 주차 공간 없음
   hours:
     lunch_open: '13:00'
     break_time: null
@@ -3963,8 +3993,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 내 주차 1시간 무료(도로변 가능)
   hours:
     lunch_open: '11:00'
     break_time: 15:30-17:00
@@ -4314,8 +4345,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 무료주차(다이닝코드 편의시설)
   hours:
     lunch_open: null
     break_time: null
@@ -4397,8 +4429,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 내 주차, 나갈 때 등록
   hours:
     lunch_open: '11:30'
     break_time: '15:00'
@@ -4532,8 +4565,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
-    peak: null
+    type: 노상
+    peak: 4
+    note: 가게 앞 2자리, 주변 주차 어려움
   hours:
     lunch_open: null
     break_time: null
@@ -4597,8 +4631,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 상가 지하주차장, 레이크더타워 2시간 30분 지원
   hours:
     lunch_open: null
     break_time: null
@@ -4724,8 +4759,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 지하주차장 무료
   hours:
     lunch_open: 00:00
     break_time: null
@@ -4883,8 +4919,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 주차 1시간 30분 무료
   hours:
     lunch_open: '10:30'
     break_time: null
@@ -5167,8 +5204,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 상가 건물 주차 가능
   hours:
     lunch_open: null
     break_time: null
@@ -5227,8 +5265,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 미타워 건물 주차장(결제 시 등록)
   hours:
     lunch_open: null
     break_time: null
@@ -5434,8 +5473,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 공간 보유
   hours:
     lunch_open: null
     break_time: null
@@ -5577,8 +5617,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -5906,8 +5947,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 뒤 주차장(Gate D)
   hours:
     lunch_open: '11:30'
     break_time: null
@@ -5994,8 +6036,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 주차
   hours:
     lunch_open: '11:00'
     break_time: '15:00'
@@ -6046,8 +6089,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -6129,8 +6173,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: '11:30'
     break_time: '15:30'
@@ -6272,8 +6317,9 @@ places:
     serves: 1
     kind: rice
   parking:
-    type: 미확인
+    type: 노상
     peak: null
+    note: 가게 옆 길가 주차
   hours:
     lunch_open: '11:00'
     break_time: 15:00-17:00
@@ -6352,8 +6398,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 미타워 주차장 2시간 지원
   hours:
     lunch_open: '11:00'
     break_time: '15:00'
@@ -6420,8 +6467,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 지하주차장 무료
   hours:
     lunch_open: null
     break_time: null
@@ -6489,8 +6537,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 미타워 건물 주차장(결제 시 등록)
   hours:
     lunch_open: null
     break_time: null
@@ -6600,8 +6649,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 공영
     peak: null
+    note: 신장시장 안, 공영주차장 이용
   hours:
     lunch_open: null
     break_time: null
@@ -6668,8 +6718,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 매장 건물 주차장(무료 등록)
   hours:
     lunch_open: null
     break_time: null
@@ -6746,8 +6797,9 @@ places:
     serves: 3
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 내 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -6828,8 +6880,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 매장 앞 주차(만차 시 길가)
   hours:
     lunch_open: '11:30'
     break_time: '15:00'
@@ -6897,8 +6950,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 리뷰 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -7287,8 +7341,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 지하주차장
   hours:
     lunch_open: null
     break_time: null
@@ -7341,8 +7396,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 롯데캐슬스타 건물 지하주차장
   hours:
     lunch_open: null
     break_time: null
@@ -7413,8 +7469,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 상가 건물 주차 무료
   hours:
     lunch_open: null
     break_time: null
@@ -7476,8 +7533,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 상가 건물 주차장
   hours:
     lunch_open: null
     break_time: null
@@ -7557,8 +7615,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -7633,8 +7692,9 @@ places:
     serves: 1
     kind: rice
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: '12:00'
     break_time: null
@@ -7706,8 +7766,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차장
   hours:
     lunch_open: null
     break_time: null
@@ -7811,8 +7872,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -7899,8 +7961,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 지하주차장 넓음
   hours:
     lunch_open: null
     break_time: null
@@ -7968,8 +8031,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 주차 넉넉
   hours:
     lunch_open: null
     break_time: null
@@ -8358,8 +8422,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 공영
     peak: null
+    note: 덕풍시장 공영주차장 이용(유료)
   hours:
     lunch_open: null
     break_time: null
@@ -8406,8 +8471,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 공영
     peak: null
+    note: 덕풍시장 공영주차장 이용(유료)
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -8550,8 +8616,9 @@ places:
     serves: 4
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -8617,8 +8684,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 무료주차·발렛
   hours:
     lunch_open: null
     break_time: null
@@ -8890,8 +8958,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -9025,8 +9094,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 파라곤스퀘어 건물 주차 2시간 무료
   hours:
     lunch_open: '11:00'
     break_time: '15:00'
@@ -9091,8 +9161,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 무료 발렛, 최초 3시간 무료
   hours:
     lunch_open: null
     break_time: null
@@ -9140,8 +9211,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -9307,8 +9379,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 효성해링턴타워 상가 전용 라인 무료 지원
   hours:
     lunch_open: null
     break_time: null
@@ -9446,8 +9519,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 주차
   hours:
     lunch_open: null
     break_time: null
@@ -9578,8 +9652,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 다이닝코드 태그 무료주차
   hours:
     lunch_open: null
     break_time: null
@@ -9697,8 +9772,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 건물 내 1시간 무료
   hours:
     lunch_open: '10:00'
     break_time: '14:00'
@@ -9949,8 +10025,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 노상
     peak: null
+    note: 매장 근처·건물 뒤 주변 주차
   hours:
     lunch_open: null
     break_time: null
@@ -10127,8 +10204,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 미타워 건물 주차장(결제 시 등록)
   hours:
     lunch_open: null
     break_time: null
@@ -10189,8 +10267,9 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
-    peak: null
+    type: 전용무료
+    peak: 4
+    note: 가게 뒤 1~2대(협소)
   hours:
     lunch_open: '14:00'
     break_time: null

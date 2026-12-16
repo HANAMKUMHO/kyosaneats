@@ -51,6 +51,7 @@ def assessment(c: dict, web: list[dict]) -> dict:
         "prices": [],                                  # 메뉴는 seed 로 반영 (merge_menu 에서 웹보다 우선)
         "parking": {"type": pk.get("type") or "미확인", "peak_difficulty": pk.get("peak"),
                     "suv_ok": True if pk.get("type") == "전용무료" and (pk.get("peak") or 3) <= 2 else None,
+                    "note": pk.get("note"),
                     "src_ids": good[:1] if known else []},
         "taste": {"revisit": ev.get("revisit", 9), "side_soup": ev.get("side_soup", 6),
                   "no_decline": ev.get("no_decline", 5), "src_ids": good},

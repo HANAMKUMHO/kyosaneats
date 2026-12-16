@@ -32,7 +32,7 @@ from crypto_util import encrypt_json
 from state import load_state, save_state
 
 API = "https://api.anthropic.com/v1"
-PARKING_TYPES = ["전용무료", "전용유료", "공영", "노상", "없음", "미확인"]
+PARKING_TYPES = ["전용무료", "건물", "전용유료", "공영", "노상", "없음", "미확인"]
 UNITS = ["1인", "2인", "3인", "4인", "소", "중", "대", "병", "기타"]
 KINDS = ["main", "side", "rice", "drink", "alcohol"]
 FLAG_CODES = list(scoring.FLAG_LABELS.keys())
@@ -214,9 +214,10 @@ def sanitize(a: dict | None, valid: set[str]) -> dict | None:
     out["parking"] = {"type": pk.get("type") if pk.get("type") in PARKING_TYPES else "미확인",
                       "peak_difficulty": num(pk.get("peak_difficulty"), 1, 5),
                       "suv_ok": pk.get("suv_ok") if isinstance(pk.get("suv_ok"), bool) else None,
-                      "src_ids": ok_src(pk.get("src_ids"))}
+                      "src_ids": ok_src(pk.get("src_ids")),
+                      "note": str(pk["note"])[:40] if pk.get("note") else None}
     if not out["parking"]["src_ids"]:
-        out["parking"].update(type="미확인", peak_difficulty=None, suv_ok=None)
+        out["parking"].update(type="미확인", peak_difficulty=None, suv_ok=None, note=None)
     t = a.get("taste") or {}
     t_src = ok_src(t.get("src_ids"))
     out["taste"] = {"revisit": num(t.get("revisit"), 0, 15) or 0, "side_soup": num(t.get("side_soup"), 0, 10) or 0,
@@ -383,6 +384,7 @@ def main() -> None:
             "parking": {"type": (a or {}).get("parking", {}).get("type", "미확인") if a else "미확인",
                         "peak": (a or {}).get("parking", {}).get("peak_difficulty") if a else None,
                         "suv_ok": (a or {}).get("parking", {}).get("suv_ok") if a else None,
+                        "note": (a or {}).get("parking", {}).get("note") if a else None,
                         "src": "web" if a and a["parking"]["src_ids"] else "unknown",
                         **((p.get("fixed") or {}).get("parking") or {})},
             "hours": (a or {}).get("hours") or {"lunch_open": None, "break_time": None, "closed": None},

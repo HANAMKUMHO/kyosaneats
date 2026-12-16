@@ -399,7 +399,9 @@ const MODES = [
   { id: "team", label: "팀 회식", party: "team" },
   { id: "allp", label: "전체 회식", party: "all" },
 ];
-const PARK_OK = ["전용무료", "전용유료", "공영"];
+const PARK_OK = ["전용무료", "건물", "전용유료", "공영"];
+const PARK_LABEL = { 전용무료: "전용 무료", 건물: "건물 주차", 전용유료: "전용 유료", 공영: "공영 주차장", 노상: "가게 앞·길가", 없음: "주차 불가", 미확인: "주차 미확인" };
+const parkLabel = t => PARK_LABEL[t] || t;
 const DAYS = "일월화수목금토", TODAY = DAYS[new Date().getDay()];
 const closedToday = r => !!(r.hours && r.hours.closed && String(r.hours.closed).includes(TODAY));
 const PM = () => MODES.find(x => x.id === S.mode)?.party;
@@ -889,7 +891,7 @@ function render() {
       </div>
       <div class="facts">
         ${showMisa() ? `<span class="fact">${ICON.clock}${MISA.label} 도보 ${misaWalk(r)}분</span>` : `<span class="fact">${ICON.car}현장에서 ${Math.round(r.access.drive_min)}분</span>`}
-        <span class="fact">${ICON.park}${esc(r.parking.type)}</span>
+        <span class="fact">${ICON.park}${esc(parkLabel(r.parking.type))}</span>
         ${closedToday(r) ? `<span class="fact off">오늘(${TODAY}) 휴무</span>` : ""}
         ${S.mode === "speed" ? `<span class="fact">${ICON.clock}왕복+식사 약 ${r.est_lunch_min}분</span>` : ""}
       </div>
@@ -978,7 +980,7 @@ function drawDetail() {
   <section class="sec">
     <h3><span class="l">이용</span> <span class="b">정보</span></h3>
     <dl class="kv">
-      <dt>주차</dt><dd>${esc(pk.type)}${pk.peak ? ` · 점심 피크 난이도 ${pk.peak}/5` : ""}${pk.suv_ok === true ? " · 큰 차 가능" : pk.suv_ok === false ? " · 큰 차 불편" : ""}</dd>
+      <dt>주차</dt><dd>${esc(parkLabel(pk.type))}${pk.note ? " · " + esc(pk.note) : ""}${pk.peak ? ` · 점심 피크 난이도 ${pk.peak}/5` : ""}${pk.suv_ok === true ? " · 큰 차 가능" : pk.suv_ok === false ? " · 큰 차 불편" : ""}</dd>
       <dt>영업</dt><dd>${h.lunch_open ? esc(h.lunch_open) + " 오픈" : "오픈 시간 미확인"}${h.break_time ? " · 브레이크 " + esc(h.break_time) : ""}${h.closed ? " · " + esc(h.closed) + "요일 휴무" : ""}</dd>
       <dt>점심 소요</dt><dd>왕복 + 식사 약 ${r.est_lunch_min}분</dd>
       ${r.phone ? `<dt>전화</dt><dd><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></dd>` : ""}
@@ -1048,7 +1050,7 @@ function shareText(r) {
   const dep = (() => { const t = 11 * 60 + 50 - Math.ceil(r.access.drive_min / 5) * 5; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; })();
   const b = r.budget;
   const price = b.solo_class === "13K_COMBO" ? `${b.combo.n}인 메뉴 정산 1인 ${won(b.combo.per_person)}` : b.solo_min ? `1인 ${won(b.solo_min)}부터` : "가격 미확인";
-  const lines = [`오늘 점심 ${r.name}${gradeName(r) ? " (" + gradeName(r) + ")" : ""}`, `${dep} 출발 · 차량 ${Math.round(r.access.drive_min)}분 · 주차 ${r.parking.type}`, price];
+  const lines = [`오늘 점심 ${r.name}${gradeName(r) ? " (" + gradeName(r) + ")" : ""}`, `${dep} 출발 · 차량 ${Math.round(r.access.drive_min)}분 · ${parkLabel(r.parking.type)}`, price];
   if (r.tips[0]) lines.push(r.tips[0].text);
   lines.push(kakaoUrl(r));
   return lines.join("\n");
