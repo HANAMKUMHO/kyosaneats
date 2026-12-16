@@ -1,0 +1,125 @@
+name: update-guide
+
+on:
+  schedule:
+    - cron: "0 19 28-31 * *"   # UTC 19:00 = KST 04:00. 다음 날(한국시간)이 1일인 경우에만 진행
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "실행 방식 (real = 자동 수집·AI 채점, 공공데이터 키만 있으면 좌표 보정만 / curated = 직접 조사 데이터만 / mock = 샘플 시험)"
+        type: choice
+        options: [real, curated, mock]
+        default: real
+      force:
+        description: "AI 채점 캐시 무시 (전체 재채점)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-guide
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      TZ: Asia/Seoul
+      PYTHONUNBUFFERED: "1"
+      SITE_PASSCODE: ${{ secrets.SITE_PASSCODE }}
+      SITE_PRIVATE_YML: ${{ secrets.SITE_PRIVATE_YML }}
+      TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      GAS_URL: ${{ secrets.GAS_URL }}
+      GAS_EXPORT_TOKEN: ${{ secrets.GAS_EXPORT_TOKEN }}
+      MODE_IN: ${{ inputs.mode || 'real' }}
+      FORCE_FLAG: ${{ inputs.force && '--force' || '' }}
+
+    steps:
+      - name: 실행일 확인
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date +%d)" != "01" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "오늘(한국시간)은 1일이 아니므로 건너뜁니다."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Secrets 확인
+        id: mode
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          mode="$MODE_IN"
+          missing=""
+          if [ -z "$SITE_PASSCODE" ]; then missing="$missing SITE_PASSCODE"; fi
+          if [ "$mode" != "mock" ] && [ -z "$SITE_PRIVATE_YML" ]; then missing="$missing SITE_PRIVATE_YML"; fi
+          if [ "$mode" = "real" ]; then
+            api=""
+            if [ -z "$DATA_GO_KR_KEY" ]; then api="$api DATA_GO_KR_KEY"; fi
+            if [ -z "$TAVILY_API_KEY" ]; then api="$api TAVILY_API_KEY"; fi
+            if [ -z "$ANTHROPIC_API_KEY" ]; then api="$api ANTHROPIC_API_KEY"; fi
+            if [ -n "$api" ]; then
+              if [ -n "$DATA_GO_KR_KEY" ]; then
+                echo "::warning::공공데이터 키만 있어 좌표 보정 방식(public)으로 실행합니다. 후기 검색·AI 채점은 직접 조사 평가 유지:$api"
+                mode="public"
+              else
+                echo "::warning::API 키가 아직 없어 직접 조사 데이터(curated)로 실행합니다:$api"
+                mode="curated"
+              fi
+            fi
+          fi
+          if [ -n "$missing" ]; then
+            echo "::error::GitHub Secrets에 다음 값이 없습니다:$missing"
+            exit 1
+          fi
+          case "$mode" in
+            mock)    echo "collect=--mock" >> "$GITHUB_OUTPUT"; echo "screen=--mock" >> "$GITHUB_OUTPUT" ;;
+            curated) echo "collect=--curated" >> "$GITHUB_OUTPUT"; echo "screen=" >> "$GITHUB_OUTPUT" ;;
+            public)  echo "collect=--public-only" >> "$GITHUB_OUTPUT"; echo "screen=" >> "$GITHUB_OUTPUT" ;;
+            *)       echo "collect=" >> "$GITHUB_OUTPUT"; echo "screen=" >> "$GITHUB_OUTPUT" ;;
+          esac
+          echo "실행 방식: $mode"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: 패키지 설치
+        if: steps.gate.outputs.run == 'true'
+        run: pip install -r scripts/requirements.txt
+
+      - name: 수집 (공공데이터 식당 목록 · Tavily 후기)
+        if: steps.gate.outputs.run == 'true'
+        run: python scripts/collect_apis.py ${{ steps.mode.outputs.collect }}
+
+      - name: AI 채점 · 암호화
+        if: steps.gate.outputs.run == 'true'
+        run: python scripts/screen_with_llm.py ${{ steps.mode.outputs.screen }} $FORCE_FLAG
+
+      - name: 저장소 반영 (→ GitHub Pages 자동 갱신)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "guide-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/restaurants.enc.json data/changes.enc.json data/state.enc.json data/public_meta.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "월간 가이드 갱신 $(date +%Y-%m) ${{ steps.mode.outputs.collect }}"
+            git push
+          fi
+
+      - name: 임시 수집 파일 삭제 (원문 발췌 포함)
+        if: always()
+        run: rm -rf data/raw
