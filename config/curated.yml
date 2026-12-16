@@ -7906,8 +7906,8 @@ places:
     main: 중식
     sub: 짬뽕
   geo:
-    lat: 37.549651
-    lng: 127.192884
+    lat: 37.5628
+    lng: 127.1906
     src: osm-road
   checked: 2026-12
   summary: 늦게까지 영업, 짬뽕 맵기 조절, 탕수육은 보통, 고온 불맛 짬뽕, 탕수육 바삭·단무지 무색소 후기, 다이닝코드 미사역 중식 2위(4.0), 배달 없이 매장 식사만, 짜장 고기 넉넉
@@ -13661,5 +13661,707 @@ places:
   - 프렌치랙
   tips:
   - 마늘밥 같이
+  flags: []
+  confidence: low
+- id: c:2710cb42ae
+  name: 미사국물닭발1982
+  address: 경기도 하남시 미사강변한강로 10-1
+  category:
+    main: 한식
+    sub: 닭발
+  geo:
+    lat: 37.575172
+    lng: 127.177
+    src: osm-road
+  checked: 2026-12
+  summary: 선동 상가 국물닭발, 블루리본 Pick, 캡사이신 없이 매콤, 16시~새벽 1시, 월요일 휴무, 2차 자리
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: bluer.co.kr
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 국물닭발1982(2인)
+    price: 20000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 무뼈볶음(2인)
+    price: 20000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 오뎅탕(2인)
+    price: 15000
+    unit: 2인
+    serves: 2
+    kind: side
+  - name: 주먹밥
+    price: 4000
+    unit: 1인
+    serves: 1
+    kind: rice
+  parking:
+    type: 건물
+    peak: null
+    note: 상가 주차 가능(블루리본 표기)
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: 월
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 6
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 국물닭발+주먹밥
+  cons:
+  - 저녁 영업만
+  keywords:
+  - 국물닭발
+  - 무뼈닭발
+  tips:
+  - 주먹밥 같이
+  flags: []
+  confidence: low
+- id: c:53c0d8b572
+  name: 문쉐프의고기국수
+  address: 경기도 하남시 신장1로9번길 48-10
+  category:
+    main: 한식
+    sub: 고기국수
+  geo:
+    lat: 37.53796
+    lng: 127.207326
+    src: osm-road
+  checked: 2026-12
+  summary: 신장시장 골목 제주식 고기국수, 테이블 4개라 점심 웨이팅, 진한 육수, 방송(골목식당) 소개
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 고기국수
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 비빔국수
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 공기밥
+    price: 1000
+    unit: 1인
+    serves: 1
+    kind: rice
+  parking:
+    type: 공영
+    peak: null
+    note: 신장시장 공영주차장
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 진한 고기국수
+  cons:
+  - 좌석 적어 웨이팅
+  keywords:
+  - 고기국수
+  - 비빔국수
+  tips:
+  - 11시 반 전 도착
+  flags: []
+  confidence: low
+- id: c:e60f5be86d
+  name: 대갓집숯불갈비
+  address: 경기도 하남시 신평로 35-4
+  category:
+    main: 한식
+    sub: 돼지갈비
+  geo:
+    lat: 37.544789
+    lng: 127.208902
+    src: osm-road
+  checked: 2026-12
+  summary: 덕풍동 숯불 돼지갈비, 1인분 300g으로 넉넉, 셀프바, 계란찜·된장찌개 1회 서비스, 단체 회식
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 돼지갈비(300g)
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 4
+    note: 매장 앞 2대 정도
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 300g 1인분
+  - 서비스 찌개
+  cons:
+  - 주차 협소
+  keywords:
+  - 돼지갈비
+  - 숯불
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a416eb58a9
+  name: 920숙성회
+  address: 경기도 하남시 하남대로801번길 25
+  category:
+    main: 일식
+    sub: 숙성회
+  geo:
+    lat: 37.539414
+    lng: 127.207476
+    src: osm-road
+  checked: 2026-12
+  summary: 신장시장 숙성회, 인원수 맞춰 나오는 곁들이 푸짐, 저녁 웨이팅, 16~23시, 일요일 휴무, 1인 2.6만원 안팎
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2025'
+    weight: 2
+    ad: false
+  menu:
+  - name: 숙성회(소)
+    price: 49000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 공영
+    peak: null
+    note: 신장시장 공영주차장
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: 일
+  eval:
+    revisit: 13
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 곁들이 푸짐
+  - 신선도
+  cons:
+  - 웨이팅
+  keywords:
+  - 숙성회
+  - 방어
+  tips:
+  - 저녁 일찍 가기
+  flags: []
+  confidence: low
+- id: c:9a30e19137
+  name: 어부의 술상
+  address: 경기도 하남시 신장1로 36
+  category:
+    main: 일식
+    sub: 횟집
+  geo:
+    lat: 37.536819
+    lng: 127.208989
+    src: osm-road
+  checked: 2026-12
+  summary: 신장동 작은 횟집, 가성비 모듬회, 16~22시, 일요일 휴무, 매장 안 수족관
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 어부의한상 모듬회(소)
+    price: 39000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 어부의한상 모듬회(중)
+    price: 49000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 광어·참돔(소)
+    price: 45000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 물회
+    price: 30000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 없음
+    peak: null
+    note: 전용 주차 없음
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: 일
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 모듬회 가성비
+  cons:
+  - 주차 불가
+  keywords:
+  - 모듬회
+  - 방어
+  - 세꼬시
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ecd748c521
+  name: 하남해장국
+  address: 경기도 하남시 미사강변중앙로 185
+  category:
+    main: 한식
+    sub: 해장국
+  geo:
+    lat: 37.563326
+    lng: 127.189699
+    src: near:미사강변중앙로 189
+  checked: 2026-12
+  summary: 미사역 인근 본점(프랜차이즈 아님) 소고기 해장국 7,900원, 콩나물·배추·선지, 건물 주차 탭 등록 무료
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 소고기해장국
+    price: 7900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소내장탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 건물
+    peak: null
+    note: 건물 주차, 탭 등록 시 무료
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 7,900원 해장국
+  cons: []
+  keywords:
+  - 소고기해장국
+  - 선지
+  tips: []
+  flags: []
+  confidence: low
+- id: c:1c95d0b242
+  name: 푸주옥 하남
+  address: 경기도 하남시 풍초로 8
+  category:
+    main: 한식
+    sub: 설렁탕
+  geo:
+    lat: 37.546295
+    lng: 127.191925
+    src: osm-poi
+  checked: 2026-12
+  summary: 풍산동 설렁탕, 하남시 모범음식점, 진한 국물·깍두기, 24시간, 뒤편 전용 주차장(협소)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 설렁탕
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특설렁탕
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕만두
+    price: 7000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 도가니수육(대)
+    price: 60000
+    unit: 기타
+    serves: 4
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+    note: 매장 뒤 전용 주차장, 앞 1~2대
+  hours:
+    lunch_open: 00:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 진한 국물
+  - 24시간
+  cons:
+  - 가격 1.5만원
+  keywords:
+  - 설렁탕
+  - 도가니
+  tips:
+  - 왕만두 같이
+  flags: []
+  confidence: low
+- id: c:078a5a9156
+  name: 검단산흑염소
+  address: 경기도 하남시 검단산로218번길 41-8
+  category:
+    main: 한식
+    sub: 흑염소
+  geo:
+    lat: 37.5325
+    lng: 127.228754
+    src: osm-poi
+  checked: 2026-12
+  summary: 검단산 등산로 초입 흑염소 전문, 국내산 염소, 확장 이전, 수육 야채향 호평, 매장 앞 전용 주차 6~7대
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2021'
+    weight: 1
+    ad: false
+  menu:
+  - name: 흑염소탕(90g)
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 흑염소탕 특(120g)
+    price: 24000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수육(중) 2인
+    price: 66000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 전골(중) 2인
+    price: 66000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+    note: 매장 앞 6~7대
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 보양식
+  - 주차 편함
+  cons:
+  - 가격대
+  keywords:
+  - 흑염소탕
+  - 수육
+  - 전골
+  tips: []
+  flags: []
+  confidence: low
+- id: c:1afb8b6fc9
+  name: 미사리바다해장국
+  address: 경기도 하남시 미사동로 40
+  category:
+    main: 한식
+    sub: 해장국
+  geo:
+    lat: 37.570727
+    lng: 127.201397
+    src: osm-poi
+  checked: 2026-12
+  summary: 미사 조정경기장 후문 해물 해장국, 키조개해장국 대표, 06~19시(일 08~15시), 15~17시 브레이크, 식당 앞 주차장
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: ktriptips.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 키조개해장국
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 섭국(홍합)
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한치물회
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+    note: 식당 앞 주차장
+  hours:
+    lunch_open: 06:00
+    break_time: 15:00-17:00
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 시원한 해물 국물
+  cons:
+  - 가격 다소 높음
+  keywords:
+  - 키조개해장국
+  - 섭국
+  tips: []
+  flags: []
+  confidence: low
+- id: c:d25a5c9655
+  name: 하남칼국수
+  address: 경기도 하남시 하남대로 981-3
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.546998
+    lng: 127.190323
+    src: osm-poi
+  checked: 2026-12
+  summary: 풍산동 사골칼국수·갈비탕·돈까스, 11~20시, 점심 맛집 키워드, 넓은 매장
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 사골칼국수
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 만두칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비탕
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수제돈까스
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 군만두
+    price: 9000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 9천원 칼국수
+  cons: []
+  keywords:
+  - 사골칼국수
+  - 갈비탕
+  tips: []
+  flags: []
+  confidence: low
+- id: c:084df5dd15
+  name: 남대감댁물회냉면
+  address: 경기도 하남시 하남대로802번길 72
+  category:
+    main: 일식
+    sub: 물회
+  geo:
+    lat: 37.542321
+    lng: 127.211864
+    src: osm-road
+  checked: 2026-12
+  summary: 신장동 물회·세꼬시·과메기, 정식 주문 시 솥밥, 푸짐한 상차림, 11~22시, 주차장 넓음(방문 전 문의 권장)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 산오징어물회(소)
+    price: 59000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+    note: 주차장 있음(방문 전 문의)
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 6
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 푸짐한 상차림
+  cons:
+  - 물회 가격대
+  keywords:
+  - 산오징어물회
+  - 세꼬시
+  tips: []
   flags: []
   confidence: low

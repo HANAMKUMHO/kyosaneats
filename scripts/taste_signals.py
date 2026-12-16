@@ -127,7 +127,7 @@ def collect(p: dict, a: dict | None, table: dict[str, dict]) -> dict:
             if 40 <= v <= 99:
                 row["dc"] = v
     certs = list(row.get("certs") or [])
-    hy_grade = ""
+    hy_grade = str(row.get("hygiene") or "")       # 수동 입력: 매우우수 / 우수 / 좋음
     road = _road(p.get("address") or "")
     for hit in load_cert_files().get(core_name(p["name"]), []):
         if hit["road"] and road and hit["road"] != road:
@@ -221,6 +221,9 @@ def badges(s: dict) -> list[str]:
         out.append("CENTURY")
     if "모범음식점" in s["certs"]:
         out.append("MOBUM")
+    g = s.get("hygiene_grade") or ""
+    if g:
+        out.append("HYG_A" if "매우" in g else "HYG_C" if "좋음" in g else "HYG_B")
     if "착한가격업소" in s["certs"]:
         out.append("GOODPRICE")
     if s["media"]:

@@ -26,7 +26,7 @@ import jsonschema
 import budget
 import mock_data
 import scoring
-from common import (place_query, DATA, RAW, SCHEMA_VERSION, SCRIPTS, Http, load_config, log, month_str, now_kst, passcode,
+from common import (place_query, CONFIG, DATA, RAW, SCHEMA_VERSION, SCRIPTS, Http, load_config, log, month_str, now_kst, passcode,
                     read_json, setup_logging, sha1, write_json)
 from crypto_util import encrypt_json
 from state import load_state, save_state
@@ -273,6 +273,163 @@ def merge_menu(p: dict, a: dict | None, staff_prices: list[dict], month: str) ->
 # ════════════════════════════════════════════════════════════
 #  메인
 # ════════════════════════════════════════════════════════════
+
+def build_golf(cfg: dict, items: list | None = None) -> dict | None:
+    """config/golf.yml → 화면용 골프 목록.
+
+    - 미사역 도보 분·골프장 거리 계산
+    - 점수(100)·등급: 스크린 = 평판 40 · 가격 20 · 도보 20 · 시설 20
+                      골프장 = 접근 40 · 비회원 이용 25 · 규모 15 · 가는 길 맛집 20
+    - 골프 뒤 식사 추천: 스크린은 걸어서 12분 안, 골프장은 미사역으로 돌아오는 길(우회 3km 안)
+    """
+    import math
+    import yaml
+    p = CONFIG / "golf.yml"
+    if not p.exists():
+        return None
+    g = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    hs = cfg.get("home_station") or {}
+    if not hs.get("lat"):
+        return None
+    rf, speed = float(hs.get("road_factor", 1.25)), float(hs.get("m_per_min", 70))
+    station = {"lat": float(hs["lat"]), "lng": float(hs["lng"])}
+
+    def km(a: dict, b: dict) -> float:
+        r, la1, la2 = 6371.0, math.radians(a["lat"]), math.radians(b["lat"])
+        h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin(math.radians(b["lng"] - a["lng"]) / 2) ** 2
+        return 2 * r * math.asin(math.sqrt(h))
+
+    walk = lambda a, b: max(1, round(km(a, b) * 1000 * rf / speed))
+    grade_of = lambda t, ok_s=True: 3 if t >= 85 and ok_s else 2 if t >= 75 else 1 if t >= 65 else 0
+    clamp = lambda v, lo, hi: max(lo, min(hi, v))
+
+    # 식당 후보: 채점된 곳만, 점수·좌표 있는 곳
+    pool = [r for r in (items or []) if r.get("geo") and r["score"].get("grade") is not None and r["status"] != "unexplored"]
+
+    def eat_card(r: dict, extra: dict) -> dict:
+        b = r.get("budget") or {}
+        return {"id": r["id"], "name": r["name"], "cat": r["category"].get("sub") or r["category"]["main"],
+                "grade": r["score"]["grade"], "total": r["score"]["total"],
+                "solo": b.get("solo_min"), **extra}
+
+    def eats_walk(geo: dict, n: int = 3) -> list:
+        c = []
+        for r in pool:
+            w = walk(geo, r["geo"])
+            if w <= 12:
+                c.append((r["score"]["total"] - 1.5 * w, r, w))
+        c.sort(key=lambda x: -x[0])
+        return [eat_card(r, {"walk_min": w}) for _, r, w in c[:n]]
+
+    def eats_route(geo: dict, n: int = 3) -> list:
+        """골프장 근처이거나 미사역으로 돌아오는 길에 있는 집 — 골프장에서 가까울수록 우선."""
+        base = km(geo, station)
+        c = []
+        for r in pool:
+            near = km(geo, r["geo"])
+            d = near + km(r["geo"], station) - base        # 돌아오는 길에서 벗어나는 거리
+            if d <= 3.0 or near <= 5.0:
+                c.append((r["score"]["total"] - 2.5 * near - 3 * d, r, d, near))
+        c.sort(key=lambda x: -x[0])
+        return [eat_card(r, {"detour_km": round(d, 1), "from_cc_km": round(near, 1)}) for _, r, d, near in c[:n]]
+
+    def price(x):
+        if not isinstance(x, dict) or not x.get("amount"):
+            return None
+        return {"amount": int(x["amount"]), "range": x.get("range"), "src": str(x.get("src") or "")[:30]}
+
+    # 기종 세대 — 각 브랜드의 현행 주력 라인을 만점으로
+    BRAND_PTS = [("NX", 10), ("프렌즈스크린T", 10), ("프렌즈스크린Q", 10), ("SG", 10), ("골프존파크", 8), ("골프존", 6)]
+    SYSTEM_PTS = [("투비전NX", 10), ("투비전플러스", 8), ("투비전", 7), ("P3+", 10), ("P3", 9), ("P2", 6), ("P1", 4)]
+
+    def late_open(h: str) -> bool:
+        """새벽 1시 이후까지 여는지 — '24시간', 마감 01~06시 또는 25:00 표기"""
+        if "24시간" in h:
+            return True
+        ends = re.findall(r"~\s*(\d{1,2}):\d{2}", h)
+        return any(1 <= int(e) <= 6 or int(e) >= 25 for e in ends)
+
+    FEAT_ORDER = ["무빙", "바닥스크린", "왼손", "퍼팅연습", "샌드연습", "단체실", "새벽", "주차", "장비보관", "의류대여", "프로레슨"]
+
+    def screen_score(o: dict, x: dict) -> dict:
+        rt = x.get("rating") or {}
+        sc, n = float(rt.get("score") or 0), int(rt.get("n") or 0)
+        f, full, no = set(x.get("feats") or []), bool(x.get("feats_full")), set(x.get("feats_no") or [])
+        if late_open(str(x.get("hours") or "")):
+            f.add("새벽")
+        has = lambda k: 1.0 if k in f else 0.0 if (full or k in no) else 0.5
+        brand, system = str(x.get("brand") or ""), str(x.get("system") or "")
+        gen = next((v for k, v in SYSTEM_PTS if k in system), None) if system else None
+        if gen is None:
+            gen = next((v for k, v in BRAND_PTS if k in brand), 5)
+        # 장비·플레이 25: 기종 10 · 무빙플레이트 6 · 바닥스크린 4 · 좌타석 2 · 퍼팅/샌드 연습 3
+        equip = round(gen + 6 * has("무빙") + 4 * has("바닥스크린") + 2 * has("왼손")
+                      + 3 * max(has("퍼팅연습"), has("샌드연습")), 1)
+        # 단체·2차 15: 단체실 7 · 새벽영업 4 · 빈손 이용(장비보관·의류대여) 2 · 룸 6개 이상 2
+        group = round(7 * has("단체실") + 4 * has("새벽") + 2 * max(has("장비보관"), has("의류대여"))
+                      + 2 * (1.0 if (x.get("rooms") or 0) >= 6 else 0.5 if not x.get("rooms") else 0.0), 1)
+        # 접근 20: 미사역 도보 14 · 주차 6
+        walk_pt = clamp(14 - 0.7 * max(0, o["walk_min"] - 5), 2, 14)
+        access = round(walk_pt + 6 * has("주차"), 1)
+        # 가격 15: 1.4만원 만점 → 2.8만원 3점, 모름 7.5
+        pr = o.get("price")
+        val = 7.5 if not pr else round(clamp(15 - (pr["amount"] - 14000) / 14000 * 12, 3, 15), 1)
+        # 평판 25: 후기 적으면 평균(9.3) 쪽으로 당겨서
+        adj = (sc * n + 9.3 * 50) / (n + 50)
+        rep = round(clamp((adj - 9.0) / 0.9, 0, 1) * 25, 1)
+        t = round(equip + group + access + val + rep)
+        party = round(group / 15 * 40 + walk_pt / 14 * 30 + val / 15 * 15 + rep / 25 * 15)
+        known = sorted(f, key=lambda k: FEAT_ORDER.index(k) if k in FEAT_ORDER else 99)
+        return {"total": t, "grade": grade_of(t, n >= 300) if n else None,       # 평점 정보 없으면 평가 보류
+                "party": party, "parts": {"장비": equip, "단체·2차": group, "접근": access, "가격": val, "평판": rep},
+                "rating": {"score": sc, "n": n} if n else None, "feats": known, "feats_full": full}
+
+    def cc_score(o: dict, x: dict) -> dict:
+        acc = round(clamp(40 - 1.5 * max(0, o["drive_min"] - 15), 10, 40), 1)
+        use = {"대중제": 25, "반회원제": 20, "회원제": 8}.get(str(x.get("type") or ""), 12)
+        size = 15 if (x.get("holes") or 0) >= 18 else 8
+        eats = o.get("eats") or []
+        food = clamp(sum((6 if e["grade"] >= 2 else 3 if e["grade"] == 1 else 1) * (1 if e["from_cc_km"] <= 10 else 0.6) for e in eats), 0, 20)
+        t = round(acc + use + size + food)
+        return {"total": t, "grade": grade_of(t), "parts": {"접근": acc, "비회원 이용": use, "규모": size, "맛집 동선": food}}
+
+    def place(x: dict, kind: str) -> dict | None:
+        geo = x.get("geo") or {}
+        if not (geo.get("lat") and geo.get("lng")):
+            return None
+        geo = {"lat": float(geo["lat"]), "lng": float(geo["lng"])}
+        d = km(station, geo)
+        o = {"name": x["name"], "kind": kind, "q": x.get("q") or None, "address": x.get("address") or x.get("area"),
+             "geo": geo, "km": round(d, 1)}
+        for k in ("brand", "hours", "rooms", "bays", "holes", "area", "type", "feats", "system", "parking_n", "spec_src"):
+            if x.get(k) is not None:
+                o[k] = x[k]
+        if kind == "cc":
+            o["drive_min"] = round(d * 1.4 / 40 * 60)   # 도로 1.4배 · 평균 40km/h 추정
+            o["eats"] = eats_route(geo)
+            o["score"] = cc_score(o, x)
+        else:
+            o["walk_min"] = round(d * 1000 * rf / speed)
+            o["price"] = price(x.get("price"))
+            o["eats"] = eats_walk(geo)
+            if kind == "screen":
+                o["score"] = screen_score(o, x)
+        return o
+
+    rank = lambda o: (o["score"]["grade"] is None, -o["score"]["total"], o.get("walk_min", 0))
+    scr = sorted(filter(None, (place(x, "screen") for x in g.get("screens") or [])), key=rank)
+    rng = sorted(filter(None, (place(x, "range") for x in g.get("ranges") or [])), key=lambda o: o["walk_min"])
+    ccs = sorted(filter(None, (place(x, "cc") for x in g.get("ccs") or [])), key=rank)
+    for i, o in enumerate(scr):
+        o["rank"] = i + 1
+    for i, o in enumerate(ccs):
+        o["rank"] = i + 1
+    if not (scr or rng or ccs):
+        return None
+    return {"month": str(g.get("month") or ""), "price_note": g.get("price_note") or "",
+            "station": {"label": hs.get("label") or "미사역", **station},
+            "screens": scr, "ranges": rng, "ccs": ccs}
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true")
@@ -452,6 +609,9 @@ def main() -> None:
         },
         "restaurants": items,
     }
+    golf = build_golf(cfg, items)
+    if golf:
+        out["golf"] = golf
     schema = read_json(SCRIPTS / "schema" / "restaurants.schema.json")
     jsonschema.validate(out, schema)
 

@@ -286,6 +286,9 @@
                 "BLUEPICK",
                 "CENTURY",
                 "MOBUM",
+                "HYG_A",
+                "HYG_B",
+                "HYG_C",
                 "GOODPRICE",
                 "MEDIA"
               ]
@@ -348,6 +351,58 @@
           },
           "trend": {
             "type": "integer"
+          }
+        }
+      }
+    },
+    "golf": {
+      "type": "object",
+      "required": [
+        "screens",
+        "ccs"
+      ],
+      "properties": {
+        "month": {
+          "type": "string"
+        },
+        "price_note": {
+          "type": "string"
+        },
+        "station": {
+          "type": "object"
+        },
+        "screens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "geo",
+              "walk_min"
+            ]
+          }
+        },
+        "ranges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "geo",
+              "walk_min"
+            ]
+          }
+        },
+        "ccs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "geo",
+              "km",
+              "drive_min"
+            ]
           }
         }
       }
