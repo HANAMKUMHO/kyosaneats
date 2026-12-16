@@ -1,4 +1,4 @@
-"""예산 엔진 — 1인 13,000원 분류, N빵 조합, 회식 4인 적합도.
+"""예산 엔진 — 1인 13,000원 분류, 공동 주문 정산 조합, 회식 4인 적합도.
 
 화면(index.html)에도 같은 규칙을 JS로 옮겨 인원·음주 강도를 바꿔 가며 다시 계산한다.
 
@@ -69,7 +69,7 @@ def solo(menu: list[dict], b: dict) -> dict:
     s = [m for m in allm if not MIN_ORDER.search(m.get("name", ""))]   # '2인 이상' 메뉴는 혼자 못 시킴
     solo_min = int(min(m["price"] for m in s)) if s else None
     combo = None
-    for m in allm:   # '2인 이상' 1인 가격 메뉴는 그 인원 N빵으로 본다
+    for m in allm:   # '2인 이상' 1인 가격 메뉴는 그 인원 정산으로 본다
         k = MIN_ORDER.search(m.get("name", ""))
         if k:
             n = max(2, int(k.group(1))); per = int(m["price"])
@@ -77,7 +77,7 @@ def solo(menu: list[dict], b: dict) -> dict:
             if combo is None or (cand["fits"], -cand["per_person"]) > (combo["fits"], -combo["per_person"]):
                 combo = cand
     sh = shareables(menu)
-    shared_meals = [m for m in sh if m.get("kind") == "main"]   # N빵은 나눠 먹는 '식사'로만 (안주·사이드 단독 제외)
+    shared_meals = [m for m in sh if m.get("kind") == "main"]   # 정산 조합은 나눠 먹는 '식사'로만 (안주·사이드 단독 제외)
     for n in (2, 3, 4):
         c = cover(shared_meals, n)
         if not c:

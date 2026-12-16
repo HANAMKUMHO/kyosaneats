@@ -19,7 +19,7 @@ import urllib.parse
 import yaml
 
 import mock_data
-from common import (CONFIG, RAW, Http, estimate_drive_min, haversine_m, load_config, log, month_str, now_kst,
+from common import (place_query, CONFIG, RAW, Http, estimate_drive_min, haversine_m, load_config, log, month_str, now_kst,
                     passcode, setup_logging, walk_min_to_home, write_json, zone_for)
 from sources import curated as cur
 from sources.evidence import core_name
@@ -71,9 +71,8 @@ def dong_of(addr: str) -> str:
 
 
 def map_link(name: str, addr: str) -> str:
-    """카카오맵 검색 바로가기 링크 (API 아님 — 링크만 제공)."""
-    area = dong_of(addr) or "하남"
-    return "https://map.kakao.com/link/search/" + urllib.parse.quote(f"{area} {name}")
+    """카카오맵 가게 검색 바로가기 링크 (API 아님 — 링크만 제공)."""
+    return "https://map.kakao.com/link/search/" + urllib.parse.quote(place_query(name))
 
 
 def normalize(s: dict, anchor: tuple[float, float], cfg: dict) -> dict | None:
@@ -91,7 +90,7 @@ def normalize(s: dict, anchor: tuple[float, float], cfg: dict) -> dict | None:
         "id": f"p:{s['pid']}", "src_id": s["pid"], "name": s["name"],
         "category": {"main": s["cat_main"], "sub": s["cat_raw"], "full": f"{s['cat_main']} > {s['cat_raw']}"},
         "address": addr, "dong": dong_of(s["road"]) or dong_of(s["lot"]), "geo": {"lat": s["lat"], "lng": s["lng"]},
-        "phone": s.get("phone"), "links": {"kakao": map_link(s["name"], s["road"] or s["lot"])},
+        "phone": s.get("phone"), "permit": s.get("permit") or None, "links": {"kakao": map_link(s["name"], s["road"] or s["lot"])},
         "access": {"dist_m": int(dist), "drive_min": drive, "drive_src": "est", "zone": zone,
                    "home_walk_min": walk_min_to_home(s["lat"], s["lng"], cfg)},
     }

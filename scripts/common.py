@@ -165,3 +165,9 @@ class Http:
         r = self.s.get(url, **kw)
         r.raise_for_status()
         return r.text
+
+
+def place_query(name: str) -> str:
+    """지도 앱 가게 검색어: 가게 이름 + 하남 (동 이름을 앞에 붙이면 '동네 맛집' 목록이 뜨는 경우가 있어 뒤에 시 이름만)."""
+    n = re.sub(r"\s*\([^)]*\)\s*", " ", name).strip()
+    return n if "하남" in n else f"{n} 하남"

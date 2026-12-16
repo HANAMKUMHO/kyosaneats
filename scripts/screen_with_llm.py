@@ -26,7 +26,7 @@ import jsonschema
 import budget
 import mock_data
 import scoring
-from common import (DATA, RAW, SCHEMA_VERSION, SCRIPTS, Http, load_config, log, month_str, now_kst, passcode,
+from common import (place_query, DATA, RAW, SCHEMA_VERSION, SCRIPTS, Http, load_config, log, month_str, now_kst, passcode,
                     read_json, setup_logging, sha1, write_json)
 from crypto_util import encrypt_json
 from state import load_state, save_state
@@ -378,7 +378,7 @@ def main() -> None:
             "id": p["id"], "name": p["name"], "category": {"main": p["category"]["main"], "sub": p["category"]["sub"]},
             "address": p["address"], "geo": p["geo"],
             "links": {"kakao": p["links"].get("kakao", ""), "google_place_id": None,
-                      "naver_search": "https://m.search.naver.com/search.naver?query=" + urllib.parse.quote(f"하남 {p['name']}")},
+                      "naver_search": "https://map.naver.com/p/search/" + urllib.parse.quote(place_query(p["name"]))},
             "phone": p.get("phone"), "access": p["access"],
             "parking": {"type": (a or {}).get("parking", {}).get("type", "미확인") if a else "미확인",
                         "peak": (a or {}).get("parking", {}).get("peak_difficulty") if a else None,
@@ -386,8 +386,8 @@ def main() -> None:
                         "src": "web" if a and a["parking"]["src_ids"] else "unknown",
                         **((p.get("fixed") or {}).get("parking") or {})},
             "hours": (a or {}).get("hours") or {"lunch_open": None, "break_time": None, "closed": None},
-            "menu": menu, "budget": bud, "tpo": ev["tpo"], "score": ev["score"], "badges": ev["badges"],
-            "party": scoring.party_evaluate(p, a, menu, ev["score"]["parts"], ev["status"], cfg),
+            "menu": menu, "budget": bud, "tpo": ev["tpo"], "score": ev["score"], "badges": ev["badges"], "taste_src": ev["taste_src"],
+            "party": scoring.party_evaluate(p, a, menu, ev["score"]["parts"], ev["status"], cfg, ev["taste_src"]["verified"]),
             "facts": {"pros": (a or {}).get("pros", []), "cons": (a or {}).get("cons", []), "keywords": (a or {}).get("keywords", [])},
             "tips": [{"text": t["text"], "src": "staff" if all(s.startswith("S") for s in t["src_ids"]) else
                       ("curated" if p.get("_by_curated") else "web"),
@@ -437,7 +437,7 @@ def main() -> None:
             "schema_version": SCHEMA_VERSION, "generated_at": now_kst().isoformat(timespec="seconds"), "month": month,
             "anchor": col["anchor"], "budget": cfg["budget"],
             "zones": [{"id": z["id"], "label": z["label"], "max_drive_min": z["max_drive_min"]} for z in cfg["zones"]],
-            "grades": cfg["grades"], "party": cfg.get("party") or {}, "policy": cfg.get("policy") or None, "flag_labels": scoring.FLAG_LABELS,
+            "grades": cfg["grades"], "party": cfg.get("party") or {}, "policy": {k: v for k, v in (cfg.get("policy") or {}).items() if k != "signer"} or None,   # 서명자 이름은 싣지 않음 "flag_labels": scoring.FLAG_LABELS,
             "stats": {"total": len(items), "graded": sum(1 for x in items if x["score"]["grade"] is not None),
                       "unexplored": n_unexplored,
                       "new_this_month": changes["counts"]["new"],

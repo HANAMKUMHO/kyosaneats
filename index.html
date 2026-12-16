@@ -73,12 +73,13 @@ a{color:inherit}
 /* ── 앱 헤더 ─────────────────────────────────────────────── */
 header.top{padding:16px 0 18px}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{height:16px;width:auto;color:#fff;display:block}
+.wm{font-size:18px;font-weight:700;letter-spacing:-.3px;line-height:1;cursor:default;user-select:none}
+.wm::before{content:"";display:inline-block;width:10px;height:10px;background:var(--orange);margin-right:7px;clip-path:polygon(0 0,100% 0,100% 100%);vertical-align:1px}
 .site{font-size:13px;font-weight:300;opacity:.9;margin-top:6px}
 .tools{display:flex;gap:6px;flex-shrink:0}
 .tool{--bc:rgba(255,255,255,.55);border:1px solid var(--bc);padding:7px 12px;font-size:13px;color:#fff;background:transparent}
 .tool:hover{border-color:#fff}
-@media(max-width:430px){.tools{gap:4px}.tool{padding:6px 7px;font-size:12px}.top .logo{width:118px}}
+@media(max-width:430px){.tools{gap:4px}.tool{padding:6px 7px;font-size:12px}.wm{font-size:17px}}
 header.top .hero{margin-top:14px;padding:14px 0 4px}
 header.top .hero.sig::after{top:0;right:0;height:100%}
 header.top h1{margin:0 0 10px;font-size:24px;letter-spacing:-.3px}
@@ -101,8 +102,16 @@ header.top h1{margin:0 0 10px;font-size:24px;letter-spacing:-.3px}
 
 /* 필터 */
 .filters{background:var(--sky) var(--pat-sky);padding:14px 0 12px;color:var(--navy)}
-.frow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
-.frow .lab{font-size:12px;font-weight:300;width:44px;flex-shrink:0}
+.frow{display:flex;gap:6px;flex-wrap:nowrap;margin:0 -18px 8px 0;padding-right:18px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.frow::-webkit-scrollbar{display:none}
+.frow .chip{flex:0 0 auto;white-space:nowrap}
+.frow .lab{position:sticky;left:0;z-index:1;align-self:stretch;display:flex;align-items:center;background:var(--sky)}
+.frow .lab{font-size:12px;font-weight:700;width:40px;flex-shrink:0}
+.basis{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:300;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid rgba(36,42,92,.18)}
+.basis b{font-weight:700}
+.basis .k{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:1px 6px;margin-right:4px}
+.chip small{display:block;font-size:11px;font-weight:300;opacity:.75;margin-top:1px;line-height:1.2}
+.chip.two{padding:5px 10px 4px;text-align:left;line-height:1.25}
 .chip{padding:6px 11px;font-size:13px;background:#fff;color:var(--navy);border:1px solid #fff}
 .chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .search{display:flex;gap:6px;margin-top:4px}
@@ -207,6 +216,11 @@ table.price button{color:var(--navy);text-decoration:underline;text-underline-of
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .badge{font-size:11px;padding:3px 8px 3px 7px;background:var(--navy);color:#fff}
 .badge.alt{background:var(--sky2);color:var(--navy)}
+.badge.cert{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.badge.cert.blue{background:#1c4fa1;color:#fff;box-shadow:none}
+.tsrc{margin:8px 0 2px;font-size:13px;line-height:1.6}
+.tsrc b{color:var(--orange)}
+.tpend{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid var(--line);font-size:12px;color:var(--mute)}
 .tip{margin-top:8px;font-size:13px;font-weight:300;color:var(--ink);border-left:2px solid var(--sky);padding-left:8px}
 .stamp{position:absolute;bottom:10px;right:12px;font-size:11px;border:1px solid var(--navy);padding:0 5px;color:var(--navy)}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
@@ -309,7 +323,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
     <div class="wrap">
       <div class="brand">
         <div>
-          <svg class="logo" viewBox="0 0 212 28" role="img" aria-label="ARTERA"><path d="M73.4585 5.40984H85.4785V28H92.2981V5.40984H104.443V0H73.4585V5.40984Z" fill="currentColor"/><path d="M108.803 28H136.797V22.5902H115.622V16.6885H132.656V11.2787H115.622V5.40984H136.797V0H108.803V28Z" fill="currentColor"/><path d="M14.698 0L0 28H7.47356L10.681 21.5738H26.6246L29.832 28H37.3055L22.6387 0H14.698ZM13.3901 16.1639L18.6528 5.63934L23.9154 16.1639H13.3901Z" fill="currentColor"/><path d="M197.333 0H189.392L174.694 28H182.168L185.375 21.5738H201.319L204.526 28H212L197.333 0ZM188.084 16.1639L193.347 5.63934L198.61 16.1639H188.084Z" fill="currentColor"/><path d="M70.3451 9.47541C70.3451 4.22951 66.328 0 61.3457 0H40.0771V28H46.8968V5.40984H59.7264C61.875 5.40984 63.5877 7.2459 63.5877 9.47541C63.5877 11.7377 61.8439 13.541 59.7264 13.541H50.2599L62.9338 27.9672H71.5284L63.0272 18.7541C67.1999 17.9344 70.3451 14.0984 70.3451 9.47541Z" fill="currentColor"/><path d="M172.234 9.47541C172.234 4.2623 168.217 0 163.235 0H141.966V28H148.786V5.40984H161.616C163.764 5.40984 165.477 7.2459 165.477 9.47541C165.477 11.7377 163.733 13.541 161.616 13.541H152.149L164.823 27.9672H173.418L164.916 18.7541C169.089 17.9344 172.234 14.0984 172.234 9.47541Z" fill="currentColor"/></svg>
+          <div class="wm" id="wordmark">밥슐랭</div>
           <div class="site" id="siteLabel"></div>
         </div>
         <div class="tools">
@@ -330,7 +344,8 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
   <nav class="tabs" aria-label="상황별 모드"><div class="wrap" id="tabs" role="tablist"></div></nav>
   <section class="filters" aria-label="필터">
     <div class="wrap">
-      <div class="frow" id="zoneRow"><span class="lab">권역</span></div>
+      <div class="basis" id="basis"></div>
+      <div class="frow" id="zoneRow"><span class="lab">거리</span></div>
       <div class="frow" id="budgetRow"><span class="lab">식대</span></div>
       <div class="frow" id="optRow"><span class="lab">조건</span></div>
       <div class="frow" id="themeRow"><span class="lab">테마</span></div>
@@ -338,7 +353,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
         <input id="q" type="search" placeholder="식당·메뉴 검색" aria-label="검색">
         <select id="sort" aria-label="정렬">
           <option value="rec">추천순</option><option value="dist">가까운순</option><option value="misa">미사역 가까운순</option>
-          <option value="price">가격순</option><option value="score">점수순</option>
+          <option value="price">가격순</option><option value="score">점수순</option><option value="taste">맛순</option>
         </select>
       </div>
     </div>
@@ -403,8 +418,7 @@ function partyCalc(r, k) {
   if (S._pc.has(key)) return S._pc.get(key);
   const base = r.party[k], pc = PCFG(k), Bd = B();
   const pp = pc.total ? Math.round(pc.total / n) : (pc.per_person || base.per_person_cap);
-  let pool = Budget.shareables(r.menu); if (!pool.length) pool = Budget.valid(r.menu).filter(m => m.kind === "main");
-  const c = coverMin(pool, Math.ceil(n * pc.food_servings_per_person));
+  const c = Budget.partyOrder(r.menu, n, pc.food_servings_per_person);
   let plan = null, money = 6;
   if (c) {
     const bottles = Math.ceil(n * Bd.drink_level[pc.drink || "normal"]), drink = bottles * Budget.alcohol(r.menu, Bd), total = c.total + drink;
@@ -414,8 +428,9 @@ function partyCalc(r, k) {
   }
   const parts = { ...base.parts, budget: { pt: money, max: 20 } };
   const total = Math.max(0, Math.min(100, Object.values(parts).reduce((a, p) => a + p.pt, 0)));
-  const g = S.data.meta.grades || { three: 90, two: 80, one: 70 };
+  const g = S.data.meta.grades || { three: 86, two: 80, one: 70 };
   let grade = r.score.grade == null ? null : total >= g.three ? 3 : total >= g.two ? 2 : total >= g.one ? 1 : 0;
+  if (grade === 3 && r.taste_src && r.taste_src.verified === false) grade = 2;   // 맛 근거 없으면 S 대신 A까지
   if (k === "all" && parts.seat.pt === 0) grade = null; else if (base.cut && grade != null) grade = Math.min(grade, 0);
   const out = { ...base, n, per_person_cap: pp, total, grade, parts, plan, soft: !!pc.soft || base.soft };
   S._pc.set(key, out); return out;
@@ -444,6 +459,8 @@ const THEMES = [
   { id: "cheap", label: "만원 이하", f: r => (r.budget.solo_min ?? 1e9) <= 10000 },
   { id: "guest", label: "손님 접대", f: GUEST },
   { id: "open", label: "오늘 영업", f: r => !closedToday(r) },
+  { id: "proven", label: "맛 검증", f: r => (r.taste_src?.bonus || 0) >= 3 },
+  { id: "cert", label: "인증·방송", f: r => (r.badges || []).some(b => CERT_BADGES.has(b)) },
 ];
 const SRC_LABEL = { staff: "직원", seed: "수기", curated: "조사", web: "웹" };
 const BY_LABEL = { rule: "규칙 계산", llm: "AI 판정", curated: "직접 조사", staff: "직원 평가", "llm+staff": "AI·직원", none: "근거 부족" };
@@ -453,6 +470,10 @@ const BY_LABEL = { rule: "규칙 계산", llm: "AI 판정", curated: "직접 조
  * ════════════════════════════════════════════════════════════ */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* 지도 앱 가게 검색: 가게 이름 + 하남 (예전 데이터의 '동 이름 + 가게' 링크는 동네 맛집 목록이 떠서 화면에서 새로 만든다) */
+const placeQ = r => { const n = String(r.name || "").replace(/\s*\([^)]*\)\s*/g, " ").trim(); return /하남/.test(n) ? n : n + " 하남"; };
+const kakaoUrl = r => "https://map.kakao.com/link/search/" + encodeURIComponent(placeQ(r));
+const naverUrl = r => "https://map.naver.com/p/search/" + encodeURIComponent(placeQ(r));
 const won = n => (n == null ? "-" : Number(n).toLocaleString("ko-KR") + "원");
 const normCode = s => String(s || "").toUpperCase().replace(/[\s\-]/g, "");
 const store = {
@@ -503,12 +524,19 @@ async function fetchJson(url) {
 /* ════════════════════════════════════════════════════════════
  *  예산 엔진 (scripts/budget.py 와 같은 규칙) + 화면 계산기
  * ════════════════════════════════════════════════════════════ */
+const LUNCHY = /점심|런치|특선|정식|백반|덮밥|갈비탕|곰탕|설렁탕|우거지탕|만둣국|해장|계란찜|뷔페|비빔밥|국밥|해장국|찌개|뚝배기|라면|국수|냉면|우동|공기밥|볶음밥|도시락|김밥|돈까스|돈가스|추가|사리/;
+const POT = /감자탕|전골|찜$|찜\(|찜 |아구찜|아귀찜|해물찜|갈비찜|조개찜|석화찜|샤브|매운탕|닭볶음탕|부대|훠궈|백숙|닭한마리|아구탕|해물탕|알탕|동태탕|곱창전골/;
+const POT_FINISH = /볶음밥|공기밥|사리/;
+const SIZE = /\s*[\(（]?\s*(소|중|대|특|大|中|小)\s*[\)）]?\s*$/;
+const LUNCHY2 = /뷔페|정식|백반|덮밥|세트|돈까스|국밥/;
+const FINISH = /볶음밥|공기밥|냉면|국수|라면|찌개|된장|짜장|짬뽕|우동|밥/;
+const PARTY_ITEM = /삼겹|목살|오겹|항정|가브리|갈매기|특수부위|갈비|등심|안심|차돌|우설|살치|안창|채끝|꽃살|눈꽃|모듬|모둠|한판|세트|코스|구이|숯불|주물럭|막회|회$|회\(|회 |방어|광어|우럭|참돔|농어|조개|석화|족발|보쌈|수육|곱창|막창|대창|전골|찜|감자탕|탕수육|깐풍|양장피|오리|백숙|닭볶음|닭갈비|쭈꾸미|주꾸미|낙지|아구|장어|샤브|훠궈|와규|한우|야끼|흑돼지/;
 const Budget = {
   valid: menu => (menu || []).filter(m => m.price > 0),
   singles(menu) { return this.valid(menu).filter(m => m.kind === "main" && (m.serves || 1) === 1); },
   shareables(menu) { return this.valid(menu).filter(m => (m.kind === "main" || m.kind === "side") && (m.serves || 1) >= 2); },
   alcohol(menu, B) { const a = this.valid(menu).filter(m => m.kind === "alcohol").map(m => m.price); return a.length ? Math.min(...a) : B.default_drink_price; },
-  name: m => m.name + (m.unit && !["1인", "병"].includes(m.unit) ? "(" + m.unit + ")" : ""),
+  name: m => m.name + (m.unit && !["1인", "병", "기타"].includes(m.unit) && !m.name.includes(m.unit) ? "(" + m.unit + ")" : ""),
 
   /** 한정된 후보에서 조합 탐색. pool: [{item,max}], 조건 충족 조합을 점수 순으로 반환 */
   search(pool, { budget, need, score, limit = 120000 }) {
@@ -542,7 +570,7 @@ const Budget = {
     return res;
   },
 
-  /** N빵 해킹: n명 × 1인 식대 안에서 가장 든든한 조합 */
+  /** 공동 주문 정산: n명 × 1인 식대 안에서 가장 든든한 조합 */
   nbbang(menu, n, B) {
     const cap = B.per_person * n;
     const by = (arr, k) => arr.sort((a, b) => a.price - b.price).slice(0, k);
@@ -559,6 +587,41 @@ const Budget = {
     return { cap, base, baseName: singles[0]?.name, plans };
   },
 
+  /** 회식용 요리(고기·회·전골 등)인지 — 점심특선·식사류·전 같은 곁들이는 빼고 고른다 */
+  isDish: m => PARTY_ITEM.test(m.name) && !LUNCHY.test(m.name),
+  /** 회식 주문(인원 입력 계산용): 요리 1인 1인분을 2~3가지로 나누고, 식사 마무리를 2명당 1개 */
+  partyOrder(menu, n, spp) {
+    const sv = m => Math.max(1, m.serves || 1), allv = this.valid(menu);
+    const v = allv.filter(m => m.kind === "main" || m.kind === "side");
+    const dish = v.filter(this.isDish), pots = dish.filter(m => POT.test(m.name));
+    let grill = dish.filter(m => !pots.includes(m));
+    if (grill.some(m => m.kind === "main")) grill = grill.filter(m => m.kind === "main");   // 육회 같은 곁들이 제외
+    const course = grill.filter(m => m.name.includes("코스"));
+    const need = Math.ceil(n * Math.max(1, spp - 0.5)), cnt = new Map(); let total = 0;
+    if (course.length) {       // 코스집: 기본 코스 1인 1코스
+      const m = course.reduce((a, b) => (b.price < a.price ? b : a)); cnt.set(m, n); total = m.price * n;
+    } else if (grill.length) {        // 구이: 2~3가지 나눠서 + 마무리 식사 2명당 1개
+      const one = allv.filter(m => ["main", "side", "rice"].includes(m.kind) && sv(m) === 1 && !dish.includes(m) && !/추가|사리|점심|특선|해장|국밥/.test(m.name));
+      const meal = one.filter(m => FINISH.test(m.name) && !LUNCHY2.test(m.name)).sort((a, b) => a.price - b.price);
+      const picks = grill.slice().sort((a, b) => a.price / sv(a) - b.price / sv(b)).slice(0, 3);
+      for (let got = 0, i = 0; got < need; i++) { const m = picks[i % picks.length]; cnt.set(m, (cnt.get(m) || 0) + 1); got += sv(m); total += m.price; }
+      if (meal.length) { const q = Math.ceil(n / 2); cnt.set(meal[0], q); total += meal[0].price * q; }
+    } else if (pots.length) {  // 냄비: 대표 냄비 한 가지를 큰 사이즈로 + 볶음밥·사리
+      const sig = (pots.filter(m => sv(m) >= 2)[0] || pots[0]), base = sig.name.replace(SIZE, ""), same = pots.filter(m => m.name.replace(SIZE, "") === base);
+      const big = (same.length ? same : [sig]).reduce((a, b) => (sv(b) > sv(a) || (sv(b) === sv(a) && b.price > a.price) ? b : a));
+      const q = Math.ceil(need / sv(big)); cnt.set(big, q); total = big.price * q;
+      let fin = allv.filter(m => POT_FINISH.test(m.name) && !/점심|특선|정식/.test(m.name)).sort((a, b) => a.price - b.price);
+      if (fin.some(m => m.name.includes("볶음밥"))) fin = fin.filter(m => m.name.includes("볶음밥"));
+      if (fin.length) { const k = Math.ceil(n / 2); cnt.set(fin[0], k); total += fin[0].price * k; }
+    } else {
+      const base = v.filter(m => m.kind === "main").length ? v.filter(m => m.kind === "main") : v;
+      if (!base.length) return null;
+      const m = base.reduce((a, b) => (b.price / sv(b) < a.price / sv(a) ? b : a)), q = Math.ceil(n * spp / sv(m));
+      cnt.set(m, q); total = m.price * q;
+    }
+    return { total, lines: [...cnt].map(([m, q]) => this.name(m) + "×" + q) };
+  },
+
   /** 회식: n명 · 음주 강도 → 목표 구간(85~95%) 안의 가장 푸짐한 조합 */
   team(menu, n, level, B, extraBottles = 0) {
     const need = Math.ceil(n * B.team_food_servings_per_person);
@@ -566,9 +629,13 @@ const Budget = {
     const drink = bottles * this.alcohol(menu, B);
     const [lo, hi] = B.team_target;
     const by = (arr, k) => arr.sort((a, b) => a.price - b.price).slice(0, k);
-    const shared = by(this.shareables(menu), 5), singles = by(this.singles(menu), 3);
-    const smallSides = by(this.valid(menu).filter(m => m.kind === "side" && (m.serves || 1) === 1), 2);
-    const rice = by(this.valid(menu).filter(m => m.kind === "rice"), 1);
+    let sh = this.shareables(menu), sg = this.singles(menu);
+    if ([...sh, ...sg].some(this.isDish)) { sh = sh.filter(this.isDish); sg = sg.filter(this.isDish); }   // 회식 요리 위주로
+    const potOnly = [...sh, ...sg].length && [...sh, ...sg].every(m => POT.test(m.name));
+    if (potOnly) { const base = [...sh, ...sg][0].name.replace(SIZE, ""); const keep = m => m.name.replace(SIZE, "") === base; sh = sh.filter(keep); sg = sg.filter(keep); }   // 감자탕집 = 감자탕만
+    const shared = by(sh, 5), singles = by(sg, 3);
+    const smallSides = by(this.valid(menu).filter(m => m.kind === "side" && (m.serves || 1) === 1 && FINISH.test(m.name) && !potOnly), 2);
+    const rice = by(this.valid(menu).filter(m => m.kind === "rice" && (!potOnly || POT_FINISH.test(m.name))), 1);
     const pool = [...shared.map(i => ({ item: i, max: 3 })), ...singles.map(i => ({ item: i, max: n })),
                   ...smallSides.map(i => ({ item: i, max: 2 })), ...rice.map(i => ({ item: i, max: n }))];
     if (!shared.length && !singles.length) return null;
@@ -687,13 +754,20 @@ const showMisa = () => S.zones.has("misa") || S.sort === "misa";
 function renderFilters() {
   const zones = S.data.meta.zones || [];
   const pp = B().per_person;
-  const chip = (group, val, label) => `<button class="chip cut-s" data-g="${group}" data-v="${esc(val)}" aria-pressed="${S[group].has(val)}">${esc(label)}</button>`;
-  $("#zoneRow").innerHTML = '<span class="lab">권역</span>' + zones.map(z => chip("zones", String(z.id), `${z.label} ${z.max_drive_min}분`)).join("")
-    + chip("zones", "misa", `${MISA.label} 도보 ${MISA.walkMax}분`);
-  $("#budgetRow").innerHTML = '<span class="lab">식대</span>' +
-    chip("budgets", "13K_PERFECT", `1인 ${fmtK(pp)}원 이내`) + chip("budgets", "13K_COMBO", "N빵 시 이내") + chip("budgets", "13K_OVER_MINOR", "소폭 초과 포함");
+  const chip = (group, val, label, sub) => `<button class="chip cut-s${sub ? " two" : ""}" data-g="${group}" data-v="${esc(val)}" aria-pressed="${S[group].has(val)}">${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
+  const site = S.data.meta.anchor?.label || "현장";
+  $("#basis").innerHTML = `<span><span class="k">기준</span><b>${esc(site)}</b> 출발 · 차량 편도 시간</span>${(() => { const k = PM(), pc = k ? PCFG(k) : null;
+      return k === "team" ? `<span>팀 회식비 <b>총 ${won(pc.total || 100000)}</b></span>` : k ? `<span>전체 회식 <b>1인 ${won(pc.per_person || 40000)}</b> 눈치선</span>` : `<span>점심 식대 <b>1인 ${won(pp)}</b></span>`; })()}`;
+  $("#zoneRow").innerHTML = '<span class="lab">거리</span>' + zones.map((z, i) => chip("zones", String(z.id), z.label,
+      i === 0 ? `현장에서 차 ${z.max_drive_min}분 이내` : `현장에서 차 ${zones[i - 1].max_drive_min + 1}~${z.max_drive_min}분`)).join("")
+    + chip("zones", "misa", MISA.label + " 근처", `역에서 걸어서 ${MISA.walkMax}분 이내`);
+  const pk = PM();
+  $("#budgetRow").innerHTML = pk ? '<span class="lab">회식비</span>' + chip("budgets", "PARTY_FIT", pk === "team" ? "팀 회식비 안만" : "1인 눈치선 안만")
+    + `<span class="note" style="align-self:center">입력한 인원 기준 예상 주문으로 판단</span>` : '<span class="lab">식대</span>' +
+    chip("budgets", "13K_PERFECT", `혼자 ${fmtK(pp)}원 이내`, "1인 메뉴 한 그릇") + chip("budgets", "13K_COMBO", "같이 시켜 정산하면 이내", "2~4인 메뉴 인원수로 정산") +
+    chip("budgets", "13K_OVER_MINOR", `${fmtK(B().over_minor_margin || 2000)}원 초과까지`, "조금 넘어도 보기");
   $("#optRow").innerHTML = '<span class="lab">조건</span>' +
-    chip("opts", "park", "주차 가능") + chip("opts", "graded", "B등급 이상") + chip("opts", "unvisited", "안 가본 집");
+    chip("opts", "park", "주차 가능") + chip("opts", "graded", "B등급 이상") + chip("opts", "unvisited", "안 가본 집", "이 폰에서 방문 체크 기준");
   $("#themeRow").innerHTML = '<span class="lab">테마</span>' + THEMES.map(t => chip("themes", t.id, t.label)).join("");
 }
 
@@ -705,7 +779,8 @@ function filtered() {
     if (m.party && (!r.party || /식사 위주|단체석·홀/.test(r.party[m.party].cut || ""))) return false;
     for (const t of S.themes) { const T = THEMES.find(x => x.id === t); if (T && !T.f(r)) return false; }
     if (S.zones.size && !S.zones.has(String(r.access.zone)) && !(S.zones.has("misa") && misaWalk(r) <= MISA.walkMax)) return false;
-    if (S.budgets.size) {
+    if (m.party) { if (S.budgets.has("PARTY_FIT") && !partyCalc(r, m.party).plan?.fits) return false; }
+    else if ([...S.budgets].some(v => v !== "PARTY_FIT")) {
       const okSet = new Set(S.budgets);
       if (okSet.has("13K_OVER_MINOR")) { okSet.add("13K_PERFECT"); okSet.add("13K_COMBO"); }
       if (!okSet.has(r.budget.solo_class)) return false;
@@ -727,6 +802,7 @@ function filtered() {
     dist: (a, b) => a.access.drive_min - b.access.drive_min,
     misa: (a, b) => misaWalk(a) - misaWalk(b) || rec(b) - rec(a),
     price: (a, b) => minPrice(a) - minPrice(b),
+    taste: (a, b) => b.score.parts.taste.pt - a.score.parts.taste.pt || (b.taste_src?.bonus || 0) - (a.taste_src?.bonus || 0) || rec(b) - rec(a),
     score: (a, b) => (eff(b).grade == null ? -1 : eff(b).total) - (eff(a).grade == null ? -1 : eff(a).total),
   };
   return list.sort(sorters[S.sort]);
@@ -747,7 +823,7 @@ function plaque(r, lg, sc = r.score) {
 }
 const gradeName = r => (r.score.grade ? GRADE[r.score.grade].L + "등급" : "");
 function legendHtml() {
-  const gr = S.data.meta.grades || { three: 90, two: 80, one: 70 };
+  const gr = S.data.meta.grades || { three: 86, two: 80, one: 70 };
   const cut = { 3: gr.three, 2: gr.two, 1: gr.one };
   return [3, 2, 1].map(g => `<span><b>${GRADE[g].L}</b>${GRADE[g].name} ${cut[g]}점↑</span>`).join("");
 }
@@ -755,7 +831,7 @@ function moneyLine(r) {
   const b = r.budget, pp = B().per_person;
   switch (b.solo_class) {
     case "13K_PERFECT": return `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">식대 내</span>`;
-    case "13K_COMBO": return `${b.combo.n}인 N빵 시 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 내</span>`;
+    case "13K_COMBO": return `${b.combo.n}인 메뉴 정산 시 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 내</span>`;
     case "13K_OVER_MINOR": return `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">개인 +${won(b.over_amount)}</span>`;
     case "OVER": return b.solo_min ? `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">식대 초과</span>` : (b.combo ? `${b.combo.n}인 이상 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 초과</span>` : `나눠 먹는 메뉴 위주<span class="tag">식대 초과</span>`);
     default: return `<span style="color:var(--mute)">가격 미확인</span>`;
@@ -790,9 +866,11 @@ function renderToday() {
   el.hidden = !slots.length;
   el.innerHTML = slots.map(([k, r, d]) => `<button class="card cut cutb" data-id="${esc(r.id)}"><div class="k">${k}</div><div class="nm">${esc(r.name)}</div><div class="d">${d(r)}</div></button>`).join("");
 }
+const CERT_BADGES = new Set(["BLUERIBBON", "BLUEPICK", "CENTURY", "MOBUM", "GOODPRICE", "MEDIA"]);
 function badgeLabel(code) {
   return { BIB: "식대 가성비", SPEED50: "50분 스피드컷", TEAM100K: `${fmtK(B().team_cap)}원 회식왕`, SOLO: "혼밥 성지",
-    STAFF_VERIFIED: "임직원 검증", UNEXPLORED: "미개척 로컬", NEW: "신규" }[code] || code;
+    STAFF_VERIFIED: "임직원 검증", UNEXPLORED: "미개척 로컬", NEW: "신규",
+    BLUERIBBON: "블루리본", BLUEPICK: "블루리본 Pick", CENTURY: "백년가게", MOBUM: "모범음식점", GOODPRICE: "착한가격업소", MEDIA: "방송 소개" }[code] || code;
 }
 function zoneLabel(z) { return (S.data.meta.zones || []).find(x => x.id === z)?.label || ""; }
 
@@ -810,14 +888,14 @@ function render() {
         <div class="score">${plaque(r, false, e)}${graded ? `<div class="pts">${e.total}점</div>` : ""}</div>
       </div>
       <div class="facts">
-        ${showMisa() ? `<span class="fact">${ICON.clock}${MISA.label} 도보 ${misaWalk(r)}분</span>` : `<span class="fact">${ICON.car}${Math.round(r.access.drive_min)}분</span>`}
+        ${showMisa() ? `<span class="fact">${ICON.clock}${MISA.label} 도보 ${misaWalk(r)}분</span>` : `<span class="fact">${ICON.car}현장에서 ${Math.round(r.access.drive_min)}분</span>`}
         <span class="fact">${ICON.park}${esc(r.parking.type)}</span>
         ${closedToday(r) ? `<span class="fact off">오늘(${TODAY}) 휴무</span>` : ""}
         ${S.mode === "speed" ? `<span class="fact">${ICON.clock}왕복+식사 약 ${r.est_lunch_min}분</span>` : ""}
       </div>
       <div class="money">${pq ? partyLine(pq) : moneyLine(r)}</div>
       ${pq && pq.cut ? `<div class="cutnote">${esc(pq.cut)}</div>` : ""}
-      ${r.badges.filter(c => c !== "UNEXPLORED").length ? `<div class="badges">${r.badges.filter(c => c !== "UNEXPLORED").map(c => `<span class="badge cut-s${c === "UNEXPLORED" || c === "NEW" ? " alt" : ""}">${esc(badgeLabel(c))}</span>`).join("")}</div>` : ""}
+      ${r.badges.filter(c => c !== "UNEXPLORED").length ? `<div class="badges">${r.badges.filter(c => c !== "UNEXPLORED").map(c => `<span class="badge cut-s${c === "UNEXPLORED" || c === "NEW" ? " alt" : CERT_BADGES.has(c) ? " cert" + (c.startsWith("BLUE") ? " blue" : "") : ""}">${esc(badgeLabel(c))}</span>`).join("")}</div>` : ""}
       ${tip ? `<div class="tip">${esc(tip.text)}</div>` : ""}
       ${S.visited.has(r.id) ? '<span class="stamp">방문</span>' : ""}
     </button>`;
@@ -855,8 +933,8 @@ function drawDetail() {
     <div class="sub">${esc(r.category.main)}${r.category.sub ? " · " + esc(r.category.sub) : ""} · ${esc(zoneLabel(r.access.zone))} · 차량 ${Math.round(r.access.drive_min)}분${r.access.drive_src === "est" ? "(추정)" : ""}${misaWalk(r) <= 25 ? ` · ${MISA.label} 도보 ${misaWalk(r)}분` : ""}</div>
     <div class="sub">${esc(r.address)}${r.geo && r.geo.approx ? ' <span class="tag">위치 대략 · 거리 오차 있음</span>' : ""}</div>
     <div class="acts">
-      ${r.links.kakao ? `<a class="act cut-s" href="${esc(r.links.kakao)}" target="_blank" rel="noopener">카카오맵</a>` : ""}
-      <a class="act cut-s" href="${esc(r.links.naver_search)}" target="_blank" rel="noopener">네이버 검색</a>
+      <a class="act cut-s" href="${esc(kakaoUrl(r))}" target="_blank" rel="noopener">카카오맵</a>
+      <a class="act cut-s" href="${esc(naverUrl(r))}" target="_blank" rel="noopener">네이버 지도</a>
       <button class="act cut-s" data-act="share">카톡 공유 문구</button>
       <button class="act ghost cut-s cutb" data-act="visit" aria-pressed="${visited}">${visited ? "방문함" : "방문 체크"}</button>
     </div>
@@ -873,6 +951,7 @@ function drawDetail() {
     ${parts.map(([k, lab]) => { const p = sc.parts[k]; const by = p.by.replace("rule+", "");
       const byTxt = p.by.startsWith("rule+") ? "규칙 계산 + " + (BY_LABEL[by] || by) : (BY_LABEL[p.by] || p.by);
       return `<div class="bar"><span>${lab}</span><span class="tr"><span class="fi" style="width:${Math.round(p.pt / p.max * 100)}%"></span></span><span style="text-align:right">${p.pt}/${p.max}</span><span class="by">${esc(byTxt)}${p.ev ? " · 근거 " + p.ev : ""}</span></div>`; }).join("")}
+    ${r.taste_src ? `<div class="tsrc"><span class="note" style="margin:0">맛 근거</span> ${r.taste_src.why.length ? r.taste_src.why.map(esc).join(" · ") + ` <b>+${r.taste_src.bonus}</b>` : "후기 평가만 있음"}${r.taste_src.verified === false ? ` <span class="tpend">맛 검증 대기 · S등급 보류</span>` : ""}</div>` : ""}
     ${sc.adj.map(a => `<div class="adj">감점 ${a.pt} · ${esc(a.label || a.code)}</div>`).join("")}
     <div class="legend legend-box">${legendHtml()}</div>
     ${r.flags.length ? `<div style="margin-top:10px">${r.flags.map(f => `<div class="warn">주의 · ${esc(f.label)} (근거 ${f.n})</div>`).join("")}</div>` : ""}
@@ -934,7 +1013,7 @@ function drawNbbang() {
     res.plans.map((p, i) => `<div class="plan${i === 0 ? " best" : ""}">
       <div class="t"><span>${i === 0 ? "추천" : "대안 " + i} · 합계 ${won(p.cost)}</span><b>1인 ${won(Math.ceil(p.cost / CUR.nb / 10) * 10)}</b></div>
       <div class="it">${p.lines.map(esc).join(" + ")}</div></div>`).join("");
-  $("#nbSec").innerHTML = `<h3><span class="l">식대</span> <span class="b">N빵 계산기</span></h3>
+  $("#nbSec").innerHTML = `<h3><span class="l">식대</span> <span class="b">정산 계산기</span></h3>
     <div class="seg">${segs}</div>
     <div class="note">${CUR.nb}명 합산 한도 ${won(res.cap)} 안에서 가장 든든한 조합</div>
     <div class="calc-out">${out}</div>`;
@@ -968,10 +1047,10 @@ function drawTeam() {
 function shareText(r) {
   const dep = (() => { const t = 11 * 60 + 50 - Math.ceil(r.access.drive_min / 5) * 5; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; })();
   const b = r.budget;
-  const price = b.solo_class === "13K_COMBO" ? `${b.combo.n}인 N빵 1인 ${won(b.combo.per_person)}` : b.solo_min ? `1인 ${won(b.solo_min)}부터` : "가격 미확인";
+  const price = b.solo_class === "13K_COMBO" ? `${b.combo.n}인 메뉴 정산 1인 ${won(b.combo.per_person)}` : b.solo_min ? `1인 ${won(b.solo_min)}부터` : "가격 미확인";
   const lines = [`오늘 점심 ${r.name}${gradeName(r) ? " (" + gradeName(r) + ")" : ""}`, `${dep} 출발 · 차량 ${Math.round(r.access.drive_min)}분 · 주차 ${r.parking.type}`, price];
   if (r.tips[0]) lines.push(r.tips[0].text);
-  if (r.links.kakao) lines.push(r.links.kakao);
+  lines.push(kakaoUrl(r));
   return lines.join("\n");
 }
 
@@ -1245,7 +1324,7 @@ const SMART_LUNCH = [
 ];
 const smartQuip = () => SMART_LUNCH[Math.floor(Math.random() * SMART_LUNCH.length)];
 function smartFrame() {
-  const pol = S.data?.meta?.policy || {}, sign = [S.data?.meta?.anchor?.label, pol.signer].filter(Boolean).join(" ");
+  const sign = S.data?.meta?.anchor?.label || "";
   return `<div class="smart"><div class="sbar"><div class="t">현장 안전 · 보건 경영방침</div><div class="o"></div><div class="s"></div></div>
     <ol>${SMART.map(([L, c, rest]) => `<li><span class="${c}">${L}</span>${rest}</li>`).join("")}</ol>
     ${sign ? `<div class="sg">${esc(sign)}</div>` : ""}</div>`;
@@ -1299,7 +1378,7 @@ $("#rouletteBtn").addEventListener("click", openRoulette);
 $("#hubBtn").addEventListener("click", () => openHub());
 $("#smartBtn").addEventListener("click", () => openHub("smart"));
 $("#footSmart").addEventListener("click", () => smartEgg("foot"));
-{ let taps = 0, tt; document.querySelector(".top .logo").addEventListener("click", () => {
+{ let taps = 0, tt; document.querySelector("#wordmark").addEventListener("click", () => {
     clearTimeout(tt); tt = setTimeout(() => (taps = 0), 1500); if (++taps >= 5) { taps = 0; smartEgg("logo"); } }); }
 { let buf = ""; document.addEventListener("keydown", e => {
     if (e.target.matches("input,select,textarea")) return;
@@ -1322,7 +1401,7 @@ $("#hub").addEventListener("click", async e => {
   if (h === "copyplan" || h === "copyvote") toast((await copyText(h === "copyplan" ? planText() : voteText())) ? "복사했습니다. 단톡방에 붙여넣으세요." : "복사하지 못했습니다.");
 });
 $("#changesBar").addEventListener("click", openChanges);
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (!b) return; S.mode = b.dataset.mode; renderTabs(); renderPartyBar(); render(); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (!b) return; S.mode = b.dataset.mode; renderTabs(); renderFilters(); renderPartyBar(); render(); });
 $("#partyBar").addEventListener("input", e => {
   if (e.target.id !== "pnIn") return;
   const v = Math.round(+e.target.value); if (!(v >= 2 && v <= 80)) return;
