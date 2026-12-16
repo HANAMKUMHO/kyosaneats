@@ -1,0 +1,113 @@
+# ─────────────────────────────────────────────────────────────
+#  공개 설정 (공개 저장소에 그대로 보임)
+#  현장명·주소·식대 기준처럼 외부에 보이면 안 되는 값은
+#  GitHub Secret  SITE_PRIVATE_YML  에 넣으면 이 파일 값을 덮어씀
+# ─────────────────────────────────────────────────────────────
+
+anchor:
+  label: "현장"              # SITE_PRIVATE_YML 에서 실제 현장명으로 덮어씀
+  lat: null                  # SITE_PRIVATE_YML 에서 현장 위도 (구글지도에서 현장을 길게 누르면 표시)
+  lng: null                  # SITE_PRIVATE_YML 에서 현장 경도
+  dong: ""                   # 좌표가 없을 때 대체: 이 동(예: 천현동) 식당들의 중앙 위치를 기준점으로 사용
+
+search_radius_m: 7000        # 수집 반경 (Zone 3 포괄)
+
+home_station:               # 직원 거주지 기준 역 — 기동성·주차 점수는 현장(차량)과 이 역(도보) 중 유리한 쪽 적용
+  label: "미사역"
+  lat: 37.5631
+  lng: 127.1929
+  road_factor: 1.25          # 직선거리 → 실제 걷는 거리
+  m_per_min: 70              # 도보 속도
+  walk_ok_min: 15            # 이 안쪽이면 주차 걱정 없음
+zones:                       # 실제 편도 차량 시간(분)으로 자동 분류
+  - { id: 1, label: "초근접", max_drive_min: 5 }
+  - { id: 2, label: "미사권", max_drive_min: 12 }
+  - { id: 3, label: "확장권", max_drive_min: 20 }
+
+drive_estimate:              # 길찾기 API 미사용 시 직선거리 기반 추정
+  road_factor: 1.3           # 직선거리 → 도로거리 보정
+  speed_kmh: 30              # 시내 평균 속도
+  overhead_min: 1.5          # 출차·주차 시간
+
+budget:
+  per_person: 13000
+  over_minor_margin: 2000
+  team_cap: 100000
+  team_target: [85000, 95000]
+  team_food_servings_per_person: 1.0
+  drink_level: { light: 0.5, normal: 1.0, heavy: 1.8 }
+  default_drink_price: 5000
+
+selection:                   # 수집 대상 선정
+  max_restaurants: 220       # 채점·화면 노출 상한
+  max_zone1: 120             # Zone 1은 인기도와 무관하게 우선 포함
+  exclude_category_keywords: ["까페", "카페", "키즈", "라이브", "감성주점", "이동조리", "출장조리", "제과", "떡"]
+  discovery_queries:         # Zone 2·3 인기도: 아래 검색 결과에 이름이 많이 나온 식당 우선 (Tavily 1회씩)
+    - "하남 미사역 점심 맛집"
+    - "미사 맛집 추천 직장인 점심"
+    - "하남 덕풍동 신장동 맛집"
+    - "하남시청 근처 맛집"
+    - "하남 감일 맛집"
+    - "위례 하남 맛집"
+    - "하남 회식 장소 추천"
+    - "하남 기사식당 백반"
+    - "하남 국밥 맛집"
+    - "팔당 맛집"
+    - "하남 천현동 교산 맛집"
+    - "하남 고기집 회식"
+  locality_tokens: ["하남", "미사", "감일", "교산", "천현", "덕풍", "신장", "창우", "풍산", "춘궁", "위례", "팔당", "망월", "선동", "감북", "초이"]
+
+sources:
+  tavily: true
+  staff_sheet: false         # 직원 리뷰 백엔드 (나중에 추가 시 true + GAS_URL·GAS_EXPORT_TOKEN)
+
+tavily:
+  query: "{name} {area} 메뉴 가격 주차 솔직후기"      # 1차: 후기·메뉴
+  price_query: "{name} {area} 메뉴판 가격"            # 1차 결과에 가격(○,○○○원)이 없을 때만 (+1크레딧)
+  review_query: "{name} {area} 방문 후기 내돈내산"     # 같은 식당 후기가 2건 미만일 때만 (+1크레딧)
+  search_depth: basic        # 1크레딧/회 (advanced는 2크레딧)
+  max_results: 5
+  max_sources_used: 4        # LLM에 넘기는 근거 글 수
+  max_chars_per_source: 1500 # 키워드 문장만 발췌해 이 길이로 자름
+  monthly_credit_budget: 900 # 무료 1,000크레딧 중 사용 상한 (여유 100)
+                             # 220곳 × 1~3회 + 탐색 12회 ≈ 450~680크레딧 → 상한 안에 들어옴
+
+public_data:                 # 행정안전부_식품_일반음식점 조회서비스 (식당 목록·위치·영업상태)
+  region_codes: ["4040000"]  # 개방자치단체코드: 하남시 (서울 강동구 등 추가 시 코드 추가)
+  region_check:              # 코드 검증용 — 결과 주소에 이 단어가 없으면 중단
+    "4040000": "하남시"
+  only_open: true            # 영업 중(영업상태코드 01)만
+  page_size: 100
+  max_pages: 400
+
+weights:
+  staff_vs_external: 3       # 직원 근거 1건 = 외부 근거 3건
+  min_evidence_for_grade: 2  # 근거(광고 제외) 2건 미만 → 별점 없이 '미개척 로컬'
+  min_tip_sources: 1         # 인사이더 팁 노출 최소 근거 수
+  ad_hidden_ratio: 0.7       # 광고 비율 이 이상 + 직원 리뷰 0건 → 숨김
+
+grades: { three: 90, two: 80, one: 70 }
+
+party:                       # 회식 평가 (점심 등급과 별도) — 인원·1인 예산은 현장 기준에 맞게 고쳐 쓰세요
+  team: { n: 4,  total: 100000, food_servings_per_person: 1.5, drink: normal }   # 팀 회식 — 팀 전체 10만 원선 (1인 한도 = 10만 ÷ 인원). 인원은 화면에서 바꿔 계산
+  all:  { n: 25, per_person: 40000, food_servings_per_person: 1.5, drink: normal, soft: true }   # 전체 회식 — 상한 없음, 1인 4만 원은 '눈치선' 참고값, 단체석+홀 필수. n은 기본값이고 화면에서 예상 인원 입력
+
+display:
+  hide_unexplored: true      # 후기 2건 미만(미개척)은 화면에서 뺌. 다음 달 후기가 쌓이면 자동으로 다시 나타남
+
+llm:
+  model: "claude-haiku-5-5"
+  max_tokens: 1400
+  use_batch_api: true        # Message Batches (요금 50% 할인, 처리 수 분~수십 분)
+  batch_timeout_min: 120     # 초과 시 남은 건 일반 호출로 처리
+  prompt_version: "screen_v1"
+
+encryption:
+  pbkdf2_iterations: 300000  # 화면 복호화와 같은 값 (변경 시 화면도 함께 변경)
+
+mock:                        # --mock 실행용 가상 기준점 (실제 현장 아님)
+  anchor:
+    label: "샘플 현장"
+    address: "(모의 실행)"
+    lat: 37.5200
+    lng: 127.2100

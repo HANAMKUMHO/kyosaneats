@@ -1,0 +1,11530 @@
+# 교산 A-3 밥슐랭 — 직접 조사 데이터 (사람이 고쳐도 됨, 자동 실행 시 기본값으로 유지)
+version: 1
+checked: 2026-12
+note: 직접 조사 1차판. 공개 웹 페이지(지역 커뮤니티 업체 정보·관광공사 소개·하남시 모범음식점·맛집 앱)를 읽고 요약한 사실만 기록. 원문·후기 문장은 저장하지 않음.
+places:
+- id: c:52413099bf
+  name: 유담들밥 하남점
+  address: 경기도 하남시 검단산로 263
+  category:
+    main: 한식
+    sub: 한정식
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 12첩 반상·솥밥, 수랏상 2인 세트(보리굴비·제육), 셀프바, 단체 모임 많음, 일부 불친절·테이블 좁음 지적, 수라상 만찬 2인(압력돌솥밥+20첩+보리굴비+직화제육), 반찬 리필, 유기그릇, 테이블 간격 넓음
+  sources:
+  - domain: polle.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: polle.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 수라상만찬(2인)
+    price: 58000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 8
+    side_soup: 7
+    no_decline: 3
+    serving_speed: 5
+    workwear_friendly: 5
+    hygiene_service: 4
+    group_seating: true
+    room: false
+  pros:
+  - 12첩 반상
+  - 넓은 주차장
+  cons:
+  - 불친절 지적
+  - 테이블 좁음
+  keywords:
+  - 솥밥
+  - 보리굴비
+  - 청국장
+  tips:
+  - 셀프바 반찬 리필 가능
+  flags: []
+  confidence: low
+- id: c:81b86019d4
+  name: 창모루
+  address: 경기도 하남시 검단산로 301
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.539311
+    lng: 127.233213
+    src: osm-poi
+  checked: 2026-12
+  summary: 해물칼국수·칼제비·손만두, 양 매우 많음, 점심 줄 김(11:30 권장), 만두 조기 품절, 혼밥 가능, 위생 지적 과거 1건, 칼국수 매운맛 선택, 혼밥 가능, 어르신·가족 손님, 예전보다 가격 올랐다는 단골 평
+  sources:
+  - domain: polle.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: polle.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: polle.com
+    date: '2023'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 해물칼국수
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물칼제비
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물수제비
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 만두
+    price: 7000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 해물파전
+    price: 13000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 제육볶음
+    price: 13000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 낙지볶음
+    price: 18000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 4
+    serving_speed: 6
+    workwear_friendly: 8
+    hygiene_service: 5
+    group_seating: true
+    room: false
+  pros:
+  - 양 매우 많음
+  - 칼제비·손만두
+  cons:
+  - 점심 줄 김
+  - 만두 조기 품절
+  keywords:
+  - 칼제비
+  - 해물칼국수
+  - 손만두
+  tips:
+  - 11:30 전 도착 권장
+  - 4인이면 3인분+만두로 충분
+  flags: []
+  confidence: mid
+- id: c:1cb699bf09
+  name: 송담추어탕 하남검단산점
+  address: 하남시 창우동
+  category:
+    main: 한식
+    sub: 추어탕
+  geo:
+    lat: 37.535961
+    lng: 127.229918
+    src: dong
+  checked: 2026-12
+  summary: 연중무휴, 깨끗·친절 후기 다수, 가마솥밥, 프랜차이즈, 추어탕·돈가스 맛있고 빨리 나옴, 시래기 구수, 돌솥밥, 주차 넓음
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 송담추어탕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 송담추어탕(특)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰이추어탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수제비추어탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 통추어탕
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 깔끔·친절
+  - 연중무휴
+  cons:
+  - 프랜차이즈
+  keywords:
+  - 추어탕
+  - 가마솥밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:bc72bb03b1
+  name: 덕풍회관
+  address: 하남시 덕풍동 덕풍시장 인근
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.545159
+    lng: 127.202179
+    src: dong
+  checked: 2026-12
+  summary: 쪽갈비 소금·간장·양념, 친절·깔끔, 덕풍시장 쪽갈비(소금·간장·매운양념), 당근 후기 6건(일부 홍보성 문구 의심), 사장님 친절·매장 깔끔 후기, 남은 고기 포장
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: true
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 쪽갈비(간장)
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 쪽갈비(양념)
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우등심 150g
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 한우모듬
+    price: 39000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 쪽갈비
+  - 매장 깔끔
+  cons: []
+  keywords:
+  - 쪽갈비
+  - 한우등심
+  tips: []
+  flags:
+  - 후기 일부 홍보성 의심
+  confidence: low
+- id: c:1d92acc704
+  name: 큰댁감자탕
+  address: 하남시 덕풍동
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.545159
+    lng: 127.202179
+    src: dong
+  checked: 2026-12
+  summary: 솥밥 뼈해장국 대표, 감자탕, 하남시청 앞 큰댁설렁탕 계보, 일요일 21시까지, 다이닝코드 미사 감자탕 비교 목록 다수 등장
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 황태콩나물국밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 뼈해장국
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양평선지해장국
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수제돈까스
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 감자탕(소)
+    price: 33000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 감자탕(중)
+    price: 39000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 감자탕(대)
+    price: 44000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 솥밥 뼈해장국
+  cons: []
+  keywords:
+  - 뼈해장국
+  - 감자탕
+  tips: []
+  flags: []
+  confidence: low
+- id: c:031f0dd4c8
+  name: 제주덕구
+  address: 하남시 덕풍동 하남풍산역 인근
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.550606
+    lng: 127.207191
+    src: osm-poi
+  checked: 2026-12
+  summary: 제주 오겹살·목살 초벌, 단체석, 회식 적합, 예약 가능, 다이닝코드 하남미사 삼겹살 평점 4.9, 1인 4만 원 안팎, 무료주차, 가족·회식 방문
+  sources:
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 커플용 한라산세트(오겹·목살·가브리·김치찌개)
+    price: 65000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 오목세트(오겹·목살·멜조림·알깨밥)
+    price: 83000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 초벌 제공
+  - 단체석
+  cons: []
+  keywords:
+  - 오겹살
+  - 목살
+  tips: []
+  flags: []
+  confidence: low
+- id: c:17ab81c7d5
+  name: 몽촌토성보리밥손칼국수
+  address: 경기도 하남시 월호로 48-7
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.553898
+    lng: 127.209823
+    src: osm-poi
+  checked: 2026-12
+  summary: 보리밥칼국수·낙지덮밥·해물파전·보쌈, 여름 콩국수, 연중무휴, 큰 주차장, 노포 분위기, 다이닝코드 덕풍동 1위(4.5), 메뉴 적고 빨리 나옴, 아이·어르신 손님 많음, 1인 1.2~1.4만 원, 가성비
+  sources:
+  - domain: visitkorea
+    date: 2026-10
+    weight: 1
+    ad: false
+  - domain: view.nate.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2023'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 양푼보리밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 보리밥칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고기만두(4알)
+    price: 6000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: 16:00-17:00
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 보리밥+칼국수
+  - 큰 주차장
+  cons:
+  - 주말 웨이팅
+  keywords:
+  - 보리밥
+  - 칼국수
+  - 보쌈
+  tips:
+  - 브레이크 16~17시
+  - 주말 점심 피크엔 대기
+  flags: []
+  confidence: mid
+- id: c:36c35654a7
+  name: 원조마포소금구이
+  address: 경기도 하남시 덕풍동로 111-15
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.551417
+    lng: 127.208146
+    src: osm-poi
+  checked: 2026-12
+  summary: 목살 소금구이(묻지마), 날치알 리조또·된장찌개, 저녁 붐빔, 단체테이블, 예약 가능, 건물 주차, 시그니처 꼬들살 '묻지마' 호평, 리조또 3천·냉면 5천 원
+  sources:
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 갈매기
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 하얀고기
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 묻지마(꼬들살)
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비살
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 목살 소금구이
+  cons:
+  - 저녁 붐빔
+  keywords:
+  - 묻지마
+  - 리조또
+  tips: []
+  flags: []
+  confidence: low
+- id: c:69cc4496db
+  name: 소나무집
+  address: 경기도 하남시 검단산로 342-13
+  category:
+    main: 한식
+    sub: 백숙
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 엄나무 누룽지 토종닭·오리백숙 세트(누룽지죽·메밀전), 능이백숙·묵은지 닭볶음탕, 양 매우 많음(5~6명 1세트), 룸·예약, 점심 회식 후기, 11:00~21:30, 다이닝코드 백숙 4.3, 다이닝코드 맛4.6·가격3.9, 부모님 모시기 좋은 보양식
+  sources:
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: polle.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: polle.com
+    date: '2025'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 엄나무누룽지 토종닭백숙(2~3인)
+    price: 75000
+    unit: 기타
+    serves: 3
+    kind: main
+  - name: 엄나무누룽지 오리백숙(2~3인)
+    price: 85000
+    unit: 기타
+    serves: 3
+    kind: main
+  - name: 자연능이 토종닭백숙(2~3인)
+    price: 85000
+    unit: 기타
+    serves: 3
+    kind: main
+  - name: 도토리묵무침
+    price: 25000
+    unit: 중
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 3
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: true
+  pros:
+  - 양 매우 많음
+  - 룸 있음
+  cons:
+  - 조리 오래 걸림
+  keywords:
+  - 누룽지백숙
+  - 능이백숙
+  - 메밀전
+  tips:
+  - 백숙 1세트가 5~6명 분량
+  - 점심 회식은 예약 후 방문
+  flags: []
+  confidence: mid
+- id: c:9cb82db011
+  name: 털보집
+  address: 경기도 하남시 검단산로 379
+  category:
+    main: 한식
+    sub: 민물매운탕
+  geo:
+    lat: 37.54204
+    lng: 127.240591
+    src: osm-poi
+  checked: 2026-12
+  summary: 민물장어·매운탕·송어회, 미나리 듬뿍, 수제비 사리, 팔당대교 조망, 노포, 연중무휴, 팔당대교 인근 강변 노포, 섞어매운탕·쏘가리찜·장어, 매운탕 시원하다는 평, 위생·친절 아쉬움, 주차장 좁아 도로 주차
+  sources:
+  - domain: visitkorea
+    date: 2026-09
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 장어 1마리
+    price: 40000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 메기매운탕 소(2인)
+    price: 46000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 섞어매운탕 소(2인)
+    price: 49000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 섞어매운탕 중(3인)
+    price: 73000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 섞어매운탕 대(4인)
+    price: 98000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 7
+    hygiene_service: 4
+    group_seating: true
+    room: false
+  pros:
+  - 매운탕 시원
+  - 강변 경치
+  cons:
+  - 불친절
+  - 주차 협소
+  - 위생 염려
+  keywords:
+  - 민물매운탕
+  - 쏘가리찜
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:f61c7d46fc
+  name: 백년곰탕
+  address: 경기도 하남시 검단산로 283
+  category:
+    main: 한식
+    sub: 곰탕
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 곰탕·도가니탕·우거지탕·전복곰탕·수육, 06~22시 연중무휴, 건더기 푸짐, 김치·깍두기 호평, 등산객·시민 발길 꾸준, 무김치 호평
+  sources:
+  - domain: visitkorea
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 우거지탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 곰탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰양곰탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비탕
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 도가니탕
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 꼬리곰탕
+    price: 24000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 전복도가니탕
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: 06:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 건더기 푸짐
+  - 얼큰양곰탕
+  cons: []
+  keywords:
+  - 곰탕
+  - 얼큰양곰탕
+  - 도가니탕
+  tips:
+  - 아침 6시부터 영업
+  - 해장엔 얼큰양곰탕
+  flags: []
+  confidence: mid
+- id: c:b40b12c939
+  name: 하남미소
+  address: 하남시 신장동
+  category:
+    main: 한식
+    sub: 갈비
+  geo:
+    lat: 37.541017
+    lng: 127.215208
+    src: osm-poi
+  checked: 2026-12
+  summary: 한우·소갈비·갈비탕, 개별룸, 점심특선(불고기정식·육회비빔밥), 10년 영업, 갈비탕 왕갈비식 호평
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 갈비곰탕
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 전복갈비곰탕
+    price: 22000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 뚝배기불고기
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우우거지탕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 차돌된장찌개
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 함흥냉면
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 개별룸
+  - 왕갈비탕
+  cons:
+  - 가격대 높음
+  keywords:
+  - 갈비곰탕
+  - 육회비빔밥
+  tips:
+  - 점심특선 정식 있음
+  flags: []
+  confidence: mid
+- id: c:7ead522ab4
+  name: 미사리남원추어탕
+  address: 경기도 하남시 검단산로 349-4
+  category:
+    main: 한식
+    sub: 추어탕
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 하남시 모범음식점, 같은 주소·전화로 백암왕순대 간판 병행, 순대국 7~9천 원, 추어탕·돈까스도 판매, 셀프코너
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 토종순대국
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특순대국
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 모듬수육
+    price: 20000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 모범음식점
+  cons: []
+  keywords:
+  - 추어탕
+  - 순대국
+  tips: []
+  flags: []
+  confidence: low
+- id: c:227f536499
+  name: 미사풍천장어
+  address: 경기도 하남시 풍초로 6
+  category:
+    main: 한식
+    sub: 장어
+  geo:
+    lat: 37.546466
+    lng: 127.191732
+    src: osm-poi
+  checked: 2026-12
+  summary: 하남시 모범음식점, 장어구이, 점심특선 장어정식·덮밥 11~15시, 정식 장어는 반마리라 양 적다는 지적, 애견동반, 조용함
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 장어탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 장어정식(반마리)
+    price: 21000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 장어덮밥
+    price: 21000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 민물장어 한마리
+    price: 36000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 모범음식점
+  cons:
+  - 정식 양 적음
+  keywords:
+  - 장어구이
+  - 장어탕
+  tips:
+  - 장어탕 1만 원
+  flags: []
+  confidence: mid
+- id: c:b91eb2333f
+  name: 팔당원조칼제비칼국수
+  address: 경기도 하남시 미사동로40번길 178-35
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.56989
+    lng: 127.20544
+    src: dong
+  checked: 2026-12
+  summary: 하남시 모범음식점, 칼제비·팥죽, 다이닝코드 창우동 칼국수 4.3, 매장 크고 주차 넓음, 칼제비 맛있다는 평
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 얼큰칼제비(2인 이상)
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시원칼제비
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시원오만둥이칼제비
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 반반만두
+    price: 10000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 감자전
+    price: 13000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 부추전
+    price: 13000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 모범음식점
+  cons: []
+  keywords:
+  - 칼제비
+  - 팥죽
+  tips: []
+  flags: []
+  confidence: low
+- id: c:d278cfd911
+  name: 훈장골
+  address: 경기도 하남시 신평로 162
+  category:
+    main: 한식
+    sub: 갈비
+  geo:
+    lat: 37.546821
+    lng: 127.211281
+    src: osm-poi
+  checked: 2026-12
+  summary: 하남시 모범음식점, 한우·갈비, 소양념구이는 평범하다는 평, 2+1 표기와 실제 계산 금액이 달랐다는 불만 후기, 무료주차
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 소고기된장찌개
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기국밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 영양갈비탕
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕갈비탕(특)
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 8
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: true
+  pros:
+  - 무료 주차
+  cons:
+  - 계산 금액 혼선 후기
+  - 맛 평범
+  keywords:
+  - 소양념갈비
+  tips:
+  - 주문 전 가격 재확인
+  flags: []
+  confidence: mid
+- id: c:1774c86e75
+  name: 한채당
+  address: 경기도 하남시 미사동로 38
+  category:
+    main: 한식
+    sub: 한정식
+  geo:
+    lat: 37.570604
+    lng: 127.201731
+    src: osm-poi
+  checked: 2026-12
+  summary: 하남시 모범음식점, 한정식, 다이닝코드 3.9(11명), 고급 한정식 코스, 갈비찜 부드러움, 가격 부담, 개별룸·상견례
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한채당 떡갈비정식(평일 점심)
+    price: 32000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양반보리굴비정식
+    price: 42000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양반갈비찜정식
+    price: 42000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사대부정식
+    price: 58000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 1
+    workwear_friendly: 3
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 개별룸
+  - 갈비찜
+  cons:
+  - 가격 부담
+  keywords:
+  - 한정식코스
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:35bf102bd9
+  name: 아빠찜
+  address: 경기도 하남시 월호로 60
+  category:
+    main: 한식
+    sub: 코다리
+  geo:
+    lat: 37.553569
+    lng: 127.209919
+    src: near:월호로 48-6
+  checked: 2026-12
+  summary: 하남시 모범음식점, 아구찜·해물찜, 다이닝코드 4.4(16명), 하남풍산역·덕풍동 상위, 위생 평가 좋음, 가격 만족·보통 반반, 1인 2.5만 원 안팎, 연중무휴·예약, 가족 외식
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 시래기코다리조림+솥밥(점심)
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 보양칼국수
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 등심돈까스
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 속풀이아구탕(소)
+    price: 30000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 알탕(소)
+    price: 30000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 해물파전
+    price: 16000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 바다해물탕(소)
+    price: 55000
+    unit: 소
+    serves: 3
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 9
+    group_seating: true
+    room: false
+  pros:
+  - 코다리 솥밥 정식
+  - 위생 좋음
+  cons:
+  - 가격 보통
+  keywords:
+  - 코다리조림
+  - 아구탕
+  - 알탕
+  tips:
+  - 점심특선 코다리+솥밥
+  flags: []
+  confidence: mid
+- id: c:1a3dedc204
+  name: 먹보한우 하남점
+  address: 경기도 하남시 월호로 48-6
+  category:
+    main: 한식
+    sub: 소고기
+  geo:
+    lat: 37.553569
+    lng: 127.209919
+    src: osm-poi
+  checked: 2026-12
+  summary: 하남시 모범음식점, 한우, 왕갈비탕·갈비살, 10~16시 브런치 세트
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 얼큰왕갈비탕
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕갈비탕(특)
+    price: 24000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 브런치세트 갈비살(2인 이상)
+    price: 26000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생/양념 갈비살(3~4인)
+    price: 68000
+    unit: 기타
+    serves: 4
+    kind: main
+  - name: 먹보가족세트(3~4인)
+    price: 79000
+    unit: 기타
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 5
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 모범음식점
+  cons: []
+  keywords:
+  - 한우
+  tips: []
+  flags: []
+  confidence: low
+- id: c:4aeff4e2ae
+  name: 금강산감자탕
+  address: 경기도 하남시 검단산로218번길 20
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.535961
+    lng: 127.229918
+    src: dong
+  checked: 2026-12
+  summary: 하남시 모범음식점, 순대국·감자탕, 검단산 감자탕집, 가격 합리적·매장 쾌적, 가족모임, 볶음밥·아이스크림 서비스, 우거지감자탕 대중소, 포장 가능, 돈까스·뼈해장국도 푸짐, 매장 넓고 룸 있어 단체 회식 가능, 볶음밥 3천 원
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 뼈해장국
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 뼈해장국(특)
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 우거지감자탕(소)
+    price: 33000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 우거지감자탕(중)
+    price: 39000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 우거지감자탕(대)
+    price: 45000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 푸짐
+  - 매장 쾌적
+  cons: []
+  keywords:
+  - 우거지감자탕
+  - 뼈해장국
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:bd867844a1
+  name: 자올
+  address: 경기도 하남시 산곡동로 35
+  category:
+    main: 한식
+    sub: 한정식
+  geo:
+    lat: 37.506982
+    lng: 127.230465
+    src: osm-addr
+  checked: 2026-12
+  summary: 하남시 모범음식점, 한정식, 다이닝코드 4.2(6명), 정원 한정식, 예약해도 음식이 30분 걸렸다는 후기, 1인 4.5~5만 원, 무료주차
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 자올(구 점심정식)
+    price: 29000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 솔향기
+    price: 38000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 보리굴비정식
+    price: 42000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 가족정찬
+    price: 49000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:30'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 2
+    workwear_friendly: 3
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 정원 분위기
+  - 어른 모시기
+  cons:
+  - 음식 늦게 나옴
+  - 가격 높음
+  keywords:
+  - 한정식
+  - 갈비찜
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:b3074afb52
+  name: 팔당냉면
+  address: 하남시 창우동 팔당
+  category:
+    main: 한식
+    sub: 냉면
+  geo:
+    lat: 37.559238
+    lng: 127.204095
+    src: osm-poi
+  checked: 2026-12
+  summary: 물냉면·비빔냉면, 중식 메뉴 병행, 다이닝코드 하남 냉면 목록 상위(3.5~3.7), 다이닝코드 3.7(16명), 키오스크 선불, 냉면에 숯불고기 기본, 1인 1~1.1만 원, 무료주차
+  sources:
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 짜장
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 중식 요일메뉴
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 물냉면(숯불고기 포함)
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 비빔냉면(숯불고기 포함)
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 탕수육
+    price: 15000
+    unit: 중
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 5
+    group_seating: true
+    room: false
+  pros:
+  - 냉면+중식
+  cons: []
+  keywords:
+  - 물냉면
+  - 비빔냉면
+  tips: []
+  flags: []
+  confidence: low
+- id: c:5c03237f46
+  name: 하남돼지집 본점
+  address: 경기도 하남시 미사강변중앙로 43
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.564412
+    lng: 127.190057
+    src: osm-poi
+  checked: 2026-12
+  summary: 생삼겹살·모듬한판, 하남 대표 고기집, 명이나물 무한리필 후기, 체인 다른 지점 메뉴판 기준 삼겹살 1.6만 원, 하남미사 매장 모둠한판 4.9만 원
+  sources:
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: fanmaum.com
+    date: '2025'
+    weight: 1
+    ad: true
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 삼겹살(체인 공통가)
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 모둠한판
+    price: 49000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 생삼겹 한판
+  cons: []
+  keywords:
+  - 생삼겹살
+  tips:
+  - 명이나물 무한리필
+  flags: []
+  confidence: low
+- id: c:bb605ff236
+  name: 덕풍숯불갈비
+  address: 경기도 하남시 신장로 137
+  category:
+    main: 한식
+    sub: 돼지갈비
+  geo:
+    lat: 37.5384
+    lng: 127.202926
+    src: osm-poi
+  checked: 2026-12
+  summary: 숯불 돼지갈비 무한리필, 30년 업력, 30년 주인장 수제 양념, 숯불 향, 고기 질은 보통, 가족 단위 동네 고깃집, 11~23:30, 화요일 휴무, 4+2 행사 진행한 적 있음, 당근 3.6·후기 7, 양념구이·LA갈비 4인분 주문 시 2인분 추가(4+2) 행사, 불백정식은 된장찌개+6찬
+  sources:
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 불백정식
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 돼지찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 돼지양념구이 250g
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 통갈매기살
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소양념구이 200g
+    price: 28000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕갈비탕
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한돈꽃목살
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: LA소갈비
+    price: 28000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: 화
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 불백정식 9천 원
+  - 숯불 향
+  cons:
+  - 고기 질 보통
+  keywords:
+  - 돼지양념구이
+  - 불백정식
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:f6fa424969
+  name: 하남숯불닭갈비
+  address: 경기도 하남시 미사동로40번길 130
+  category:
+    main: 한식
+    sub: 닭갈비
+  geo:
+    lat: 37.566016
+    lng: 127.205586
+    src: osm-poi
+  checked: 2026-12
+  summary: 숯불닭갈비 소금·간장·고추장, 2~4인 세트, 닭갈비 부드러움, 된장 닭갈비 호평, 밑반찬 공장식·청결 지적, 양념 간 셈, 리뷰 조작 의심 언급, 1인 1.7만 원 안팎, 반려동물 메뉴 있음
+  sources:
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: polle.com
+    date: '2025'
+    weight: 2
+    ad: false
+  menu:
+  - name: 물막국수
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭개장
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 간장닭갈비
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소금닭갈비
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 2인세트
+    price: 52000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 3인세트
+    price: 71000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 8
+    side_soup: 6
+    no_decline: 4
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 4
+    group_seating: true
+    room: false
+  pros:
+  - 부드러운 닭갈비
+  cons:
+  - 청결 지적
+  - 간이 셈
+  keywords:
+  - 숯불닭갈비
+  - 된장닭갈비
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:1891b71230
+  name: 달마당쭈꾸미
+  address: 경기도 하남시 덕풍천서로 87
+  category:
+    main: 한식
+    sub: 쭈꾸미
+  geo:
+    lat: 37.548656
+    lng: 127.217183
+    src: osm-poi
+  checked: 2026-12
+  summary: 초승달·반달정식(쭈꾸미볶음·곤드레솥밥·묵사발·막국수), 수육·만두·돈까스, 치즈퐁듀, 연중무휴, 넓은 주차장, 미사리 대표 쭈꾸미, 정식 한 세트에 쭈꾸미·묵사발·메밀면·솥밥, 맛·가성비 좋다는 평, 건물 뒤 큰 비포장 주차장, 1인 2.5만 원 안팎
+  sources:
+  - domain: koreatriptips.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: esquirekorea.co.kr
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 초승달정식(직화쭈꾸미+솥밥+들깨메밀면+묵사발)
+    price: 15900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 반달정식(흑돼지+쭈꾸미)
+    price: 16900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 반반만두
+    price: 7000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 수육(반접시)
+    price: 17000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 5
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 정식 구성 알참
+  - 넓은 주차장
+  cons: []
+  keywords:
+  - 쭈꾸미
+  - 곤드레솥밥
+  tips:
+  - 정식에 막국수·묵사발 포함
+  flags: []
+  confidence: mid
+- id: c:857041862f
+  name: 정온
+  address: 경기도 하남시 신평로168번길 124
+  category:
+    main: 중식
+    sub: 중화요리
+  geo:
+    lat: 37.548349
+    lng: 127.216584
+    src: osm-poi
+  checked: 2026-12
+  summary: 딤섬(소룡포·하가우·샤오마이)·팔보채, 한남동 목화솜 탕수육 집 이전, 넓은 주차, 단체 적합, 연중무휴, 다이닝코드 4.0(12명), 딤섬 전문가, 평일 11~14:30 딤섬정식
+  sources:
+  - domain: koreatriptips.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: koreatriptips.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 정통 삼선간짜장
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 뚝배기 마파두부
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 통영굴짬뽕(겨울)
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 딤섬정식(평일 점심)
+    price: 21000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 하가우
+    price: 8000
+    unit: 기타
+    serves: 1
+    kind: side
+  - name: 깐풍기
+    price: 31000
+    unit: 중
+    serves: 3
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: 15:00-17:00
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 5
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 딤섬
+  - 넓은 주차
+  cons: []
+  keywords:
+  - 소룡포
+  - 팔보채
+  tips:
+  - 브레이크 15~17시
+  flags: []
+  confidence: mid
+- id: c:f7b6efec49
+  name: 동래복집 하남미사점
+  address: 경기도 하남시 미사대로 592
+  category:
+    main: 한식
+    sub: 복어
+  geo:
+    lat: 37.554396
+    lng: 127.209649
+    src: osm-poi
+  checked: 2026-12
+  summary: 민어탕·생복지리·복튀김·까치복지리, 넓은 주차장, 노포 분위기, 연중무휴, 해장, 매장 넓고 복지리 맛있음, 옆 카페, 복불고기 호평, 가격 불만 후기, 무료주차
+  sources:
+  - domain: koreatriptips.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 까치복지리/매운탕
+    price: 22000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제철 생대구탕
+    price: 24000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 밀복지리/매운탕
+    price: 27000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생복복지리+솥밥
+    price: 35000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 복튀김
+    price: 25000
+    unit: 중
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: 09:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 2
+    workwear_friendly: 5
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 매장 넓음
+  - 복지리
+  cons:
+  - 가격 높음
+  keywords:
+  - 복지리
+  - 복불고기
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:0c3841960c
+  name: 오스테리아308
+  address: 경기도 하남시 미사대로 520
+  category:
+    main: 양식
+    sub: 파스타
+  geo:
+    lat: 37.558093
+    lng: 127.204959
+    src: osm-poi
+  checked: 2026-12
+  summary: 삼계리조또·라구파스타·나폴리탄, 무료 주차, 평일 점심 세트 가성비, 바질페스토·제주멜젓 알리오올리오 호평, 맛·친절 좋아 재방문 의사, 테이블 작음, 문어 질겼다는 지적
+  sources:
+  - domain: ktriptips.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 평일점심특선
+    price: 12900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 알리오올리오
+    price: 15900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 야끼니꾸 파스타
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: 월
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 5
+    hygiene_service: 8
+    group_seating: false
+    room: false
+  pros:
+  - 평일 점심 1.29만
+  - 친절
+  cons:
+  - 테이블 좁음
+  keywords:
+  - 파스타
+  - 점심특선
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:4940ea02ac
+  name: 만두집 미사점
+  address: 경기도 하남시 미사대로 672
+  category:
+    main: 한식
+    sub: 만두
+  geo:
+    lat: 37.549259
+    lng: 127.2164
+    src: osm-addr
+  checked: 2026-12
+  summary: 만두전골(야채·버섯·고기)·해물파튀, 본점 대기 길면 이용, 넓은 주차, 가족·단체 적합, 다이닝코드 하남 가성비 1위(4.4, 49명), 1인 1.7만 원 안팎, 무료주차
+  sources:
+  - domain: koreatriptips.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: koreatriptips.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 만두뚝배기
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 떡국
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 찐만두 7개
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 군만두 6개
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 만두전골(2인 이상)
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물파튀
+    price: 13000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 만두전골 푸짐
+  - 넓은 주차
+  cons: []
+  keywords:
+  - 만두전골
+  - 해물파튀
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:699e7eb78c
+  name: 공가네 한우국밥 본점
+  address: 경기도 하남시 미사대로 572
+  category:
+    main: 한식
+    sub: 국밥
+  geo:
+    lat: 37.555435
+    lng: 127.208468
+    src: osm-poi
+  checked: 2026-12
+  summary: 60년 전통 한우국밥(맑은·얼큰), 가마솥 사골, 한우버섯불고기·육회, 국내산 재료, 넓은 주차장, 다이닝코드 하남풍산역 7위, 식사모임·무료주차·포장, 다이닝코드 3.9(17명), 한우라 누린내 없음, 사태 비율 많고 국물 적다는 평, 가격 불만·깊은 맛 부족 후기도, 아침 일찍 개점·주차장 넓음
+  sources:
+  - domain: koreatriptips.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 맑은한우국밥
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰한우국밥
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우곰탕
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우설렁탕
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 모든 특
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우버섯불고기전골
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: 06:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 아침 영업
+  - 주차 넓음
+  cons:
+  - 가격 대비 아쉬움
+  keywords:
+  - 한우국밥
+  tips:
+  - 남자는 공기밥 추가
+  flags: []
+  confidence: mid
+- id: c:81a7e40a6c
+  name: 갑산면옥
+  address: 경기도 하남시 월호로 62
+  category:
+    main: 한식
+    sub: 냉면
+  geo:
+    lat: 37.554745
+    lng: 127.208489
+    src: osm-poi
+  checked: 2026-12
+  summary: 매운 냉면·물냉면, 손빚은 만두, 갈비탕
+  sources:
+  - domain: koreatriptips.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 한우사골칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 물냉면
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 비빔냉면
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우사골만두국
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 세끼미(회냉면)
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 대왕갈비탕
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 군만두(4개)
+    price: 10000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 생불고기 200g(2인 이상)
+    price: 22000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 매운 냉면
+  cons: []
+  keywords:
+  - 냉면
+  - 만두
+  tips: []
+  flags: []
+  confidence: low
+- id: c:1b0f908850
+  name: 대복성
+  address: 하남시 신장동
+  category:
+    main: 중식
+    sub: 중화요리
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 빨리 나오고 저렴, 점심 직장인 웨이팅, 요리 1.5만 원 균일, 소주·맥주 4천 원, 1인 2만 원대 식사+요리+소주 가능
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 짜장면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼선짬뽕밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사천탕수육
+    price: 15000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 유린기
+    price: 15000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 크림새우
+    price: 15000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 소주
+    price: 4000
+    unit: 병
+    serves: 1
+    kind: alcohol
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 빨리 나옴
+  - 저렴한 요리
+  cons:
+  - 점심 웨이팅
+  keywords:
+  - 짜장면
+  - 짬뽕
+  - 탕수육
+  tips:
+  - 요리 1.5만 원 균일가
+  - 소주·맥주 4천 원
+  flags: []
+  confidence: mid
+- id: c:135e5f2d8c
+  name: 차오차오하남점
+  address: 하남시 신장동
+  category:
+    main: 중식
+    sub: 중화요리
+  geo:
+    lat: 37.543374
+    lng: 127.211682
+    src: osm-poi
+  checked: 2026-12
+  summary: 곱빼기 1천 원 추가, 월요일 짜장면 할인 행사, 단골 다수
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 짜장면
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 가성비 중식
+  cons: []
+  keywords:
+  - 짜장면
+  - 짬뽕
+  tips:
+  - 월요일 짜장면 할인
+  flags: []
+  confidence: low
+- id: c:9f6d6f0772
+  name: 민혜네묵은지삼겹살
+  address: 하남시 신장동
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 묵은지 삼겹살, 점심 오삼두루치기·김치전골, 하남 25년 거주자의 삼겹살 추천 맛집으로 언급
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 묵은지오삼두루치기
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 된장찌개
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 묵은지생삼겹살
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 후식된장찌개
+    price: 4000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 묵은지 삼겹
+  cons: []
+  keywords:
+  - 묵은지
+  - 오삼두루치기
+  tips:
+  - 점심 두루치기 메뉴 있음
+  flags: []
+  confidence: low
+- id: c:de6d01f1c0
+  name: 백짬뽕 하남점
+  address: 경기도 하남시 하남대로 747
+  category:
+    main: 중식
+    sub: 짬뽕
+  geo:
+    lat: 37.538016
+    lng: 127.212605
+    src: osm-addr
+  checked: 2026-12
+  summary: 백짬뽕·불짬뽕, 20시 마감, 당근 4.1·후기 6, 백짬뽕·탕수육 호평, 얼큰하고 재료 싱싱하다는 후기, 11~20시
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 유니짜장면
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 백짬뽕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 불짬뽕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물쟁반짜장
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 백짬뽕
+  cons:
+  - 20시 마감
+  keywords:
+  - 백짬뽕
+  - 짬뽕
+  tips:
+  - 브레이크 15~17시
+  flags: []
+  confidence: low
+- id: c:1759e99cb0
+  name: 아리수숯불갈비
+  address: 경기도 하남시 대청로22번길 9-17
+  category:
+    main: 한식
+    sub: 갈비
+  geo:
+    lat: 37.540343
+    lng: 127.216003
+    src: osm-poi
+  checked: 2026-12
+  summary: 숯불 고깃집, 가격 저렴하다는 평, 소갈비살 1.2kg 6만 원
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 왕댓잎돼지갈비 250g
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 항정살 200g
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼겹살 200g
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 껍데기볶음
+    price: 7000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 야콘냉면
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 가격 저렴
+  - 숯불향
+  cons: []
+  keywords:
+  - 돼지갈비
+  - 항정살
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a0f79ef6e1
+  name: 하남장터곱창
+  address: 경기도 하남시 하남대로787번길 10
+  category:
+    main: 한식
+    sub: 곱창
+  geo:
+    lat: 37.539818
+    lng: 127.20932
+    src: daangn
+  checked: 2026-12
+  summary: 저녁 영업(16시~), 예약·주차, 소곱창 모듬구이
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 모듬구이 250g
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 곱창구이 200g
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 곱창전골(중)
+    price: 45000
+    unit: 중
+    serves: 3
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 모듬구이
+  - 예약 가능
+  cons:
+  - 16시 오픈
+  keywords:
+  - 곱창
+  - 곱창전골
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ae8b7024a0
+  name: 시골집밥상
+  address: 하남시 천현동
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.522657
+    lng: 127.221681
+    src: osm-poi
+  checked: 2026-12
+  summary: 천현동 백반집, 백반정식 6천 원, 여름 콩국수, 천현동 가정식 백반, 깔끔한 점심 한 끼 후기
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: 2024-07
+    weight: 2
+    ad: false
+  menu:
+  - name: 백반정식
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉콩국수
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육두루치기
+    price: 20000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 닭도리탕
+    price: 35000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 골뱅이무침
+    price: 15000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 삼겹살 200g
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 5
+    group_seating: true
+    room: false
+  pros:
+  - 백반 6천 원
+  - 깔끔한 점심
+  cons: []
+  keywords:
+  - 백반
+  - 제육
+  - 콩국수
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:73656ead06
+  name: 여수식당
+  address: 경기도 하남시 대청로 119-1
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.539641
+    lng: 127.226125
+    src: osm-addr
+  checked: 2026-12
+  summary: 창우동 부영아파트 상가 지하 30년 노포, 전라도식 반찬, 저녁 영업, 단체·예약, 무료 주차
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 삼겹살 200g
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 덜미살 200g
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 우삼겹 200g
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 가브리살 200g
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '15:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 8
+    side_soup: 8
+    no_decline: 4
+    serving_speed: 5
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 30년 노포
+  - 전라도 반찬
+  cons:
+  - 평점 엇갈림
+  keywords:
+  - 삼겹살
+  - 덜미살
+  tips:
+  - 저녁(15시~) 영업
+  flags: []
+  confidence: low
+- id: c:0a1f29de9b
+  name: 도도브로스
+  address: 하남시 창우동 검단산 자락
+  category:
+    main: 한식
+    sub: 전골
+  geo:
+    lat: 37.53798
+    lng: 127.230716
+    src: osm-poi
+  checked: 2026-12
+  summary: 무항생제 한우 버섯전골·스키야키·편백찜 정식, 조용한 식사
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 소고기버섯전골정식
+    price: 18500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 스키야키정식
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 편백찜전골정식
+    price: 35000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 무항생제 한우
+  cons:
+  - 가격대 높음
+  keywords:
+  - 버섯전골
+  - 스키야키
+  tips: []
+  flags: []
+  confidence: low
+- id: c:393f39e192
+  name: 황금코다리 하남검단산점
+  address: 하남시 창우동
+  category:
+    main: 한식
+    sub: 코다리
+  geo:
+    lat: 37.535961
+    lng: 127.229918
+    src: dong
+  checked: 2026-12
+  summary: 평일 점심 코다리조림정식 1.2만 원, 셀프바·막걸리 무료, 프랜차이즈, 다이닝코드 4.1
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 점심특선 코다리조림정식
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시래기특선
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 코다리조림(소)
+    price: 27000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 코다리조림(중)
+    price: 38000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 코다리조림(대)
+    price: 49000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 점심 1.2만 원
+  - 셀프바
+  cons:
+  - 프랜차이즈
+  keywords:
+  - 코다리조림
+  - 시래기밥
+  tips:
+  - 평일 점심특선 막걸리 무료
+  flags: []
+  confidence: low
+- id: c:944a087764
+  name: 유복해물칼국수 하남본점
+  address: 하남시 창우동
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.535961
+    lng: 127.229918
+    src: dong
+  checked: 2026-12
+  summary: 해물칼국수, 가격 다소 높으나 비빔 양념 호평
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 복해물칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치전골칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 오삼불고기
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕만두
+    price: 9000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 쭈꾸미해물부추전
+    price: 17000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '10:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 비빔 양념
+  cons:
+  - 다소 비쌈
+  keywords:
+  - 해물칼국수
+  - 왕만두
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ebe60a550d
+  name: 만돈만리
+  address: 경기도 하남시 검단산로 244
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.536326
+    lng: 127.228945
+    src: osm-poi
+  checked: 2026-12
+  summary: 캠핑식당 콘셉트 무항생제 돼지고기, 바베큐 모듬, 가격대 높음, 부자(父子) 운영, 동물복지 인증 농장 돼지, 야외 캠핑석은 인원수 세트 주문 기본, 예약 권장
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: 2026-03
+    weight: 2
+    ad: false
+  menu:
+  - name: 삼겹살 180g
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 돼지고기토마토스튜
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 바베큐모듬(2인)
+    price: 66000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 에그홀철판볶음밥
+    price: 12000
+    unit: 기타
+    serves: 2
+    kind: rice
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 5
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 캠핑 분위기
+  cons:
+  - 가격대 높음
+  keywords:
+  - 바베큐모듬
+  - 뼈목살
+  tips:
+  - 야외석은 인원수만큼 세트 주문
+  flags: []
+  confidence: low
+- id: c:6b907d7524
+  name: 가마솥순대국밥 하남덕풍점
+  address: 경기도 하남시 신장로 145
+  category:
+    main: 한식
+    sub: 순대국
+  geo:
+    lat: 37.537388
+    lng: 127.20635
+    src: osm-road
+  checked: 2026-12
+  summary: 솥밥 1천 원 추가, 지역화폐 가능, 양지육수 순대국밥 별미, 메뉴 다양해 모임 가능, 키오스크·로봇 서빙, 09~23시, 당근 4.1·후기 12, 매장 넓음, 늦게까지 영업, 당근 메뉴판엔 양지 순대국밥 9천 원(솥밥 +1천)
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 양지육수 순대국밥
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 우사골순대국밥
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양지육수 수육국밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰순대국밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 편백찜솥밥정식
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼색순대
+    price: 15000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 낙곱새
+    price: 29000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: 09:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 양지육수 국밥
+  cons: []
+  keywords:
+  - 순대국밥
+  - 수육
+  tips:
+  - 솥밥은 1천 원 추가
+  flags: []
+  confidence: mid
+- id: c:c10b7f1e4d
+  name: 소문났네
+  address: 경기도 하남시 역말로16번길 3
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.533743
+    lng: 127.200705
+    src: daangn
+  checked: 2026-12
+  summary: 김치찌개·된장찌개 호평, 쭈꾸미·제육 볶음 푸짐, 동네 백반집
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 제육볶음
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 국수
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉면
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 감자전
+    price: 13000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 오리로스(소)
+    price: 30000
+    unit: 소
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 찌개 맛 좋음
+  - 볶음 푸짐
+  cons: []
+  keywords:
+  - 김치찌개
+  - 제육
+  - 쭈꾸미
+  tips:
+  - 볶음 메뉴에 찌개 추가 추천
+  flags: []
+  confidence: mid
+- id: c:3dceabee5c
+  name: 바다양푼이동태탕 한강미사대로점
+  address: 경기도 하남시 미사대로 520
+  category:
+    main: 한식
+    sub: 동태탕
+  geo:
+    lat: 37.559304
+    lng: 127.20423
+    src: daangn
+  checked: 2026-12
+  summary: 단체·예약·주차, 키오스크, 비린내 없이 시원한 국물, 반찬·깍두기 맛있음, 밥 양 많음
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 동태탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 맑은지리탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양푼이김치찌개
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태탕(동태+곤이+공기밥)
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: 09:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 9시 영업
+  - 단체 가능
+  cons: []
+  keywords:
+  - 동태탕
+  - 지리
+  tips: []
+  flags: []
+  confidence: low
+- id: c:499f046b83
+  name: 송돗골
+  address: 경기도 하남시 덕풍북로 14
+  category:
+    main: 한식
+    sub: 육개장
+  geo:
+    lat: 37.54757
+    lng: 127.198711
+    src: daangn
+  checked: 2026-12
+  summary: 얼큰·하얀 육개장, 수제 왕만두, 육전, 후기 평점 높음
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 전통육개장
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 하얀육개장
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 만두육개장
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기육전(소)
+    price: 8000
+    unit: 소
+    serves: 2
+    kind: side
+  - name: 만두전골(소)
+    price: 30000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 만두전골(중)
+    price: 45000
+    unit: 중
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 하얀육개장
+  - 수제 왕만두
+  cons: []
+  keywords:
+  - 육개장
+  - 만두전골
+  - 육전
+  tips:
+  - 안 매운 하얀육개장 있음
+  flags: []
+  confidence: mid
+- id: c:ab76aa7ec1
+  name: 위니드밥 미사리점
+  address: 경기도 하남시 미사대로 520
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.558826
+    lng: 127.204686
+    src: daangn
+  checked: 2026-12
+  summary: 영양사 식단 한식뷔페 점심(11~14시), 라면·커피 무료
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 한식뷔페(성인)
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 한식뷔페 9천 원
+  cons:
+  - 점심만 영업
+  keywords:
+  - 한식뷔페
+  tips:
+  - 라면·커피 무료
+  flags: []
+  confidence: mid
+- id: c:58c13d88ec
+  name: 우동쯔요시
+  address: 경기도 하남시 미사강변중앙로111번길 55
+  category:
+    main: 일식
+    sub: 우동
+  geo:
+    lat: 37.557093
+    lng: 127.190914
+    src: osm-road
+  checked: 2026-12
+  summary: 수타 우동(기본·미역·맛간장·사누키), 좁고 늘 붐빔, 다이닝코드 우동 4.3, 노키즈존, 혼밥·점심, 가케우동·가마버터우동 후기, 노키즈존
+  sources:
+  - domain: esquirekorea.co.kr
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 붓가케우동
+    price: 10500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 에비텐
+    price: 4500
+    unit: 기타
+    serves: 1
+    kind: side
+  - name: 토리텐
+    price: 5500
+    unit: 기타
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 6
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 수타 우동
+  cons:
+  - 좁고 붐빔
+  keywords:
+  - 우동
+  - 사누키
+  tips: []
+  flags: []
+  confidence: low
+- id: c:3c9f340bd5
+  name: 로이식당
+  address: 경기도 하남시 미사강변북로30번길 75
+  category:
+    main: 일식
+    sub: 일본가정식
+  geo:
+    lat: 37.568881
+    lng: 127.183593
+    src: osm-road
+  checked: 2026-12
+  summary: 일본 가정식 덮밥·정식, 명란 파스타, 1인석·단체 테이블, 예약 가능, 수제 숙성 연어장 일본 가정식, 양 대비 가격 높다는 평, 매장 앞 주차
+  sources:
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 가지튀김고기덮밥
+    price: 13900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 옹기유자연어장
+    price: 14900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭고기튀김
+    price: 16000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 모듬튀김
+    price: 18000
+    unit: 중
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 4
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 일본 가정식
+  - 1인석
+  cons: []
+  keywords:
+  - 덮밥
+  - 명란파스타
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:500a874d98
+  name: 미사생고기
+  address: 경기도 하남시 미사강변북로30번안길 34
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.56955
+    lng: 127.181898
+    src: osm-addr
+  checked: 2026-12
+  summary: 하남시 모범음식점, 생고기 구이, 삼겹살 가격 저렴, 된장찌개 기본 서비스, 옛날 삼겹살 느낌, 점심 찌개+삼겹 손님 많음
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 삼겹살 180g
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 목살 180g
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 돼지한마리 520g
+    price: 48000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '13:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 삼겹살 저렴
+  - 된장찌개 서비스
+  cons: []
+  keywords:
+  - 삼겹살
+  - 김치찌개
+  tips:
+  - 점심엔 찌개+삼겹 조합
+  flags: []
+  confidence: mid
+- id: c:e80aaa0d93
+  name: 강순자옛맛김치찌개 하남풍산점
+  address: 하남시 덕풍동 하남풍산역 인근
+  category:
+    main: 한식
+    sub: 김치찌개
+  geo:
+    lat: 37.551334
+    lng: 127.208365
+    src: osm-poi
+  checked: 2026-12
+  summary: 칼칼한 김치찌개·고기 많음, 밥·반찬 셀프, 프랜차이즈, 다이닝코드 하남 김치찌개 목록 등재
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 김치찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 간장돼지불고기
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치부대찌개
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치돼지볶음
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 클래식계란말이
+    price: 5000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 김치쭈꾸미볶음
+    price: 20000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: 15:30-17:00
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 고기 많은 찌개
+  - 밥 셀프
+  cons:
+  - 프랜차이즈
+  keywords:
+  - 김치찌개
+  - 계란말이
+  tips:
+  - 브레이크 15:30~17시
+  flags: []
+  confidence: low
+- id: c:fe7efbfd9c
+  name: 황금밥상
+  address: 경기도 하남시 덕풍북로 4
+  category:
+    main: 한식
+    sub: 생선조림
+  geo:
+    lat: 37.546713
+    lng: 127.198523
+    src: osm-poi
+  checked: 2026-12
+  summary: 박대·장대조림, 매장 깨끗·음식 정갈, 점심 손님, 새벽 5시~19시 백반·박대조림, 매장 깨끗하고 음식 정갈하다는 후기, 배달 가능
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 김치찌개
+    price: 7500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 박대조림(중)
+    price: 30000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 박대조림(대)
+    price: 35000
+    unit: 대
+    serves: 3
+    kind: main
+  - name: 장대조림(대)
+    price: 35000
+    unit: 대
+    serves: 3
+    kind: main
+  - name: 고추장찌개
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 육개장
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭도리정식
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비탕
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: 05:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 깨끗·정갈
+  cons: []
+  keywords:
+  - 박대조림
+  - 김치찌개
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ccaa3aa85a
+  name: 돈까르띠에
+  address: 하남시 신장동
+  category:
+    main: 일식
+    sub: 돈까스
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 호텔 출신 조리사 수제 돈까스, 단골 200명 이상, 19:30 마감
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 수제등심돈까스
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: 일
+  eval:
+    revisit: 12
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 수제 등심돈까스
+  cons:
+  - 일요일 휴무
+  keywords:
+  - 돈까스
+  tips:
+  - 19:30 마감
+  flags: []
+  confidence: mid
+- id: c:33fb3b781a
+  name: 신사냉삼
+  address: 경기도 하남시 신장로 136
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.534906
+    lng: 127.212031
+    src: osm-road
+  checked: 2026-12
+  summary: 냉삼 전문, 예약·단체, 자정까지, 당근 4.1·후기 7
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 냉동삼겹살
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고추장삼겹살
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 차돌박이
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치찌개
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 푸딩계란찜
+    price: 6000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 오도독구이
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '12:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 냉삼 1.2만 원
+  - 자정 영업
+  cons: []
+  keywords:
+  - 냉삼
+  - 고추장삼겹
+  tips: []
+  flags: []
+  confidence: low
+- id: c:30003a2cfa
+  name: 형제식당
+  address: 하남시 덕풍동 미사자이아파트 상가
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.545159
+    lng: 127.202179
+    src: dong
+  checked: 2026-12
+  summary: 백반 전문(제육·불고기·고등어·김치찌개), 반찬·국 매일 변경, 8~9천 원대(2023년 기준), 다이닝코드 하남 생선구이·백반 목록에 '백반전문 형제식당 하남미사' 등재
+  sources:
+  - domain: daangn.com
+    date: '2023'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 백반
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 8
+    no_decline: 4
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 5
+    group_seating: false
+    room: false
+  pros:
+  - 매일 바뀌는 반찬
+  cons:
+  - 가격 2023년 기준
+  keywords:
+  - 백반
+  - 제육
+  tips: []
+  flags: []
+  confidence: low
+- id: c:8045209a01
+  name: 인생갈비탕
+  address: 하남시 풍산동
+  category:
+    main: 한식
+    sub: 갈비탕
+  geo:
+    lat: 37.550537
+    lng: 127.190186
+    src: dong
+  checked: 2026-12
+  summary: 사장 부부 직접 조리 갈비탕, 갈비 큼, 매장 식사 시 공기밥 무료, 갈비찜 추천
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 소갈비김치찌개
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비탕
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 매운갈비탕
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소갈비찜(소)
+    price: 49000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 소갈비찜(중)
+    price: 59000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 소갈비찜(대)
+    price: 69000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 갈비 큼
+  - 공기밥 무료
+  cons: []
+  keywords:
+  - 갈비탕
+  - 갈비찜
+  tips: []
+  flags: []
+  confidence: low
+- id: c:704da98c6f
+  name: 미카도스시 미사역점
+  address: 하남시 망월동 미사역 인근
+  category:
+    main: 일식
+    sub: 초밥
+  geo:
+    lat: 37.563559
+    lng: 127.194655
+    src: daangn
+  checked: 2026-12
+  summary: 초밥 종류 다양·신선 후기, 테이블 간격 좁음, 회전초밥 접시 1,900~2,100원
+  sources:
+  - domain: daangn.com
+    date: 2026-04
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 모둠초밥
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 연어초밥
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 광어반연어반초밥
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 스페셜초밥
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 포장 모둠초밥
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 포장 연어초밥
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 포장 광어초밥
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:30'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 5
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 초밥 종류 다양
+  cons:
+  - 테이블 좁음
+  keywords:
+  - 모둠초밥
+  - 연어초밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:e32c438a16
+  name: 일호점미역 하남미사점
+  address: 경기도 하남시 미사강변한강로 155
+  category:
+    main: 한식
+    sub: 미역국
+  geo:
+    lat: 37.575949
+    lng: 127.194067
+    src: osm-poi
+  checked: 2026-12
+  summary: 후기 170건·단골 550명, 반찬 셀프바 무제한, 매장 넓음·주차, 생일 모임 선호, 가격 인상 불만 일부
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 조개미역탕정찬
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기미역탕정찬
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 가자미조개미역탕정찬
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고추장숯불돼지불고기정찬
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 바싹불고기정찬
+    price: 22000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 3
+    serving_speed: 7
+    workwear_friendly: 5
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 반찬 셀프바
+  - 매장 넓음
+  cons:
+  - 가격 인상 불만
+  keywords:
+  - 미역국정찬
+  - 불고기정찬
+  tips:
+  - 생일 모임에 인기
+  flags:
+  - PRICE_UP
+  confidence: mid
+- id: c:a753196443
+  name: 망월동닭갈비 미사본점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 닭갈비
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 철판닭갈비 조리해서 제공, 양 많음, 볶음밥 호평, 비조리 포장 시 1인분 추가
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 철판닭갈비
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 볶음밥
+    price: 3000
+    unit: 1인
+    serves: 1
+    kind: rice
+  - name: 우동라면사리
+    price: 3000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 조리해서 제공
+  - 양 많음
+  cons: []
+  keywords:
+  - 철판닭갈비
+  - 볶음밥
+  tips:
+  - 볶음밥으로 마무리
+  flags: []
+  confidence: mid
+- id: c:58110056ea
+  name: 갈비로운 미사점
+  address: 경기도 하남시 미사강변중앙로 221
+  category:
+    main: 한식
+    sub: 갈비
+  geo:
+    lat: 37.553034
+    lng: 127.193311
+    src: osm-road
+  checked: 2026-12
+  summary: 목살 돼지양념구이·소갈비살, 후기 35건, 친절, 생일·모임 재방문
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 갈비로운(돼지양념) 250g
+    price: 23500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소갈비살
+    price: 18500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양념소갈비살
+    price: 18500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시그니처갈비모둠
+    price: 32000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 5
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 친절
+  - 갈비 모둠
+  cons:
+  - 가격대 높음
+  keywords:
+  - 돼지양념구이
+  - 소갈비살
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:76f878f8c3
+  name: 으뜸스시 하남미사역점
+  address: 경기도 하남시 미사강변중앙로 185
+  category:
+    main: 일식
+    sub: 회전초밥
+  geo:
+    lat: 37.553034
+    lng: 127.193311
+    src: osm-road
+  checked: 2026-12
+  summary: 미사 최대 규모 회전초밥, 다찌석 위주, 주문 즉시 빠르게, 2026.3 개점, 미사 회전초밥 중 규모 큼, 다찌석 위주(테이블 2개), 빠른 제공
+  sources:
+  - domain: daangn.com
+    date: 2026-04
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 회전초밥 균일가
+    price: 2200
+    unit: 기타
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 5
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 접시 2,200원
+  - 빠름
+  cons:
+  - 테이블석 적음
+  keywords:
+  - 회전초밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:9547e0c4e8
+  name: 순대고집 미사역점
+  address: 경기도 하남시 미사강변중앙로 218
+  category:
+    main: 한식
+    sub: 순대국
+  geo:
+    lat: 37.566432
+    lng: 127.189672
+    src: osm-addr
+  checked: 2026-12
+  summary: 24시간, 김치 호평, 국물 깔끔담백, 점심 웨이팅, 비계 빼기 요청 가능, 당근 후기 10, 24시간
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 순대국밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 뼈해장국
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물파전
+    price: 22000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 얼큰해장술국
+    price: 26000
+    unit: 중
+    serves: 3
+    kind: side
+  - name: 감자탕
+    price: 38000
+    unit: 대
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: 00:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 13
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 김치 맛집
+  - 24시간
+  cons:
+  - 점심 웨이팅
+  keywords:
+  - 순대국
+  - 뼈해장국
+  - 감자탕
+  tips:
+  - 비계 빼고 순대만 요청 가능
+  - 점심 피크 피해서 방문
+  flags: []
+  confidence: mid
+- id: c:fef51ffa3d
+  name: 전주할매집 하남미사점
+  address: 경기도 하남시 미사강변한강로 319
+  category:
+    main: 한식
+    sub: 콩나물국밥
+  geo:
+    lat: 37.562235
+    lng: 127.199897
+    src: daangn
+  checked: 2026-12
+  summary: 콩나물국밥·제육비빔밥, 반찬·국 깔끔
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 콩나물국밥
+    price: 6500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치콩나물국밥
+    price: 7500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육비빔밥
+    price: 9500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 육전
+    price: 9000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 고추장제육볶음(중)
+    price: 17000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 콩나물국밥 6,500원
+  cons: []
+  keywords:
+  - 콩나물국밥
+  - 제육비빔밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a5218f8acb
+  name: 본대가 하남미사점
+  address: 경기도 하남시 미사강변한강로 270-1
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.564412
+    lng: 127.196366
+    src: osm-addr
+  checked: 2026-12
+  summary: 미나리 감자탕·뼈해장국, 국물 담백·김치 호평, 볶음밥 마무리, 단체·예약, 23시까지, 당근 4.9·후기 12, 10:30~23시
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: 2026-05
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 미나리뼈해장국
+    price: 11500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 미나리감자탕
+    price: 32000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 곱창미나리감자탕
+    price: 42000
+    unit: 대
+    serves: 3
+    kind: main
+  - name: 한상차림(2인)
+    price: 47000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 보쌈정식
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 미나리 뼈해장국
+    price: 11500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 본대가 한상차림(2인)
+    price: 47000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '10:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 미나리 감자탕
+  - 김치 호평
+  cons: []
+  keywords:
+  - 감자탕
+  - 뼈해장국
+  - 볶음밥
+  tips:
+  - 브레이크 15~17시
+  flags: []
+  confidence: mid
+- id: c:b71362dcb5
+  name: 파주닭국수 하남미사점
+  address: 경기도 하남시 미사강변중앙로 226
+  category:
+    main: 한식
+    sub: 닭국수
+  geo:
+    lat: 37.566786
+    lng: 127.189315
+    src: osm-poi
+  checked: 2026-12
+  summary: 닭 반 마리 닭국수, 나가사키풍 칼국수, 닭죽 추천, 가성비
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 불고기국수
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭국수
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 매운닭국수
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨닭국수
+    price: 9500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨닭죽
+    price: 9500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비국수
+    price: 9800
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭국밥
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 닭 반 마리
+  - 가성비
+  cons: []
+  keywords:
+  - 닭국수
+  - 들깨닭죽
+  tips:
+  - 닭죽·탕수육 조합 추천
+  flags: []
+  confidence: mid
+- id: c:e8f18a2a88
+  name: 이은각칼국수 하남미사점
+  address: 하남시 망월동 미사역 인근
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 멸치·들깨 칼국수 6~8천 원대, 보쌈 세트, 다이닝코드 4.3(3명), 1인 6천 원 안팎 가성비, 멸치육수 진함·안 짬, 회전 빠름, 셀프 반찬, 혼밥, 당근 4.8·후기 41
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 칼국수
+    price: 6500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수제비
+    price: 6500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨칼국수
+    price: 7700
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨수제비
+    price: 7700
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 보쌈칼국수세트
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕만두 2개
+    price: 2500
+    unit: 기타
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 9
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 가성비
+  - 회전 빠름
+  cons: []
+  keywords:
+  - 칼국수
+  - 수육
+  tips:
+  - 반찬 셀프
+  flags: []
+  confidence: mid
+- id: c:5e2ddbea95
+  name: 등촌샤브칼국수 하남미사점
+  address: 경기도 하남시 미사강변남로 91
+  category:
+    main: 한식
+    sub: 샤브샤브
+  geo:
+    lat: 37.560968
+    lng: 127.192163
+    src: daangn
+  checked: 2026-12
+  summary: 버섯칼국수·샤브, 볶음밥 마무리, 저녁 웨이팅, 단체석, 프랜차이즈, 다이닝코드 4.4(4명), 미나리·감자 푸짐, 매장 넓고 깔끔, 건물 지하주차 1시간 무료, 김치 셀프, 국물 호평
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 버섯칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 샤브소고기 200g
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 얼큰버섯칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 맑은버섯칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 푸짐
+  - 지하주차 무료
+  cons:
+  - 저녁 웨이팅
+  - 프랜차이즈
+  keywords:
+  - 얼큰버섯칼국수
+  - 샤브
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:33ed546f9c
+  name: 수정이네한상
+  address: 경기도 하남시 미사강변동로 73
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.561564
+    lng: 127.192992
+    src: daangn
+  checked: 2026-12
+  summary: 자반고등어구이+12가지 반찬(매일 변경), 단골 100명 이상
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 고등어구이12첩한상
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 12첩 반찬
+  - 고등어구이
+  cons: []
+  keywords:
+  - 고등어
+  - 백반
+  tips:
+  - 반찬 매일 바뀜
+  flags: []
+  confidence: mid
+- id: c:52d36d9610
+  name: 9504 양평칼국수 하남미사직영점
+  address: 경기도 하남시 미사강변중앙로 164
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.561415
+    lng: 127.191188
+    src: daangn
+  checked: 2026-12
+  summary: 칼국수+열무보리밥 세트, 단골 140명 이상
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 양평칼국수 만두세트
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 멸치칼국수 만두세트
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양평칼국수 세트(돈수육)
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 보리밥 세트
+  cons:
+  - 세트 1.4만 원
+  keywords:
+  - 칼국수
+  - 열무보리밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:75f1443e0e
+  name: 미사돈숯불구이
+  address: 경기도 하남시 미사강변한강로 270-1
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.564412
+    lng: 127.196366
+    src: osm-addr
+  checked: 2026-12
+  summary: 국내산 암돼지 생고기 참숯구이, 당근 5.0·후기 3, 국내산 암돼지 참숯, 갈매기살 냄새 없다는 후기
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 생삼겹살 200g
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생목살 200g
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생통갈매기살 160g
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 된장찌개
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 물냉면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 계란찜
+    price: 5000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 참숯 생고기
+  cons:
+  - 1인분 1.8만 원
+  keywords:
+  - 생삼겹
+  - 갈매기살
+  tips: []
+  flags: []
+  confidence: low
+- id: c:718f17ecd0
+  name: 회식의달인 하남미사점
+  address: 경기도 하남시 미사강변중앙로 218
+  category:
+    main: 한식
+    sub: 고기뷔페
+  geo:
+    lat: 37.566432
+    lng: 127.189672
+    src: osm-addr
+  checked: 2026-12
+  summary: 고기 20여 종 무한리필(소·돼지), 라면·떡볶이·밥 무제한, 후기 120건 이상, 고기 질 기복·연기·청결 지적, 당근 후기 124건, 고기 20종+라면·떡볶이·밥 무제한 뷔페, 고기 질이 들쭉날쭉하다는 불만 후기
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 고기무한리필
+    price: 29900
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 8
+    side_soup: 5
+    no_decline: 3
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 4
+    group_seating: true
+    room: false
+  pros:
+  - 고기 무한리필
+  cons:
+  - 고기 질 기복
+  - 연기·청결
+  keywords:
+  - 고기뷔페
+  - 소고기
+  tips:
+  - 1인 입장은 전화 확인
+  flags:
+  - QUALITY_DOWN
+  confidence: mid
+- id: c:ebe3a2b2fd
+  name: 굴래 미사본점
+  address: 하남시 망월동 미사역 인근
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 숙성 삼겹·목살 구워서 제공, 멜젓, 치즈껍데기볶음밥, 세트 메뉴, 평일 저녁도 웨이팅, 추가 주문 10~15분, 주차 공간 보유, 단체석, 방문 시 해물탕 서비스, 12~01시
+  sources:
+  - domain: daangn.com
+    date: '2025'
+    weight: 2
+    ad: false
+  menu:
+  - name: 170시간 숙성 생삼겹 150g
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 170시간 숙성 생목살 150g
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생갈매기살
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생항정
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼목세트(2인)
+    price: 42900
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 구워서 제공
+  - 치즈볶음밥
+  cons:
+  - 저녁 웨이팅
+  keywords:
+  - 숙성삼겹
+  - 멜젓
+  tips:
+  - 추가 주문은 미리(10~15분)
+  - 저녁엔 전화 후 방문
+  flags: []
+  confidence: mid
+- id: c:b56628bf6b
+  name: 촌놈집 미사강변점
+  address: 하남시 망월동 미사호수공원 인근
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 호수공원 뷰 연탄구이, 후기 평점 높음, 점심특선 제육, 숙성 통목살, 미사 돼지고기 1등이라는 평, 회식·모임 방문 많음, 셀프 반찬, 미사 강변 산책로 옆 테라스, 반려견 동반 가능, 고기 구워서 내줌, 호수공원 뷰, 아이 동반 편함, 친절, 직원이 구워줌
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 숙성 삼겹살
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숙성 통목살
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숙성 갈매기살
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숙성 항정살
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 촌놈 돼지한근(3~4인)
+    price: 63000
+    unit: 기타
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 호수공원 뷰
+  - 연탄구이
+  cons: []
+  keywords:
+  - 연탄구이
+  - 제육
+  tips:
+  - 점심특선 제육 있음
+  flags: []
+  confidence: mid
+- id: c:6cb344205e
+  name: 동래정 미사
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 돼지구이
+  geo:
+    lat: 37.562938
+    lng: 127.189973
+    src: osm-poi
+  checked: 2026-12
+  summary: 정가브리·멜조림·미갈매기 특수부위, 직원이 구워줌, 친절, 손님 많고 고기 맛있음, 반찬 종류 많음, 직원 바쁨, 저녁 대기, 당근 후기 10, 백탄 참숯 직화로 구워줌, 국내산 1+ 암퇘지·제주식 멜조림
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 1+통삼겹
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 미갈매기
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 5
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 특수부위
+  - 구워줌
+  cons:
+  - 저녁 대기
+  keywords:
+  - 가브리살
+  - 갈매기살
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:717e8ee596
+  name: 베테랑짬뽕
+  address: 경기도 하남시 미사강변한강로224번길 7
+  category:
+    main: 중식
+    sub: 중화요리
+  geo:
+    lat: 37.569526
+    lng: 127.194267
+    src: osm-addr
+  checked: 2026-12
+  summary: 속풀이짬뽕 단골 호평, 면이 속 편함, 탕수육 세트
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 짜장면
+    price: 6500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수제육개장
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 속풀이짬뽕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 탕수육+짜장+짬뽕
+    price: 21000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 속풀이짬뽕
+  - 짜장 6,500원
+  cons: []
+  keywords:
+  - 짬뽕
+  - 탕수육
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:5e11f6bfd8
+  name: 라멘온도
+  address: 경기도 하남시 미사강변동로84번길 29
+  category:
+    main: 일식
+    sub: 라멘
+  geo:
+    lat: 37.563322
+    lng: 127.194703
+    src: osm-poi
+  checked: 2026-12
+  summary: 돼지 사골·등뼈 12시간 육수 돈코츠 라멘, 미사역 5·6번 출구 3분, 건물 지하 1시간 30분 무료 주차, 다이닝코드 4.5(7명), 혼밥·바테이블, 무료주차, 소유라멘·토리동 후기, 폴레 3.9(후기 9), 간이 센 편이나 육수 추가 가능·차슈 호평, 맛이 안 맞았다는 혹평도, 미사역 5·6번 출구 3분, 1시간 30분 무료주차
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: polle.com
+    date: '2025'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 매운돈코츠라멘+미니차슈덮밥 세트(후기 기준 약)
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: '15:30'
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 4
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 진한 돈코츠
+  cons:
+  - 호불호
+  keywords:
+  - 돈코츠라멘
+  tips:
+  - 건물 지하 1.5시간 무료 주차
+  flags: []
+  confidence: mid
+- id: c:d384c6f079
+  name: 하루토
+  address: 하남시 망월동
+  category:
+    main: 일식
+    sub: 이자카야
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 재즈 흐르는 이자카야, 안주 호평, 데이트·소규모 모임, 당근 5.0·후기 7, 재즈 분위기 이자카야, 미사역 4분
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 전복내장파스타
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제철 모듬사시미
+    price: 36000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: false
+    room: false
+  pros:
+  - 재즈 분위기
+  - 안주 호평
+  cons: []
+  keywords:
+  - 이자카야
+  tips: []
+  flags: []
+  confidence: low
+- id: c:0a01eb9be3
+  name: 머무를정 미사점
+  address: 하남시 망월동
+  category:
+    main: 일식
+    sub: 세이로무시
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 세이로무시(찜) 정식, 전 좌석 프라이빗 룸, 조용한 모임, 편백찜 세이로무시, 룸 완비, 가격대 높음
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 점심특선 냉모밀 코스(평일)
+    price: 29000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 점심특선 스테이크동 코스(평일)
+    price: 35000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 점심특선 우나기동 코스(평일)
+    price: 38000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기+야채 세이로무시(2인 이상)
+    price: 45000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 3
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 전 좌석 룸
+  cons: []
+  keywords:
+  - 세이로무시
+  tips:
+  - 조용한 모임에 적합
+  flags: []
+  confidence: low
+- id: c:b8ab95c251
+  name: 미사텐
+  address: 하남시 망월동
+  category:
+    main: 일식
+    sub: 텐동
+  geo:
+    lat: 37.563322
+    lng: 127.195077
+    src: osm-poi
+  checked: 2026-12
+  summary: 텐동 전문, 얇고 바삭한 튀김, 숙성 타레 소스, 후기 평점 4.8, 텐동이 짜지 않음, 튀김 즉석, 밥 1회 무료 리필, 매장 깔끔·조용, 무료주차, 사장님 혼자 운영해 시간 걸릴 수 있음, 정오 전 방문 권장, 키오스크 주문 후 픽업
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 미텐동
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 미토리텐동
+    price: 10900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 미사텐동
+    price: 11900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 토리텐동
+    price: 12900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 에비텐동
+    price: 14900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 장어텐동
+    price: 17900
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: false
+    room: false
+  pros:
+  - 밥 리필 1회
+  - 짜지 않은 텐동
+  cons: []
+  keywords:
+  - 텐동
+  - 장어텐동
+  tips:
+  - 12시 전 도착
+  flags: []
+  confidence: mid
+- id: c:42a3ab07c6
+  name: 우동키노야 하남미사점
+  address: 하남시 망월동
+  category:
+    main: 일식
+    sub: 우동
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 숙성 제면 우동, 도쿄식 소박한 우동집, 붓카케·명란버터우동·마제우동, 면 쫄깃, 매장 앞 주차, 줄 서지 않음, 당근 후기 3건 만점, 숙성 우동면, 덴푸라 붓카케·토리텐·카츠 호평, 메뉴 8천~1.6만 원대
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 키노야 붓카케우동
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 자루우동
+    price: 9500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 규동
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 마제우동
+    price: 11500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 명란버터우동
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 덴뿌라 붓카케우동
+    price: 12500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 카레우동
+    price: 12500
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 숙성 제면 우동
+  cons: []
+  keywords:
+  - 우동
+  tips:
+  - 명란버터우동 추천
+  flags: []
+  confidence: low
+- id: c:0e639a765d
+  name: 위니드밥 하남미사점
+  address: 하남시 망월동 미사강변스카이폴리스
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 스카이폴리스 구내식당형 뷔페, 메인 고기 2종·매일 메뉴 변경, 커피·라면 무료, 후기 57건 평점 4.8, 점심만
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 한식뷔페
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: 일
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 뷔페 9천 원
+  - 메뉴 매일 변경
+  cons:
+  - 점심만 영업
+  keywords:
+  - 한식뷔페
+  tips:
+  - 일요일 휴무
+  - 커피·라면 무료
+  flags: []
+  confidence: mid
+- id: c:6038e640b0
+  name: 리꼬피자 하남미사본점
+  address: 하남시 망월동
+  category:
+    main: 양식
+    sub: 피자
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 2017년부터 영업, 천연발효종 72시간 도우 화덕피자, 후기 330건 이상 평점 4.8, 당근 후기 300여 건, 2017년부터 영업한 천연발효종 화덕피자, 라스트오더 평일 점심 14:30, 다이닝코드 4.7(24명), 1인 2.4만 원 안팎, 포장 10% 할인, 예약 권장
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 우유크림 뽀모도로 피자
+    price: 19000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 클래식 마르게리따
+    price: 23000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 리꼬 칼조네
+    price: 25000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 트러플 풍기
+    price: 26000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 스키아차타(화덕빵)
+    price: 5000
+    unit: 기타
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:30'
+    break_time: '15:30'
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 4
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 천연발효 도우
+  - 후기 330건
+  cons: []
+  keywords:
+  - 화덕피자
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:d1071aaee1
+  name: 이바돔감자탕 하남미사점
+  address: 하남시 망월동 미사우성르보아파크
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.566855
+    lng: 127.188937
+    src: osm-poi
+  checked: 2026-12
+  summary: 국산 뼈, 주차 편함, 놀이방, 점심 솥밥, 해장국은 무난하다는 평, 프랜차이즈, 다이닝코드 4.8(5건), 키즈카페
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 등심돈까스
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시래기뼈해장국
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 감자만두
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 명품감자탕(중)
+    price: 39000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 명품감자탕(대)
+    price: 45000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 주차 편함
+  - 놀이방
+  cons:
+  - 맛은 무난
+  keywords:
+  - 감자탕
+  - 뼈해장국
+  tips:
+  - 점심엔 솥밥 제공
+  flags: []
+  confidence: low
+- id: c:03cbdf1151
+  name: 조이감자탕 미사점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 뼈해장국 진함, 혼밥 가능, 사장님 친절, 후기 평점 5.0
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 뼈해장국
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 감자탕(소)
+    price: 31000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 감자탕(중)
+    price: 40000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 감자탕(대)
+    price: 49000
+    unit: 대
+    serves: 4
+    kind: main
+  - name: 날치알볶음밥
+    price: 4000
+    unit: 1인
+    serves: 1
+    kind: rice
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: 15:00-17:00
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 진한 해장국
+  - 친절
+  cons: []
+  keywords:
+  - 뼈해장국
+  - 감자탕
+  tips:
+  - 혼밥 가능
+  - 브레이크 15~17시
+  flags: []
+  confidence: mid
+- id: c:0c9230a13f
+  name: 한사리감자탕 하남미사점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 해장국·내장탕 1만 원 균일, 뼈구이, 미나리 무한리필, 깊은 맛·간 적당, 볶음밥, 사장님 부부 친절, 16시~새벽 1시
+  sources:
+  - domain: daangn.com
+    date: 2026-04
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 뼈해장국
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 맑은뼈해장국
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소내장탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 등심돈까스
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한사리감자탕
+    price: 33000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 한가득뼈찜
+    price: 36000
+    unit: 중
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 미나리 무한리필
+  - 친절
+  cons: []
+  keywords:
+  - 감자탕
+  - 뼈찜
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:38626b2ba1
+  name: 전주감자탕 미사점
+  address: 경기도 하남시 미사강변동로 79
+  category:
+    main: 한식
+    sub: 감자탕
+  geo:
+    lat: 37.562059
+    lng: 127.192928
+    src: osm-addr
+  checked: 2026-12
+  summary: 국산 뼈, 국물 진하고 우거지 많음, 깍두기 호평, 돈가스도 호평, 양 많고 고기 많음
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: polle.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 뼈해장국
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 감자탕(소)
+    price: 31000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 감자탕(중)
+    price: 37000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 감자탕(대)
+    price: 42000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 국산 뼈
+  - 우거지 듬뿍
+  cons: []
+  keywords:
+  - 뼈해장국
+  - 감자탕
+  - 돈가스
+  tips:
+  - 깍두기 맛집
+  flags: []
+  confidence: mid
+- id: c:1223256e67
+  name: 두물머리 양평해장국 미사점
+  address: 경기도 하남시 미사강변중앙로 164
+  category:
+    main: 한식
+    sub: 해장국
+  geo:
+    lat: 37.561439
+    lng: 127.191247
+    src: osm-addr
+  checked: 2026-12
+  summary: 24시간 양평해장국(소머리·양·내장·선지), 24시간 양평해장국
+  sources:
+  - domain: daangn.com
+    date: 2026-05
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 소머리해장국
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 두물머리해장국
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰두물머리해장국
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 24시간
+  cons: []
+  keywords:
+  - 양평해장국
+  tips: []
+  flags: []
+  confidence: low
+- id: c:163e195d83
+  name: 미사정육왕시즌2
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 소고기
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 상차림비 없는 정육식당, 콜키지 무료, 한우 해장국 호평, 정육 포장 가능, 후기 50건 이상
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 한우등심(100g)
+    price: 9900
+    unit: 기타
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 한우 해장국
+  - 정육 포장
+  cons: []
+  keywords:
+  - 소고기
+  - 한우해장국
+  tips:
+  - 식사 손님 해장국 서비스 후기
+  flags: []
+  confidence: low
+- id: c:4002294a51
+  name: 임가네부대찌개
+  address: 하남시 신장동 신장시장
+  category:
+    main: 한식
+    sub: 부대찌개
+  geo:
+    lat: 37.539385
+    lng: 127.20734
+    src: osm-poi
+  checked: 2026-12
+  summary: 신장시장 부대찌개, 1인분 주문 가능, 포장 양 많음, 지역 커뮤니티 추천 다수(평범하다는 의견도), 매장 10테이블 내외, 1인 1.2만 원 안팎, 오리 메뉴는 예약제
+  sources:
+  - domain: daangn.com
+    date: '2024'
+    weight: 2
+    ad: false
+  menu:
+  - name: 임가네부대찌개
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짜글이부대찌개
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼겹살 200g
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 4
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 1인분 가능
+  cons:
+  - 평범하다는 의견
+  keywords:
+  - 부대찌개
+  tips:
+  - 포장이 양 더 많음
+  flags: []
+  confidence: low
+- id: c:f9edd707af
+  name: 마시쏘 부대찌개 미사
+  address: 경기도 하남시 미사강변동로 100-1
+  category:
+    main: 한식
+    sub: 부대찌개
+  geo:
+    lat: 37.563687
+    lng: 127.194384
+    src: daangn
+  checked: 2026-12
+  summary: 1인분 가능, 공깃밥 무한리필, 브레이크타임 없음, 키오스크, 혼밥 단골 후기, 프랜차이즈
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 마시쏘부대찌개
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 순두부부대찌개
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 우삼겹부대찌개
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우대창부대찌개
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 1인분·밥 무한
+  - 브레이크 없음
+  cons:
+  - 프랜차이즈
+  keywords:
+  - 부대찌개
+  - 우삼겹부대
+  tips:
+  - 라면사리 추천
+  flags: []
+  confidence: mid
+- id: c:1894facb47
+  name: 족발예찬 하남미사점
+  address: 경기도 하남시 미사강변한강로158번길 41
+  category:
+    main: 한식
+    sub: 족발
+  geo:
+    lat: 37.575082
+    lng: 127.189477
+    src: osm-road
+  checked: 2026-12
+  summary: 국내산 생족 가마솥 족발, 홀 방문 시 부대찌개·막국수 맛보기 제공, 셀프 김치전, 맛·가격·청결 호평, 당근 4.8·후기 25, 홀 방문 시 부대찌개·막국수 맛보기 서비스, 셀프 김치전
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 보쌈+칼국수 정식(점심)
+    price: 13900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 직화불족발(소)
+    price: 38000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 예찬보쌈(소)
+    price: 39000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 족보세트(소)
+    price: 46000
+    unit: 소
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 부대찌개 서비스
+  - 국내산 생족
+  cons: []
+  keywords:
+  - 족발
+  - 막국수
+  tips:
+  - 홀 방문 시 부대찌개·막국수 제공
+  flags: []
+  confidence: mid
+- id: c:ede764b592
+  name: 항아리보쌈 미사점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 보쌈
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 마늘보쌈·굴보쌈·족보쌈세트, 막국수·해물파전, 고기 잡내 없음, 아이 동반 가족 선호, 점심 자주 방문, 국·파전 호평, 당근 후기 9~12건, 단체석·주차, 브레이크 15~17시
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 쟁반국수(중·3인)
+    price: 12000
+    unit: 중
+    serves: 3
+    kind: side
+  - name: 보쌈(소·2인)
+    price: 36000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 보쌈(중·3인)
+    price: 43000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 족보쌈(중·3인)
+    price: 48000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 보쌈(대·4인)
+    price: 50000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:30'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 잡내 없는 보쌈
+  - 굴보쌈
+  cons: []
+  keywords:
+  - 마늘보쌈
+  - 굴보쌈
+  - 막국수
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:c296b976f4
+  name: 별미양곱창
+  address: 경기도 하남시 미사강변북로30번길 28
+  category:
+    main: 한식
+    sub: 곱창
+  geo:
+    lat: 37.570407
+    lng: 127.182033
+    src: daangn
+  checked: 2026-12
+  summary: 숯불에 직원이 구워줌, 반찬 깔끔, 친절, 후기 평점 5.0, 당근 후기 5건 모두 만점, 직원이 숯불에 구워줌, 1인분 2.2~3만 원대
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 홍창 200g
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 대창 200g
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특양 200g
+    price: 29000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양볶음밥
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 4
+    workwear_friendly: 6
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 구워줌
+  - 친절
+  cons: []
+  keywords:
+  - 양곱창
+  - 곱창구이
+  tips: []
+  flags: []
+  confidence: low
+- id: c:71ccec7d9d
+  name: 미스사이공 미사강변점
+  address: 하남시 망월동
+  category:
+    main: 아시아
+    sub: 베트남
+  geo:
+    lat: 37.566335
+    lng: 127.188673
+    src: osm-poi
+  checked: 2026-12
+  summary: 쌀국수 깔끔, 볶음밥 기름기 적음, 양 푸짐, 프랜차이즈
+  sources:
+  - domain: daangn.com
+    date: 2026-04
+    weight: 2
+    ad: false
+  menu:
+  - name: 소고기쌀국수
+    price: 8400
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사이공볶음면
+    price: 8900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숯불덮밥
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사이공볶음밥
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 분짜
+    price: 12900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 반미
+    price: 5500
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 쌀국수 8,400원
+  - 양 푸짐
+  cons:
+  - 프랜차이즈
+  keywords:
+  - 쌀국수
+  - 분짜
+  tips: []
+  flags: []
+  confidence: low
+- id: c:8c177c5cd5
+  name: 도야족발보쌈 미사하남점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 족발
+  geo:
+    lat: 37.566152
+    lng: 127.191367
+    src: osm-poi
+  checked: 2026-12
+  summary: 족발·보쌈 전문, 후기 평점 5.0(3건), 체인 다른 지점 메뉴판 기준 가격
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 도야보쌈 중(다른 지점 기준)
+    price: 32000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 도야보쌈 대(다른 지점 기준)
+    price: 36000
+    unit: 대
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 족발·보쌈
+  cons: []
+  keywords:
+  - 족발
+  - 보쌈
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ac836c5f02
+  name: 위니드밥 하남풍산점
+  address: 하남시 풍산동 테크노밸리U1센터
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.550537
+    lng: 127.190186
+    src: dong
+  checked: 2026-12
+  summary: 지식산업센터 지하 한식뷔페, 메뉴 매일 변경, 커피·맥주·라면 무료, 상추 셀프, 후기 60건 단골 580명
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 한식뷔페
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 뷔페 9천 원
+  - 커피·맥주 무료
+  cons:
+  - 점심만 영업
+  keywords:
+  - 한식뷔페
+  tips:
+  - 메뉴 매일 변경
+  flags: []
+  confidence: mid
+- id: c:549b90828a
+  name: 따뜻한 한식뷔페
+  address: 하남시 풍산동
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.550537
+    lng: 127.190186
+    src: dong
+  checked: 2026-12
+  summary: 풍산동 한식뷔페, 후기 4건 평점 4.6, 한식뷔페 8,500원, 새벽 5:30~18시
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한식뷔페
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 메밀막국수
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육볶음
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: 05:30
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 한식뷔페
+  cons:
+  - 점심 위주
+  keywords:
+  - 한식뷔페
+  tips: []
+  flags: []
+  confidence: low
+- id: c:6e3da8e8c9
+  name: 뽁당볶음밥 미사점
+  address: 경기도 하남시 미사강변대로 62
+  category:
+    main: 한식
+    sub: 볶음밥
+  geo:
+    lat: 37.578676
+    lng: 127.179304
+    src: osm-road
+  checked: 2026-12
+  summary: 볶음밥 전문
+  sources:
+  - domain: daangn.com
+    date: 2026-04
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 삼겹김치뽁밥
+    price: 10900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 불맛제육뽁밥
+    price: 11900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭갈비뽁밥
+    price: 11500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고기x3삼겹김치뽁밥
+    price: 14500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 베이컨김치 뽁밥
+    price: 10900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 닭갈비 뽁밥
+    price: 11500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 불맛제육 뽁밥
+    price: 11900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 마라 뽁밥
+    price: 12900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고기x3삼겹김치 뽁밥
+    price: 14500
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 4
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 볶음밥 전문
+  cons: []
+  keywords:
+  - 볶음밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:4c702f213c
+  name: 아구듬뿍 알곤마니 하남미사점
+  address: 경기도 하남시 미사강변중앙로 189
+  category:
+    main: 한식
+    sub: 아구찜
+  geo:
+    lat: 37.563326
+    lng: 127.189699
+    src: osm-poi
+  checked: 2026-12
+  summary: 양 푸짐·해산물 많음, 사장님 친절, 배달 전문에서 홀 운영 시작
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 살마니아구찜
+    price: 38000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 우삼겹아구찜
+    price: 40000
+    unit: 중
+    serves: 2
+    kind: main
+  - name: 순살아구찜
+    price: 40000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 해산물 푸짐
+  - 친절
+  cons: []
+  keywords:
+  - 아구찜
+  - 우삼겹아구찜
+  tips: []
+  flags: []
+  confidence: low
+- id: c:b5802a85e9
+  name: 쭈꾸미도사 미사강변점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 쭈꾸미
+  geo:
+    lat: 37.567025
+    lng: 127.18952
+    src: osm-poi
+  checked: 2026-12
+  summary: 매운 쭈꾸미볶음, 후기 20건 단골 370명 이상, 체인 다른 지점(성수) 메뉴판 기준 가격, 맵기 선택
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 오리지널쭈꾸미(다른 지점 기준)
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한돈대패삼겹쭈꾸미(다른 지점 기준)
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 매운 쭈꾸미
+  - 단골 많음
+  cons: []
+  keywords:
+  - 쭈꾸미볶음
+  tips: []
+  flags: []
+  confidence: low
+- id: c:e28437895e
+  name: 시골여행 미사
+  address: 경기도 하남시 미사강변중앙로 219
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.566035
+    lng: 127.188616
+    src: osm-poi
+  checked: 2026-12
+  summary: 하남시 모범음식점, 해물칼국수·쭈꾸미, 바지락 양 많고 국물 시원, 해물칼국수 가격 착함, 호수공원 뷰
+  sources:
+  - domain: hanam.go.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 바지락칼국수
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰칼국수
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨칼국수
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물칼국수(1인)
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고기만두
+    price: 8000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 모범음식점
+  cons: []
+  keywords:
+  - 해물칼국수
+  - 쭈꾸미
+  tips: []
+  flags: []
+  confidence: low
+- id: c:3c0655a408
+  name: 황산참치
+  address: 하남시 망월동
+  category:
+    main: 일식
+    sub: 참치
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 참치 전문, 1인 세트 포장 가능, 후기 평점 4.8, 테스타타워점, 1인 혼술 메뉴·가족 코스
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 참치회덮밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 알탕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 참치정식
+    price: 30000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 황산(눈다랑어·황새치 리필)
+    price: 40000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 4
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 평점 4.8
+  cons: []
+  keywords:
+  - 참치
+  tips:
+  - 1인 세트 포장 가능
+  flags: []
+  confidence: low
+- id: c:d4480deedc
+  name: 정성고등어 미사
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 생선구이
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 고등어구이 정식, 반찬 무한리필, 가격 괜찮음, 지역 커뮤니티 추천, 다이닝코드 4.8, 화덕 고등어·임연수구이·갈치조림, 1인 1.8~2만 원, 캐치테이블 원격 줄서기·5층 대기실, 당근 4.9·후기 1,500여 건, 매일 담그는 수제 반찬, 어르신 모시기 좋다는 후기
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 화덕가자미구이
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 화덕고등어구이
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 직화제육볶음
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 화덕삼치구이
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 화덕갈치구이
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 2인모듬세트
+    price: 43000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 반찬 무한리필
+  cons: []
+  keywords:
+  - 고등어구이
+  tips: []
+  flags: []
+  confidence: low
+- id: c:dd8027976d
+  name: 잠수교집 미사직영점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.563268
+    lng: 127.189612
+    src: osm-poi
+  checked: 2026-12
+  summary: 냉삼·생삼, 청국장·비지짜글이 식사, 쌈·고사리 곁들임, 다이닝코드 냉삼 4.5, 양 많고 셀프 반찬, 환기 아쉬움, 점심 단골
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 시골청국장
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰비지짜글이
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉동삼겹살
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생삼겹살
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 깻잎국물떡볶이
+    price: 9000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 볶음밥
+    price: 5000
+    unit: 1인
+    serves: 1
+    kind: rice
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '12:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 냉삼·청국장
+  cons: []
+  keywords:
+  - 냉동삼겹
+  - 청국장
+  - 짜글이
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ef3691a21e
+  name: 지호삼계탕 미사점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 삼계탕
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 한방육수 삼계탕, 넓고 쾌적, 단체 모임 많음, 김치·반찬 호평, 가격 부담 적음, 주차장·매장 큼, 어른 모시기 좋음, 김치 맛있음
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 오리닭가슴살떡갈비
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 건강한방삼계탕
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰한방삼계탕
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 녹두한방삼계탕
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨한방삼계탕
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 한방 삼계탕
+  - 단체 모임
+  cons: []
+  keywords:
+  - 삼계탕
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:a997b8a591
+  name: 할머니의 부뚜막 하남미사점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 불백
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 불향 불백 + 6가지 반찬 + 비법 파무침, 후기 평점 5.0, 체인 다른 지점 메뉴판 기준 가격, 반찬·밥 리필
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 청국장백반(다른 지점 기준)
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 부뚜막정식(다른 지점 기준)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros:
+  - 불백·파무침
+  cons: []
+  keywords:
+  - 불백
+  tips: []
+  flags: []
+  confidence: low
+- id: c:e60d38d3dc
+  name: 고메스퀘어 미사점
+  address: 하남시 망월동
+  category:
+    main: 일식
+    sub: 초밥뷔페
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 초밥·한식 뷔페, 넓은 자리·룸, 단체 모임 추천, 원격 줄서기, 2층 이용 시 계단 불편, 주말·공휴일 35,900원, 생맥주 무제한, 가족외식·회식, 무료주차
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 초밥뷔페 평일런치
+    price: 27900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 초밥뷔페 평일디너
+    price: 31900
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 넓고 룸 있음
+  - 단체 모임
+  cons:
+  - 2층 계단 불편
+  keywords:
+  - 초밥뷔페
+  tips:
+  - 원격 줄서기 후 방문
+  flags: []
+  confidence: low
+- id: c:55573e6d0d
+  name: 짬뽕관 미사
+  address: 경기도 하남시 미사강변중앙로 180
+  category:
+    main: 중식
+    sub: 짬뽕
+  geo:
+    lat: 37.549651
+    lng: 127.192884
+    src: osm-road
+  checked: 2026-12
+  summary: 늦게까지 영업, 짬뽕 맵기 조절, 탕수육은 보통, 고온 불맛 짬뽕, 탕수육 바삭·단무지 무색소 후기, 다이닝코드 미사역 중식 2위(4.0), 배달 없이 매장 식사만, 짜장 고기 넉넉
+  sources:
+  - domain: polle.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 게살볶음밥
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 순두부짬뽕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬짜면
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 볶음짬뽕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 마라짬뽕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: false
+    room: false
+  pros:
+  - 늦게까지 영업
+  - 맵기 조절
+  cons: []
+  keywords:
+  - 짬뽕
+  tips:
+  - 맵기 70% 추천 후기
+  flags: []
+  confidence: low
+- id: c:cdb994b941
+  name: 미사장어명가
+  address: 하남시 신장동
+  category:
+    main: 한식
+    sub: 장어
+  geo:
+    lat: 37.546589
+    lng: 127.212165
+    src: osm-poi
+  checked: 2026-12
+  summary: 숯불 장어·삼겹살, 이모님·사장님 친절, 모임 후기
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 장어정식
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 장어 한마리
+    price: 42000
+    unit: 기타
+    serves: 2
+    kind: main
+  - name: 장어탕
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 잔치국수
+    price: 4000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉면
+    price: 5000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 숯불 장어
+  - 친절
+  cons: []
+  keywords:
+  - 장어
+  - 장어정식
+  tips: []
+  flags: []
+  confidence: low
+- id: c:6949dc672f
+  name: 다올횟집
+  address: 하남시 선동
+  category:
+    main: 일식
+    sub: 횟집
+  geo:
+    lat: 37.578886
+    lng: 127.183164
+    src: dong
+  checked: 2026-12
+  summary: 동네 횟집 중 가장 맛있다는 후기 다수, 휴일 전날 만석, 예약 가능, 내부 화장실
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 광어(소)
+    price: 38000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 광어(중)
+    price: 48000
+    unit: 중
+    serves: 3
+    kind: main
+  - name: 참돔(중)
+    price: 58000
+    unit: 중
+    serves: 3
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 단골 많은 횟집
+  - 예약 가능
+  cons: []
+  keywords:
+  - 광어
+  - 참돔
+  tips:
+  - 휴일 전날은 예약
+  flags: []
+  confidence: low
+- id: c:996b6654f8
+  name: 미사리 밀빛 초계국수
+  address: 경기도 하남시 미사대로 608
+  category:
+    main: 한식
+    sub: 국수
+  geo:
+    lat: 37.55326
+    lng: 127.21099
+    src: osm-addr
+  checked: 2026-12
+  summary: 초계국수·닭칼국수, 기본 보리밥·메밀전병, 양 많고 빨리 나옴, 백김치 달달, 만두는 평범, 다이닝코드 4.3, 1인 1.3만 원 안팎, 매장 앞 무료주차
+  sources:
+  - domain: polle.com
+    date: '2026'
+    weight: 2
+    ad: false
+  - domain: siksinhot.com
+    date: '2024'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 닭칼국수
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 들깨닭칼국수
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 초계국수
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 초계비빔국수
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 메밀왕만두
+    price: 6000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: '10:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 빨리 나옴
+  - 보리밥 기본
+  cons:
+  - 만두 평범
+  keywords:
+  - 초계국수
+  - 닭칼국수
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:382201f02b
+  name: 광희식당
+  address: 경기도 하남시 산곡동로 87
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.509122
+    lng: 127.229963
+    src: osm-road
+  checked: 2026-12
+  summary: 점심 백반·제육 호평, 불고기·생선구이·밑반찬 맛있다는 후기, 저녁 삼겹살, 아침 6시 개점, 일요일 휴무, 주차장 보유
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 가정식백반
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육정식
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 황태구이
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 부대찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 된장찌개
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 잔치국수
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼겹살 200g
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: 06:00
+    break_time: null
+    closed: 일
+  eval:
+    revisit: 12
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 백반 7천 원
+  - 반찬 맛있음
+  cons: []
+  keywords:
+  - 백반
+  - 제육
+  - 삼겹살
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:b249ebe3ed
+  name: 돼지짜글이
+  address: 하남시 덕풍동 덕풍시장
+  category:
+    main: 한식
+    sub: 돼지국밥
+  geo:
+    lat: 37.545159
+    lng: 127.202179
+    src: dong
+  checked: 2026-12
+  summary: 덕풍시장 돼지국밥, 맛·가성비 좋다는 후기, 아침 해장
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: blog
+    date: 2023-05
+    weight: 1
+    ad: false
+  menu:
+  - name: 돼지국밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 내장국밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 순대국밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 수육백반
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 간장양념껍데기
+    price: 11000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 국밥 9천 원
+  cons: []
+  keywords:
+  - 돼지국밥
+  - 수육백반
+  tips: []
+  flags: []
+  confidence: low
+- id: c:0ffc9210a8
+  name: 태양식당
+  address: 경기도 하남시 수리북로 5-4
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.541517
+    lng: 127.20224
+    src: osm-road
+  checked: 2026-12
+  summary: 백반 8천 원부터 식사류 1만 원 이내, 매일 다른 반찬·국, 혼밥·가벼운 한잔, 점심 대기, 간이 세다는 평도
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 백반
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 백반 8천 원
+  - 매일 다른 반찬
+  cons:
+  - 간이 셈
+  keywords:
+  - 백반
+  - 고등어구이
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:57ae92d2f3
+  name: 검단소머리국밥
+  address: 하남시 창우동
+  category:
+    main: 한식
+    sub: 소머리국밥
+  geo:
+    lat: 37.535961
+    lng: 127.229918
+    src: dong
+  checked: 2026-12
+  summary: 한우 소머리·사골 24시간 곰탕, 최근 먹은 소머리곰탕 중 상급·가격 저렴하다는 후기, 09~20시
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한우소머리곰탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육볶음백반
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 도토리묵사발
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 오징어부추전
+    price: 15000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 한우소머리수육
+    price: 38000
+    unit: 중
+    serves: 3
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: 09:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 소머리곰탕
+  - 가격 저렴
+  cons: []
+  keywords:
+  - 소머리곰탕
+  - 수육
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:31e731f1e6
+  name: 밀향기
+  address: 경기도 하남시 검단산로 217
+  category:
+    main: 한식
+    sub: 수제비
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 해물수제비·해물칼국수·철판 파전·보쌈, 매장 넓음, 검단산 등산 후 손님 많음
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 사골칼국수
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물수제비
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물칼국수
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사골떡만두국
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 버섯전골(소)
+    price: 25000
+    unit: 소
+    serves: 2
+    kind: main
+  - name: 한방보쌈(대)
+    price: 45000
+    unit: 대
+    serves: 4
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 해물수제비
+  - 해물파전
+  tips: []
+  flags: []
+  confidence: low
+- id: c:6fb0826541
+  name: 고구려생삼겹살
+  address: 하남시 신장동
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 하남 시민 오래된 맛집, 솥뚜껑 삼겹, 매장 넓고 기본찬 푸짐, 볶음밥 추천, 늘 붐빔
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 생삼겹살
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 항정살
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육정식
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치찌개전골
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 열무국수
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 고기질 좋음
+  - 기본찬 푸짐
+  cons: []
+  keywords:
+  - 솥뚜껑삼겹살
+  - 볶음밥
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:46b362f4e6
+  name: 왕솥뚜껑흑돼지
+  address: 경기도 하남시 신평로 69
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.544789
+    lng: 127.208902
+    src: osm-road
+  checked: 2026-12
+  summary: 메뉴 다양·가성비, 사장님 친절, 김치·콩나물 리필, 아침에도 영업, 24시간 영업, 하남시청역 5번 출구 도보 2분, 자차 주차 불가
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 돌솥비빔밥
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 돼지김치찌개
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 묵은지청국장
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 뚝배기부대찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고등어정식
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우소머리국밥
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼겹살
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 없음
+    peak: null
+  hours:
+    lunch_open: 00:00
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 가성비
+  - 리필 친절
+  cons: []
+  keywords:
+  - 솥뚜껑삼겹살
+  - 돌솥비빔밥
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:7dbe4ff9f8
+  name: 깡집
+  address: 하남시 신장동 하남시청 인근
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 직원이 끝까지 구워줌, 두툼한 삼겹 호평, 청국장 맛있음, 오늘의 고기, 무알콜맥주 3천 원, 시청 쪽 고기 맛집
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 두툼생삼겹살 200g
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특목살 200g
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 항정살 150g
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 13
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 구워줌
+  - 청국장
+  cons: []
+  keywords:
+  - 두툼삼겹살
+  - 청국장
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:65c4c7649a
+  name: 만강중국집
+  address: 하남시 신장동 하남시청 인근
+  category:
+    main: 중식
+    sub: 중화요리
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 시청 근처 중국집, 배달 빠름, 지역 주민 '짜장 한정 맛집' 추천
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 짬뽕
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숯불고기짬뽕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 탕수육+물냉면2
+    price: 29000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 짬뽕
+  - 숯불고기짬뽕
+  tips: []
+  flags: []
+  confidence: low
+- id: c:eddb8bace3
+  name: 갈비도락
+  address: 하남시 덕풍동
+  category:
+    main: 한식
+    sub: 갈비
+  geo:
+    lat: 37.554883
+    lng: 127.209042
+    src: osm-poi
+  checked: 2026-12
+  summary: 다이닝코드 4.3(16명), 하남풍산역 2위, 숯불갈비 녹는다는 평, 고기·반찬 만족, 무료 주차·콜키지, 평일 한우생등심 한 상
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 소고기된장찌개
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기국밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 함흥냉면
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 능이버섯왕갈비탕
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한돈양념구이
+    price: 26000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 진 소양념갈비
+    price: 38000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 고기·반찬 만족
+  - 무료 주차
+  cons:
+  - 가격대 높음
+  keywords:
+  - 소양념갈비
+  - 왕갈비탕
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:155ea2a81a
+  name: 갈비총회
+  address: 하남시 덕풍동
+  category:
+    main: 한식
+    sub: 돼지갈비
+  geo:
+    lat: 37.558511
+    lng: 127.205163
+    src: osm-poi
+  checked: 2026-12
+  summary: 수제양념 숯불갈비 부드러움, 지하주차장 넓음, 주말 브레이크타임 없음, 매일 바뀌는 9천 원 정식
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 오늘의 메뉴 정식
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉면+고기세트
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 왕갈비탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비정식
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숯불갈비 250g
+    price: 15900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 모듬세트 750g
+    price: 45000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 9천 원 정식
+  - 지하주차 넓음
+  cons: []
+  keywords:
+  - 숯불갈비
+  - 갈비정식
+  tips:
+  - 점심엔 오늘의 정식
+  flags: []
+  confidence: mid
+- id: c:051467567d
+  name: 들밥차반 하남미사점
+  address: 경기도 하남시 미사강변동로 100-1
+  category:
+    main: 한식
+    sub: 한정식
+  geo:
+    lat: 37.563994
+    lng: 127.193309
+    src: osm-addr
+  checked: 2026-12
+  summary: 평일 점심 병어구이+15찬+솥밥+청된장, 2인 이상, 저녁·주말 불가, 송년모임 만족 후기
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 평일점심 들밥정식(2인 이상)
+    price: 14900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 코다리옹심이찜 한상차반(2인 이상)
+    price: 27000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: LA식 한돈갈비 한상차반(2인 이상)
+    price: 29000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 6
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 15찬 한상
+  - 평일 점심 1.49만
+  cons:
+  - 2인 이상
+  keywords:
+  - 들밥정식
+  - 한상차반
+  tips:
+  - 평일 점심만 들밥정식
+  flags: []
+  confidence: mid
+- id: c:3cfff15b50
+  name: 긴자 하남미사점
+  address: 하남미사
+  category:
+    main: 일식
+    sub: 초밥
+  geo:
+    lat: 37.565462
+    lng: 127.198183
+    src: osm-poi
+  checked: 2026-12
+  summary: 평일 점심 정식 가성비, 스끼다시 푸짐, 상견례·주말 가족 코스
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 모둠초밥
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 초밥정식(평일 점심)
+    price: 29000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 점심정식(2인 이상)
+    price: 35000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특초밥
+    price: 38000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 3
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: true
+    room: true
+  pros:
+  - 스끼다시 푸짐
+  cons:
+  - 가격대 높음
+  keywords:
+  - 초밥
+  - 점심정식
+  tips: []
+  flags: []
+  confidence: low
+- id: c:84ecc8a9af
+  name: 봄봄 하남미사점
+  address: 하남미사
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.576469
+    lng: 127.192201
+    src: osm-poi
+  checked: 2026-12
+  summary: 성인 9천 원 한식뷔페, 가성비 점심, 맛은 보통이라는 평도
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한식뷔페 성인
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: true
+    serving_speed: 10
+    workwear_friendly: 9
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 9천 원 뷔페
+  cons: []
+  keywords:
+  - 한식뷔페
+  tips: []
+  flags: []
+  confidence: low
+- id: c:613dd85fa5
+  name: 미사리제면소
+  address: 경기도 하남시 아리수로 570
+  category:
+    main: 일식
+    sub: 라멘
+  geo:
+    lat: 37.567075
+    lng: 127.190817
+    src: osm-addr
+  checked: 2026-12
+  summary: 사골 백탕 라멘, 청탕·미소·마제소바, 폴레 4.1(후기 10), 청탕·마제소바 삼삼하고 맛있다는 평, 순무김치 호평, 다른 곳보다 가격 높다는 의견
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: polle.com
+    date: '2025'
+    weight: 2
+    ad: false
+  menu:
+  - name: 백탕라멘
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉라멘
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 청탕라멘
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 미소라멘
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 마제소바
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 카라청탕
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: false
+    room: false
+  pros: []
+  cons:
+  - 가격 다소 높음
+  keywords:
+  - 백탕라멘
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:77d71ab73b
+  name: 바다양푼이동태탕 하남시청점
+  address: 하남시 신장동 하남시청 인근
+  category:
+    main: 한식
+    sub: 동태탕
+  geo:
+    lat: 37.540917
+    lng: 127.213741
+    src: osm-poi
+  checked: 2026-12
+  summary: 시청 근처 접근성 좋음, 혼밥 손님 많음, 목살 김치찌개 호평
+  sources:
+  - domain: diningcode.com
+    date: 2025-10
+    weight: 1
+    ad: false
+  - domain: blog
+    date: '2025'
+    weight: 1
+    ad: false
+  menu:
+  - name: 김치찌개
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태탕
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태내장탕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태애탕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 오삼볶음
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 혼밥 편함
+  - 김치찌개
+  cons: []
+  keywords:
+  - 동태탕
+  - 김치찌개
+  tips: []
+  flags: []
+  confidence: low
+- id: c:5ecbe3d94b
+  name: 오늘은짬뽕
+  address: 경기도 하남시 미사강변동로 95
+  category:
+    main: 중식
+    sub: 짬뽕
+  geo:
+    lat: 37.565634
+    lng: 127.191846
+    src: osm-road
+  checked: 2026-12
+  summary: 돼지고기 짬뽕, 갈비맛 깐풍육 별미, 양 많음, 다이닝코드 4.0(2명), 건물 주차, 셀프바·다찌석, 아이 동반 무난, 탕수육 고기 질 좋음
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 오늘은 짜장면
+    price: 6500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 오늘은 짬뽕
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 오늘은 맵짬뽕
+    price: 9500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 짬뽕 1인 세트
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 짬뽕
+  - 깐풍육
+  tips: []
+  flags: []
+  confidence: low
+- id: c:dec03f15e1
+  name: 왕실짜장
+  address: 경기도 하남시 미사강변동로84번길 29
+  category:
+    main: 중식
+    sub: 중화요리
+  geo:
+    lat: 37.565634
+    lng: 127.191846
+    src: dong
+  checked: 2026-12
+  summary: 짜장면 4,900원·삼선짬뽕 8,900원, 해물 가짓수·양 많다는 후기, 다이닝코드 4.4~4.6(5~7명), 여러 번 재방문 후기, 가족외식·포장
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  menu:
+  - name: 짜장면
+    price: 4900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼선짬뽕
+    price: 8900
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 11
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 짜장면
+  - 삼선짬뽕
+  tips: []
+  flags: []
+  confidence: low
+- id: c:cd724f326a
+  name: 사미반점
+  address: 하남시 풍산동
+  category:
+    main: 중식
+    sub: 코스요리
+  geo:
+    lat: 37.57585
+    lng: 127.192978
+    src: osm-poi
+  checked: 2026-12
+  summary: 1.8만 원 정식 코스 가성비 후기, 당근 4.7·후기 17, 가격 착하고 친절, 반찬·공기밥 셀프, 요일별 요리 가성비, 점심 웨이팅 가능
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 정식 코스
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사미짜장면
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사미짬뽕
+    price: 9800
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사미볶음밥
+    price: 9800
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기짬뽕
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 등심찹쌀탕수육(소소)
+    price: 9800
+    unit: 소
+    serves: 2
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 짜장 7천 원
+  - 반찬·밥 셀프
+  cons:
+  - 점심 웨이팅
+  keywords:
+  - 짬뽕
+  - 돌판짜장
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:4fca5725d4
+  name: 한우1번지
+  address: 경기도 하남시 미사대로 380
+  category:
+    main: 한식
+    sub: 고기구이
+  geo:
+    lat: 37.56981
+    lng: 127.196203
+    src: osm-addr
+  checked: 2026-12
+  summary: 셀프바 야채·반찬 리필, 직원 친절, 자리 넓어 가족외식, 1인 1.8~1.9만 원, 하나로마트 2층, 지하주차장 무료
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한우국밥
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고등어조림
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우육회물냉면
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 꿀꿀모듬 500g
+    price: 49000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 꿀꿀모듬 800g
+    price: 78000
+    unit: 기타
+    serves: 5
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 셀프바
+  - 자리 넓음
+  cons: []
+  keywords:
+  - 돼지모듬
+  - 한우국밥
+  tips: []
+  flags: []
+  confidence: mid
+- id: c:7f32ecc4b6
+  name: 미사리 한식뷔페
+  address: 경기도 하남시 미사대로 510
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.559434
+    lng: 127.203159
+    src: osm-addr
+  checked: 2026-12
+  summary: 키오스크 선결제 8,800원, 매일 바뀌는 메뉴, 매장 깔끔·친절, 점심만(10~14시), 식권 이용 직장인
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한식뷔페 성인
+    price: 8800
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '10:00'
+    break_time: '14:00'
+    closed: 일
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 11
+    workwear_friendly: 9
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 8,800원
+  - 매일 다른 메뉴
+  cons:
+  - 점심만 영업
+  keywords:
+  - 한식뷔페
+  tips:
+  - 14시까지만
+  flags: []
+  confidence: mid
+- id: c:84a2ddb241
+  name: 인생설렁탕 하남미사점
+  address: 하남시 망월동
+  category:
+    main: 한식
+    sub: 설렁탕
+  geo:
+    lat: 37.567583
+    lng: 127.187586
+    src: dong
+  checked: 2026-12
+  summary: 당근 4.6·후기 4, 착한점심 9,900원, 단체석·예약·주차
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 설렁탕
+    price: 8900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 물/비빔냉면
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 착한점심 제육볶음정식
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 착한점심 고기주는냉면
+    price: 9900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 삼겹수육
+    price: 26000
+    unit: 중
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 설렁탕 8,900원
+  - 단체석
+  cons: []
+  keywords:
+  - 설렁탕
+  - 제육정식
+  tips: []
+  flags: []
+  confidence: low
+- id: c:979389f058
+  name: 킹콩부대찌개 하남현대한강미사점
+  address: 경기도 하남시 미사대로 540
+  category:
+    main: 한식
+    sub: 부대찌개
+  geo:
+    lat: 37.557488
+    lng: 127.205765
+    src: osm-poi
+  checked: 2026-12
+  summary: 당근 4.7·후기 7, 지식산업센터 1층, 11~21시
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 킹콩부대찌개
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 섞어부대찌개
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 얼큰순두부대찌개
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 텍사스부대찌개
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 9
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 부대찌개
+  tips: []
+  flags: []
+  confidence: low
+- id: c:4658843cf6
+  name: 구구족 하남점
+  address: 경기도 하남시 미사강변대로 64
+  category:
+    main: 한식
+    sub: 족발
+  geo:
+    lat: 37.555664
+    lng: 127.187103
+    src: daangn
+  checked: 2026-12
+  summary: 당근 후기 5건 모두 만점, 1인 족발 메뉴
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 1인 오리지널족발
+    price: 16900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 1인 매운양념족발
+    price: 17900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 1인 알싸마늘족발
+    price: 17900
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 1인 족발
+  cons: []
+  keywords:
+  - 족발
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a5360bdb24
+  name: 와카이참치
+  address: 하남시 신장동
+  category:
+    main: 일식
+    sub: 참치
+  geo:
+    lat: 37.542699
+    lng: 127.213385
+    src: dong
+  checked: 2026-12
+  summary: 당근 후기 7, 신장동 참치·초밥
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 일반초밥
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특초밥
+    price: 25000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 연어사시미
+    price: 25000
+    unit: 중
+    serves: 2
+    kind: side
+  - name: 진(참치)
+    price: 40000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: true
+  pros: []
+  cons: []
+  keywords:
+  - 참치
+  - 초밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a048a6ae1e
+  name: 돌삼닭 하남미사점
+  address: 경기도 하남시 미사강변한강로158번안길 32
+  category:
+    main: 한식
+    sub: 닭갈비
+  geo:
+    lat: 37.575651
+    lng: 127.19113
+    src: daangn
+  checked: 2026-12
+  summary: 당근 4.8·후기 5, 닭갈비·삼겹살 모두 맛있다는 후기, 볶음밥 추천, 친절
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 점심 부대찌개(2인 이상)
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 막국수+메밀전병
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 매운야채닭갈비
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 치즈닭갈비
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 날치알볶음밥
+    price: 3500
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '11:00'
+    break_time: '15:00'
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 닭갈비
+  - 부대찌개
+  tips:
+  - 마지막 볶음밥
+  flags: []
+  confidence: low
+- id: c:4361c00fbb
+  name: 미태리 하남미사점
+  address: 경기도 하남시 미사대로 456
+  category:
+    main: 양식
+    sub: 파스타
+  geo:
+    lat: 37.563555
+    lng: 127.199691
+    src: daangn
+  checked: 2026-12
+  summary: 당근 후기 7, 파스타·피자·리조또·돈까스 저가 프랜차이즈, 화요일 휴무
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 토마토파스타
+    price: 6800
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 베이컨토마토파스타
+    price: 10800
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: 화
+  eval:
+    revisit: 10
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 파스타 6,800원
+  cons: []
+  keywords:
+  - 파스타
+  - 피자
+  tips: []
+  flags: []
+  confidence: low
+- id: c:e3baf485cb
+  name: 9504 양평칼국수 하남미사점
+  address: 경기도 하남시 미사강변중앙로 164
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.561439
+    lng: 127.191247
+    src: osm-addr
+  checked: 2026-12
+  summary: 당근 5.0·후기 6, 양이 많다는 후기, 열무보리밥 포함 세트
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 칼국수 만두세트(만두2+열무보리밥)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 칼국수 수육세트(돈수육+열무보리밥)
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 비빔칼국수 만두세트
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 칼국수
+  - 보리밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:2c6210a620
+  name: 하남오징어물회
+  address: 경기도 하남시 신장로 190
+  category:
+    main: 한식
+    sub: 횟집
+  geo:
+    lat: 37.534906
+    lng: 127.212031
+    src: osm-road
+  checked: 2026-12
+  summary: 당근 4.4·후기 3, 해산물 신선하다는 후기, 14시 개점
+  sources:
+  - domain: daangn.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 활어회덮밥
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고등어구이
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 활어초밥
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태탕(중)
+    price: 30000
+    unit: 중
+    serves: 2
+    kind: main
+  parking:
+    type: 미확인
+    peak: null
+  hours:
+    lunch_open: '14:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros: []
+  cons: []
+  keywords:
+  - 물회
+  - 회덮밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:1009e4f5df
+  name: 김숙성 하남미사점
+  address: 경기도 하남시 미사강변중앙로 190
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.564008
+    lng: 127.192181
+    src: osm-addr
+  checked: 2026-12
+  summary: 교차숙성 두툼 삼겹·목살, 직원이 구워줌, 미나리·양념게장, 롯데캐슬스타 상가, 16시 오픈(저녁 전용), 다이닝코드 맛·가격·친절 5.0, 후기 일부 협찬
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 김숙성 삼겹살(2인분부터)
+    price: 32000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 김숙성 특목살(2인분부터)
+    price: 32000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 김숙성 가브리살
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김숙성 스페셜2
+    price: 54000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 김숙성 스페셜1
+    price: 79000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 한돈 김치찌개
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 된장찌개
+    price: 7000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 양념게장밥
+    price: 9000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 숙성고기·구워줌
+  - 양념게장밥
+  cons:
+  - 2인분부터 주문
+  - 후기 일부 협찬
+  keywords:
+  - 숙성삼겹
+  - 미나리
+  - 양념게장
+  tips:
+  - 저녁 회식용 — 16시 오픈
+  flags:
+  - 후기 일부 협찬
+  confidence: low
+- id: c:392c9bc84a
+  name: 맛찬들왕소금구이 하남미사점
+  address: 경기도 하남시 미사강변중앙로170번길 10
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.561306
+    lng: 127.191806
+    src: osm-poi
+  checked: 2026-12
+  summary: 14일 숙성 생삼겹, 직원이 구워줌, 점심특선 육회비빔밥, 신성프라자 1층, 1인 2만 원 안팎, 맛 좋으나 가격 다소 높다는 평, 하남돼지집보다 테이블 넓음
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 14일 숙성 생 삼겹살
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 14일 숙성 생 목살
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특수부위 모듬 한판
+    price: 49000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 육회비빔밥(점심특선)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 묵은지 뚝배기
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 냉소면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '12:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 숙성 생고기·구워줌
+  - 점심 영업
+  cons:
+  - 가격 다소 높음
+  keywords:
+  - 숙성삼겹
+  - 특수부위
+  tips: []
+  flags: []
+  confidence: low
+- id: c:60f158ceb5
+  name: 목구멍 하남점
+  address: 경기도 하남시 미사강변중앙로 180
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.5627
+    lng: 127.1918
+    src: osm-road
+  checked: 2026-12
+  summary: 솥뚜껑 미박삼겹, 직원이 구워줌, 첫 주문 3인분부터, 1인 1.5~1.8만 원, 가성비 좋다는 평, 미나리·특제소스, 상가 지하주차
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 미박삼겹살(180g)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 특목살(180g)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 도가니된장
+    price: 5000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 물냉면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '14:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 180g 14,000원 가성비
+  - 구워줌
+  cons:
+  - 첫 주문 3인분부터
+  keywords:
+  - 미박삼겹
+  - 솥뚜껑
+  - 미나리
+  tips:
+  - 3인 이상 회식에 적합
+  flags: []
+  confidence: low
+- id: c:f54ae6525f
+  name: 소주물 미사본점
+  address: 경기도 하남시 미사강변중앙로 181
+  category:
+    main: 한식
+    sub: 소갈비살
+  geo:
+    lat: 37.563587
+    lng: 127.190021
+    src: osm-road
+  checked: 2026-12
+  summary: 마늘소스 소갈비살 주물럭, 키오스크 주문, 웨이팅 잦음, 술값 저렴, 놀이방, 다이닝코드 4.9(5명), 가성비 소갈비살
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 마늘갈빗살주물럭(150g)
+    price: 17000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소주물 모듬한접시(500g)
+    price: 52000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 냉면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '12:00'
+    break_time: 14:00-16:00
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 소갈비살 가성비
+  - 술값 저렴
+  cons:
+  - 웨이팅
+  keywords:
+  - 마늘갈빗살
+  - 주물럭
+  tips:
+  - 오픈 시간 맞춰 가기
+  flags: []
+  confidence: low
+- id: c:ce106bde5d
+  name: 담가화로구이 하남미사점
+  address: 경기도 하남시 미사강변중앙로 174
+  category:
+    main: 한식
+    sub: 소갈비살
+  geo:
+    lat: 37.5637
+    lng: 127.193
+    src: osm-road
+  checked: 2026-12
+  summary: 첫 주문 17% 할인·추가 주문 반값, 추가 주류 반값, 2층 넓은 매장 테이블 31개, 단체 회식, 미사역 10번 출구 도보
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 소생갈비살 500g(첫주문)
+    price: 49500
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 소마늘갈비살 500g(첫주문)
+    price: 49500
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 소큐브눈꽃살 400g(첫주문)
+    price: 69000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 이베리코 모둠 600g(첫주문)
+    price: 54000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 추가 주문 반값
+  - 단체석 넓음
+  cons: []
+  keywords:
+  - 소갈비살
+  - 눈꽃살
+  tips:
+  - 추가 주문부터 반값이라 인원 많을수록 유리
+  flags: []
+  confidence: low
+- id: c:dce93c47ac
+  name: 소요일 미사직영점
+  address: 경기도 하남시 미사강변중앙로 200
+  category:
+    main: 한식
+    sub: 소갈비살
+  geo:
+    lat: 37.564624
+    lng: 127.190185
+    src: osm-addr
+  checked: 2026-12
+  summary: 안동식 마늘양념 소갈비살, 참숯, 셀프바, e편한세상시티 1층, 다이닝코드 4.5(3명), 평일 16시 오픈
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 양념 소 갈비살
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소 생갈비살
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 눈꽃 갈비살
+    price: 26000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 투뿔한우 도삭등심
+    price: 26000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 차돌박이 김치볶음밥
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 물·비빔냉면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '16:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 소갈비살 19,000원
+  - 셀프바
+  cons: []
+  keywords:
+  - 소갈비살
+  - 눈꽃갈비살
+  tips: []
+  flags: []
+  confidence: low
+- id: c:9ef9473fea
+  name: 모토이시 하남미사점
+  address: 경기도 하남시 미사강변중앙로 180
+  category:
+    main: 일식
+    sub: 야끼니꾸
+  geo:
+    lat: 37.5627
+    lng: 127.1918
+    src: osm-road
+  checked: 2026-12
+  summary: 일본식 야끼니꾸, 우설·꽃갈비살, 조용하고 고급스러운 분위기, 1인 10만 원 안팎, 다이닝코드 4.9(3명), 그랑파사쥬 1층
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 와규우설 100g
+    price: 23800
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 꽃갈비살 100g
+    price: 24800
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 와규동
+    price: 8500
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 아사리 순두부찌개
+    price: 6500
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 와규 육회
+    price: 15000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '17:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 4
+    hygiene_service: 8
+    group_seating: false
+    room: false
+  pros:
+  - 우설·야끼니꾸
+  - 분위기
+  cons:
+  - 1인 10만 원대
+  keywords:
+  - 우설
+  - 와규
+  tips:
+  - 접대·소규모 회식용
+  flags: []
+  confidence: low
+- id: c:143c148536
+  name: 1953연남서서갈비 미사직영점
+  address: 경기도 하남시 미사강변북로30번길 46
+  category:
+    main: 한식
+    sub: 소갈비
+  geo:
+    lat: 37.568881
+    lng: 127.183593
+    src: osm-road
+  checked: 2026-12
+  summary: 1953년 연남동 서서갈비 직영, 양념 소갈비 가성비, 연탄·참숯, 평일 17시 오픈, 주차 협소, 미사2동 행정복지센터 인근
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 양념 소갈비(뼈 제외 200g)
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 매운 소갈비(200g)
+    price: 21000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 생갈비 250g(전일 예약)
+    price: 26000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 물냉면
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  - name: 된장찌개
+    price: 5000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 1
+  hours:
+    lunch_open: '17:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 양념 소갈비 200g 19,000원
+  cons:
+  - 주차 협소
+  keywords:
+  - 양념소갈비
+  tips:
+  - 생갈비는 하루 전 예약
+  flags: []
+  confidence: low
+- id: c:fba6d93048
+  name: 소당깨
+  address: 경기도 하남시 미사강변중앙로 185
+  category:
+    main: 한식
+    sub: 삼겹살
+  geo:
+    lat: 37.5638
+    lng: 127.1898
+    src: osm-road
+  checked: 2026-12
+  summary: 솥뚜껑 숙성 한돈, 호수공원 방면 테라스, 연중무휴 11시 오픈(점심 가능), 넓은 매장 단체모임, 골든타임 상가 지하주차
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 숙성 삼겹살 160g
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숙성 목살 160g
+    price: 16000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숙성 항정살 150g
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 숙성 모듬한판 500g
+    price: 53000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 비빔국수
+    price: 6000
+    unit: 1인
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 점심부터 영업
+  - 테라스·넓은 매장
+  cons: []
+  keywords:
+  - 솥뚜껑삼겹
+  - 모듬한판
+  tips: []
+  flags: []
+  confidence: low
+- id: c:1519619e2e
+  name: 마케집 미사점
+  address: 경기도 하남시 미사강변중앙로170번길 10
+  category:
+    main: 일식
+    sub: 횟집
+  geo:
+    lat: 37.561283
+    lng: 127.192069
+    src: osm-poi
+  checked: 2026-12
+  summary: 자연산 막회 시그니처, 야장·2차, 연중무휴 새벽 1시까지, 예약 권장, 미사역 9번 출구 도보 5분, 다이닝코드 4.0
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 자연산막회(小)
+    price: 47000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 자연산막회(大)
+    price: 60000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 오늘의 회모듬(중)
+    price: 75000
+    unit: 3인
+    serves: 3
+    kind: main
+  - name: 광어회(중)
+    price: 50000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 활어회덮밥
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 통우럭매운탕
+    price: 38000
+    unit: 2인
+    serves: 2
+    kind: side
+  parking:
+    type: 노상
+    peak: 4
+  hours:
+    lunch_open: '14:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 자연산 막회
+  - 늦게까지 영업
+  cons:
+  - 주차 불편
+  keywords:
+  - 막회
+  - 물회
+  tips:
+  - 회식 2차용
+  flags: []
+  confidence: low
+- id: c:05888314cc
+  name: 하남어시장
+  address: 경기도 하남시 미사동로40번길 29-6
+  category:
+    main: 일식
+    sub: 회정식
+  geo:
+    lat: 37.570108
+    lng: 127.202324
+    src: osm-poi
+  checked: 2026-12
+  summary: 정식 전 메뉴 2만 원(회·초밥·튀김·알밥·매운탕 코스식), 조정경기장 인근, 개별룸, 예약 권장, 월요일 휴무, 다이닝코드 4.4(9명)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 특정식
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 초밥정식
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 보리굴비 정식
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 회정식코스
+    price: 38000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 작은형님코스
+    price: 58000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:30'
+    break_time: 15:30-17:00
+    closed: 월
+  eval:
+    revisit: 13
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 5
+    workwear_friendly: 6
+    hygiene_service: 7
+    group_seating: true
+    room: true
+  pros:
+  - 2만 원 코스식 정식
+  - 개별룸
+  cons:
+  - 월요일 휴무
+  keywords:
+  - 특정식
+  - 회정식
+  tips:
+  - 예약 후 방문
+  flags: []
+  confidence: low
+- id: c:f236345ac1
+  name: 삼촌네조개찜
+  address: 경기도 하남시 미사강변남로 87
+  category:
+    main: 일식
+    sub: 조개찜
+  geo:
+    lat: 37.560686
+    lng: 127.191244
+    src: osm-poi
+  checked: 2026-12
+  summary: 조개찜·회·대방어, 칼국수 사리 마무리, 창 개방 테라스, 모임·회식, 미사역 9번 출구 도보 5분, 다이닝코드 4.4(3명)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 광어회
+    price: 52000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 대방어회
+    price: 60000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: 석화찜
+    price: 52000
+    unit: 2인
+    serves: 2
+    kind: main
+  - name: A세트
+    price: 79000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 노상
+    peak: 4
+  hours:
+    lunch_open: '14:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 조개찜·대방어
+  cons: []
+  keywords:
+  - 조개찜
+  - 대방어
+  tips: []
+  flags: []
+  confidence: low
+- id: c:28271b8147
+  name: 산마루들밥(구 교산가마솥밥한상)
+  address: 경기도 하남시 서하남로418번길 37-35
+  category:
+    main: 한식
+    sub: 한정식
+  geo:
+    lat: 37.5204504
+    lng: 127.1870488
+    src: osm-road
+  checked: 2026-12
+  summary: 가마솥밥 한정식, 춘궁저수지 뷰, 반찬 리필, 넓은 주차장, 연중무휴, 상호 산마루들밥으로 변경, 다이닝코드 4.0(7명)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 산마루 한상
+    price: 23000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 법성포 보리굴비
+    price: 20000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 매콤 불맛 쭈꾸미
+    price: 18000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: LA 소갈비구이
+    price: 28000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 가마솥밥·반찬 푸짐
+  - 넓은 주차
+  cons:
+  - 1인 2만 원대
+  keywords:
+  - 가마솥밥
+  - 한정식
+  tips:
+  - 손님 접대용
+  flags: []
+  confidence: low
+- id: c:bb0810d1df
+  name: 옛둥지
+  address: 경기도 하남시 하남대로 574
+  category:
+    main: 한식
+    sub: 동태탕
+  geo:
+    lat: 37.538213
+    lng: 127.212985
+    src: osm-road
+  checked: 2026-12
+  summary: 천현동, 솥밥 포함 동태탕, 시원한 국물, 넓은 주차장, 깔끔한 내부, 검단산 뷰, 해장·부모님 식사
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 동태탕+솥밥
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태지리+솥밥
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태애탕+솥밥
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 동태알탕+솥밥
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 12
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 솥밥 포함 13,000원
+  - 현장 가까움
+  cons: []
+  keywords:
+  - 동태탕
+  - 솥밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a8aa820511
+  name: 코다리덕장 하남점
+  address: 경기도 하남시 검단산로 291
+  category:
+    main: 한식
+    sub: 코다리
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 한식뷔페급 셀프 반찬, 막걸리 무한리필, 회전 빠름, 식사시간 웨이팅, 흑미밥, 1인 1.6만 원 안팎, 하남검단산역 인근
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 코다리 조림 정식
+    price: 13900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시래기 코다리 조림 정식
+    price: 14900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 고등어구이 정식
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 임연수 구이 정식
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 시래기 코다리 조림(소)
+    price: 47000
+    unit: 3인
+    serves: 3
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '10:30'
+    break_time: 15:30-17:00
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 셀프 반찬 푸짐
+  - 정식 1.4만 원
+  cons:
+  - 점심 웨이팅
+  keywords:
+  - 코다리조림
+  - 생선구이
+  tips: []
+  flags: []
+  confidence: low
+- id: c:2656f4bce6
+  name: 왕비성
+  address: 경기도 하남시 검단산로 228
+  category:
+    main: 중식
+    sub: 짬뽕
+  geo:
+    lat: 37.539385
+    lng: 127.233706
+    src: osm-road
+  checked: 2026-12
+  summary: 검단산 중식당, 점심 등산객·주민으로 만석, 웨이팅 있을 수 있음, 매장 앞 주차, 월요일 휴무, 다이닝코드 맛 4.6
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 간짜장
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물짬뽕
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갑오징어짬뽕
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '10:30'
+    break_time: null
+    closed: 월
+  eval:
+    revisit: 12
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 짬뽕·볶음밥 호평
+  - 현장 가까움
+  cons:
+  - 점심 혼잡
+  - 월요일 휴무
+  keywords:
+  - 짬뽕
+  - 간짜장
+  tips:
+  - 11:30 전 도착
+  flags: []
+  confidence: low
+- id: c:d74c2c74c5
+  name: 유담 한우 백옥곰탕
+  address: 경기도 하남시 검단산로 246
+  category:
+    main: 한식
+    sub: 곰탕
+  geo:
+    lat: 37.534357
+    lng: 127.226814
+    src: osm-road
+  checked: 2026-12
+  summary: 한우 100% 48시간 곰탕, 조미료 없는 담백한 맛, 수제만두, 검단산 인근, 1인 1.7만 원 안팎, 주차 가능
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 백옥곰탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 사리곰탕
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 손만둣국
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 명인 콩국시
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소고기 영양탕
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 우렁 미나리전
+    price: 12000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '10:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 한우곰탕 13,000원
+  - 빠른 식사
+  cons: []
+  keywords:
+  - 곰탕
+  - 만두
+  tips: []
+  flags: []
+  confidence: low
+- id: c:8be55f7a61
+  name: 이병태 함흥냉면
+  address: 경기도 하남시 검단산로 342-7
+  category:
+    main: 한식
+    sub: 냉면
+  geo:
+    lat: 37.539385
+    lng: 127.233706
+    src: osm-road
+  checked: 2026-12
+  summary: 을지로 함흥냉면 40년 주방장, 회냉면 호평, 가격 높다는 평, 아리수빌딩 2층, 무료주차
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 회냉면
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 비빔냉면
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 물냉면
+    price: 13000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 갈비탕
+    price: 18000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 한우소고기수육
+    price: 30000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 2
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 5
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 7
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 정통 함흥 회냉면
+  cons:
+  - 냉면 1.3만 원 이상
+  keywords:
+  - 회냉면
+  - 갈비탕
+  tips: []
+  flags: []
+  confidence: low
+- id: c:1150c7608b
+  name: 꽃누리 해물칼국수 보리밥
+  address: 경기도 하남시 검단산로 261-12
+  category:
+    main: 한식
+    sub: 칼국수
+  geo:
+    lat: 37.539385
+    lng: 127.233706
+    src: osm-road
+  checked: 2026-12
+  summary: 칼국수에 보리밥 포함, 바지락 푸짐, 넓은 무료주차, 주말 웨이팅, 테라스 대기석, 검단산 등산로 초입
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 해물칼국수+보리밥
+    price: 10000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 양푼보리밥
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 제육덮밥
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 떡만두국+밥
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물칼국수+보쌈정식
+    price: 19000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 해물파전
+    price: 15000
+    unit: 기타
+    serves: 2
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '10:30'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 6
+    no_decline: 5
+    serving_speed: 8
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 칼국수+보리밥 1만 원
+  - 넓은 주차
+  cons:
+  - 주말 웨이팅
+  keywords:
+  - 해물칼국수
+  - 보리밥
+  tips: []
+  flags: []
+  confidence: low
+- id: c:b0953569aa
+  name: 꽃누리들밥
+  address: 경기도 하남시 검단로 71
+  category:
+    main: 한식
+    sub: 한정식
+  geo:
+    lat: 37.521897
+    lng: 127.229823
+    src: osm-poi
+  checked: 2026-12
+  summary: 솥밥·청국장·12가지 반찬 리필, 2인 이상·테이블당 메인 1개 이상 주문, 놋그릇, 테이블 간격 넓음, 다이닝코드 4.6(17명)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 꽃누리 들밥 정식(2인 이상)
+    price: 14000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 직화 제육
+    price: 15000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 직화 고등어구이
+    price: 15000
+    unit: 기타
+    serves: 2
+    kind: side
+  - name: 영광 법성포 보리굴비
+    price: 19000
+    unit: 기타
+    serves: 1
+    kind: side
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: null
+    break_time: null
+    closed: null
+  eval:
+    revisit: 13
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 반찬·솥밥 리필
+  - 평점 4.6(17명)
+  cons:
+  - 2인 이상·메인 추가 필수
+  keywords:
+  - 들밥
+  - 청국장
+  - 고등어
+  tips:
+  - 4인 방문이 가성비 좋음
+  flags: []
+  confidence: low
+- id: c:a68df4718d
+  name: 샤브올데이 하남검단산점
+  address: 경기도 하남시 창우로 86
+  category:
+    main: 기타
+    sub: 샤브샤브
+  geo:
+    lat: 37.534185
+    lng: 127.226768
+    src: osm-poi
+  checked: 2026-12
+  summary: 샤브샤브·샐러드바 무제한, 평일 점심 80분, 넓은 매장, 브레이크타임 없음, 무료주차, 다이닝코드 4.5(6명)
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 평일점심 고기무제한
+    price: 25900
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 평일저녁 고기무제한
+    price: 30800
+    unit: 1인
+    serves: 1
+    kind: main
+  parking:
+    type: 전용무료
+    peak: 3
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 10
+    side_soup: 8
+    no_decline: 5
+    serving_speed: 6
+    workwear_friendly: 7
+    hygiene_service: 8
+    group_seating: true
+    room: false
+  pros:
+  - 무제한·선택지 많음
+  - 브레이크타임 없음
+  cons:
+  - 식대 초과
+  keywords:
+  - 샤브샤브
+  - 샐러드바
+  tips: []
+  flags: []
+  confidence: low
+- id: c:ab026e859d
+  name: 교산맛집
+  address: 경기도 하남시 신장1로15번길 76
+  category:
+    main: 한식
+    sub: 한식뷔페
+  geo:
+    lat: 37.538596
+    lng: 127.207657
+    src: osm-road
+  checked: 2026-12
+  summary: 한식뷔페 8천 원(11매 8만 원 식권), 반찬 직접 만듦, 계란후라이 셀프(1인 1개), 저녁엔 오리·닭볶음탕, 신장동 GS마트 정류장 옆 골목
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 한식뷔페
+    price: 8000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 냉삼(냉동삼겹)
+    price: 12000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 김치전골
+    price: 30000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 노상
+    peak: 4
+  hours:
+    lunch_open: '11:00'
+    break_time: 15:00-17:00
+    closed: null
+  eval:
+    revisit: 9
+    side_soup: 7
+    no_decline: 5
+    serving_speed: 10
+    workwear_friendly: 8
+    hygiene_service: 6
+    group_seating: true
+    room: false
+  pros:
+  - 8천 원 한식뷔페
+  - 식권 할인
+  cons:
+  - 주차 불편
+  keywords:
+  - 한식뷔페
+  tips:
+  - 식권 묶음 구매 시 할인
+  flags: []
+  confidence: low
+- id: c:fe8ab37b7a
+  name: 가마솥밥상
+  address: 경기도 하남시 천현로39번길 9
+  category:
+    main: 한식
+    sub: 백반
+  geo:
+    lat: 37.537433
+    lng: 127.215667
+    src: osm-poi
+  checked: 2026-12
+  summary: 가마솥밥+11가지 반찬+고등어구이+된장찌개+계란찜 한 상, 기본에 충실한 한식 백반, 노상·공영주차
+  sources:
+  - domain: diningcode.com
+    date: '2026'
+    weight: 2
+    ad: false
+  menu:
+  - name: 가마솥밥상
+    price: 11000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 목살양념구이
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 소불고기
+    price: 15000
+    unit: 1인
+    serves: 1
+    kind: main
+  - name: 아구찜 중
+    price: 40000
+    unit: 2인
+    serves: 2
+    kind: main
+  parking:
+    type: 노상
+    peak: 4
+  hours:
+    lunch_open: '11:00'
+    break_time: null
+    closed: null
+  eval:
+    revisit: 11
+    side_soup: 9
+    no_decline: 5
+    serving_speed: 7
+    workwear_friendly: 8
+    hygiene_service: 7
+    group_seating: true
+    room: false
+  pros:
+  - 11,000원 가마솥 한 상
+  cons:
+  - 주차 노상
+  keywords:
+  - 가마솥밥
+  - 백반
+  tips: []
+  flags: []
+  confidence: low

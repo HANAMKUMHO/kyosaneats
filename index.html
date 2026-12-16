@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#242A5C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>밥슐랭</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<style>
+/* ── 아테라 디자인 규칙 ─────────────────────────────────────────
+   Navy 50% · Orange 5% 이내(가는 선·큰 숫자·Navy 위 강조) · Sky/Beige 보조
+   둥근 모서리·그림자·그라데이션 없음 · 45° 사선 컷 · Navy 면 안쪽 오렌지 ㄱ자 띠
+   본고딕 단일 서체 · 제목 = Light 분류어 + Bold 키워드 */
+:root{
+  --navy:#242A5C; --navy2:#413B66; --orange:#F47F3F;
+  --sky:#C1DAF2; --sky2:#DEEBF9; --beige:#F0D5BA; --beige2:#F9EAD9;
+  --ink:#242A5C; --mute:#5B6085; --line:#D5D8E6; --bg:#F6F7FB; --white:#fff;
+  --cut:14px;
+  --pat-navy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 0h14l6 6v14H0z M20 20h14l6 6v14H20z' fill='%23413B66' fill-opacity='.32'/%3E%3C/svg%3E");
+  --pat-sky:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 0h14l6 6v14H0z M20 20h14l6 6v14H20z' fill='%23DEEBF9' fill-opacity='.55'/%3E%3C/svg%3E");
+  --pat-beige:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 0h14l6 6v14H0z M20 20h14l6 6v14H20z' fill='%23F9EAD9' fill-opacity='.7'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;border-radius:0!important;box-shadow:none!important}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--bg);
+  -webkit-text-size-adjust:100%;word-break:keep-all;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:inherit}
+[hidden]{display:none!important}
+.l{font-weight:300}.b{font-weight:700}.m{font-weight:500}
+.cut{clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.cut-s{--cut:8px;clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%)}
+.cutb{position:relative}
+.cutb::before{content:"";position:absolute;top:-1px;left:calc(100% + 1px - var(--cut));width:calc(var(--cut) * 1.4142);height:1px;background:var(--bc);transform-origin:0 0;transform:rotate(45deg);pointer-events:none}
+.navy{background:var(--navy) var(--pat-navy);color:#fff}
+.sig{position:relative}
+.sig::after{content:"";position:absolute;top:12px;right:12px;width:min(38%,200px);height:calc(100% - 24px);
+  border-top:2px solid var(--orange);border-right:2px solid var(--orange);pointer-events:none}
+.em{font-weight:500;font-size:117%}
+.navy .em,.navy .hl{color:var(--orange)}
+.big{font-weight:300;line-height:1}
+.stripes{height:16px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.35) 0 1px,transparent 1px 4px)}
+.oline{height:2px;background:var(--orange)}
+.wrap{max-width:1116px;margin:0 auto;padding:0 18px}
+
+/* ── 입장 화면 ───────────────────────────────────────────── */
+#gate{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#gate .gate-body{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+#gate .panel{width:100%;max-width:420px;padding:36px 28px 28px}
+#gate h1{margin:0 0 6px;font-size:34px;letter-spacing:-.5px}
+#gate .sub{margin:0 0 28px;font-weight:300;opacity:.85}
+#gate label.f{display:block;font-size:13px;font-weight:300;margin-bottom:6px;opacity:.9}
+#gate input[type=text],#gate input[type=password]{width:100%;padding:14px 14px;font-size:20px;letter-spacing:2px;
+  background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;outline:none}
+#gate input:focus{border-color:#fff}
+#gate .row{display:flex;align-items:center;gap:8px;margin:12px 0 20px;font-size:14px;font-weight:300}
+#gate .go{width:100%;padding:14px;background:#fff;color:var(--navy);font-weight:700;font-size:17px}
+#gate .msg{min-height:22px;margin-top:12px;font-size:14px}
+#gate .meta{margin-top:18px;font-size:12px;font-weight:300;opacity:.75}
+#gate .sample{margin-top:10px;font-size:14px;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+
+/* ── 앱 헤더 ─────────────────────────────────────────────── */
+header.top{padding:16px 0 18px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:16px;width:auto;color:#fff;display:block}
+.site{font-size:13px;font-weight:300;opacity:.9;margin-top:6px}
+.tools{display:flex;gap:6px;flex-shrink:0}
+.tool{--bc:rgba(255,255,255,.55);border:1px solid var(--bc);padding:7px 12px;font-size:13px;color:#fff;background:transparent}
+.tool:hover{border-color:#fff}
+@media(max-width:430px){.tools{gap:4px}.tool{padding:6px 7px;font-size:12px}.top .logo{width:118px}}
+header.top .hero{margin-top:14px;padding:14px 0 4px}
+header.top .hero.sig::after{top:0;right:0;height:100%}
+header.top h1{margin:0 0 10px;font-size:24px;letter-spacing:-.3px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+.stat .big{font-size:30px;color:var(--orange)}
+.stat .u{font-size:12px;font-weight:300;margin-left:3px;opacity:.9}
+.notice{background:var(--beige);color:var(--navy);font-size:13px;padding:8px 0}
+.changes{display:block;width:100%;padding:10px 0;
+  background:var(--navy);color:#fff;font-size:14px;border-top:1px solid rgba(255,255,255,.18);text-align:left}
+.changes .wrap{display:flex;align-items:center;justify-content:space-between}
+.changes .k{font-weight:300;margin-right:10px}
+.changes .arrow{width:9px;height:9px;border-top:1.5px solid #fff;border-right:1.5px solid #fff;transform:rotate(45deg);margin-left:10px}
+
+/* 모드 탭 */
+.tabs{background:var(--navy);border-top:1px solid rgba(255,255,255,.18)}
+.tabs .wrap{display:flex;overflow-x:auto;scrollbar-width:none;padding-left:4px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:12px 14px 10px;color:rgba(255,255,255,.75);font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:#fff;font-weight:700;border-bottom-color:var(--orange)}
+
+/* 필터 */
+.filters{background:var(--sky) var(--pat-sky);padding:14px 0 12px;color:var(--navy)}
+.frow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.frow .lab{font-size:12px;font-weight:300;width:44px;flex-shrink:0}
+.chip{padding:6px 11px;font-size:13px;background:#fff;color:var(--navy);border:1px solid #fff}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search{display:flex;gap:6px;margin-top:4px}
+.search input{flex:1;min-width:0;padding:9px 11px;border:1px solid #fff;background:#fff;font-size:15px;outline:none}
+.search input:focus{border-color:var(--navy)}
+.search select{padding:9px 8px;border:1px solid #fff;background:#fff;font-size:14px}
+.count{padding:12px 0 4px;font-size:13px;font-weight:300;color:var(--mute)}
+
+/* 목록 카드 */
+.list{display:grid;grid-template-columns:1fr;gap:10px;padding:8px 0 28px}
+@media(min-width:860px){.list{grid-template-columns:1fr 1fr}}
+.card{--bc:var(--line);position:relative;background:#fff;border:1px solid var(--bc);padding:14px 14px 12px;text-align:left;width:100%;display:block}
+@media(hover:hover){.card:hover{--bc:var(--navy)}}
+.card .head{display:flex;justify-content:space-between;gap:10px}
+.card .nm{font-size:17px;font-weight:700;line-height:1.35}
+.card .cat{font-size:12px;font-weight:300;color:var(--mute)}
+.score{text-align:right;flex-shrink:0}
+.score .big{font-size:34px;color:var(--orange)}
+.score .na{font-size:13px;color:var(--mute);font-weight:500;padding-top:6px;display:block}
+.plaque{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:var(--navy);color:#fff;width:64px;height:60px;padding-top:2px}
+.plaque .gl{font-size:28px;font-weight:700;line-height:1}
+.plaque .gn{font-size:11px;font-weight:300;letter-spacing:1px;margin-top:4px;opacity:.9}
+.plaque.s{border-top:3px solid var(--orange)}
+.plaque.lg{width:92px;height:88px}
+.plaque.lg .gl{font-size:42px}
+.plaque.lg .gn{font-size:13px}
+.plaque.out{--bc:var(--line);background:#fff;color:var(--mute);border:1px solid var(--bc)}
+.plaque.out .gl{font-size:22px;font-weight:500}
+.plaque.lg.out .gl{font-size:32px}
+.plaque.nx .gn{font-size:13px;font-weight:500;letter-spacing:0;margin:0;opacity:1}
+.pts{font-size:12px;color:var(--mute);margin-top:4px;text-align:center}
+.legend{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:3px}
+.legend b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;margin-right:3px}
+.today{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0 2px}
+@media(max-width:640px){.today{grid-template-columns:1fr}}
+.today .card{padding:11px 12px 10px}
+.today .k{font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.02em;margin-bottom:3px}
+.today .nm{font-size:15px}
+.today .d{font-size:12px;color:var(--mute);margin-top:3px}
+.fact.off{color:#B4412B;font-weight:700}
+.cutnote{font-size:12px;color:var(--mute);margin-top:6px}
+#hub{z-index:29}
+.hubtabs{display:flex;gap:6px;overflow-x:auto;padding:12px 12px 2px;-webkit-overflow-scrolling:touch}
+.hubtabs button{flex:0 0 auto;padding:8px 13px;font-size:14px;background:#fff;color:var(--navy);border:1px solid var(--line)}
+.hubtabs button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hrow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;text-align:left;width:100%}
+.hrow .dd{font-weight:700;color:var(--orange);font-size:13px;line-height:1.3}
+.hrow .nm{font-weight:700;color:var(--navy)}
+.hrow .sm{display:block;font-size:12px;font-weight:300;color:var(--mute)}
+.hrow .pr{font-size:13px;white-space:nowrap;text-align:right}
+.hbtns{display:flex;gap:6px;margin-top:12px}
+.hbtns button{flex:1;padding:11px;font-size:14px;border:1px solid var(--navy);color:var(--navy);background:#fff}
+.hbtns button.pri{background:var(--navy);color:#fff}
+table.price{width:100%;border-collapse:collapse;font-size:14px}
+table.price th{font-size:12px;font-weight:300;color:var(--mute);text-align:left;padding:4px;border-bottom:1px solid var(--line)}
+table.price td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.price td.n{text-align:right;white-space:nowrap}
+table.price button{color:var(--navy);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.wc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.wc .card{min-height:118px}
+.wc .vs{grid-column:1/3;text-align:center;font-size:13px;color:var(--mute)}
+.champ{text-align:center;padding:18px 8px}
+.champ .k{font-size:12px;color:var(--orange);font-weight:700}
+.champ .nm{font-size:22px;font-weight:700;color:var(--navy);margin:6px 0}
+.stampgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stampgrid .st{border:1px solid var(--line);padding:10px;background:#fff}
+.stampgrid .st.on{border-color:var(--navy);background:var(--sky2)}
+.stampgrid .t{font-weight:700;font-size:14px;color:var(--navy)}
+.stampgrid .p{font-size:12px;color:var(--mute);margin-top:2px}
+.prog{height:8px;background:var(--sky2);margin-top:6px;position:relative}.prog i{position:absolute;inset:0 auto 0 0;background:var(--navy)}
+.partybar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:12px 14px;background:var(--sky2);border:1px solid var(--sky);font-size:14px}
+.partybar input{width:72px;padding:7px 8px;font-size:16px;border:1px solid var(--navy);text-align:right;font-family:inherit}
+.partybar .pn{font-weight:700;color:var(--navy)}
+.partybar .note{margin:0;flex-basis:100%}
+.smart{background:#fff;border:6px solid #A8834F;box-shadow:0 6px 18px rgba(0,0,0,.25);color:#222;padding:0 0 14px;margin:6px 0 4px}
+.smart .sbar{display:flex;height:54px}
+.smart .sbar .t{flex:1;background:var(--navy);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;padding:0 16px;letter-spacing:-.02em}
+.smart .sbar .o{width:16px;flex:0 0 16px;background:var(--orange)}.smart .sbar .s{width:40px;flex:0 0 40px;background:var(--sky)}
+.smart ol{list-style:none;margin:18px 16px 10px;padding:0}
+.smart li{font-size:19px;font-weight:700;margin:10px 0;letter-spacing:-.02em;opacity:0;transform:translateY(6px);animation:pop .45s forwards}
+.smart li:nth-child(2){animation-delay:.25s}.smart li:nth-child(3){animation-delay:.5s}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.smart li{animation:none;opacity:1;transform:none}}
+.smart .c1{color:#C8352B}.smart .c2{color:#2E7D3A}.smart .c3{color:#2B4C9B}
+.smart .sg{text-align:center;font-size:12px;color:#333;margin-top:6px}
+.smartpick{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.smartpick .L{font-size:26px;font-weight:700;line-height:1}
+.smartpick .h{font-size:13px;color:var(--mute)}.smartpick .nm{font-weight:700;color:var(--navy);font-size:16px;margin:2px 0}
+.smartpick .d{font-size:12px;color:var(--mute)}
+.modal .smart{color:#222}
+.eggline{margin-top:10px;font-size:13px;padding:8px 10px;border-left:3px solid var(--orange);background:rgba(255,255,255,.12)}
+.countrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 4px}
+.gdesc{font-size:17px;font-weight:700;color:var(--navy)}
+.legend-box{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:13px;color:var(--ink)}
+.fact{display:inline-flex;align-items:center;gap:4px}
+.fact svg{width:15px;height:15px;flex-shrink:0}
+.money{margin-top:8px;font-size:14px}
+.money .v{font-weight:700}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--navy);color:var(--navy);margin-left:6px;vertical-align:1px}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.badge{font-size:11px;padding:3px 8px 3px 7px;background:var(--navy);color:#fff}
+.badge.alt{background:var(--sky2);color:var(--navy)}
+.tip{margin-top:8px;font-size:13px;font-weight:300;color:var(--ink);border-left:2px solid var(--sky);padding-left:8px}
+.stamp{position:absolute;bottom:10px;right:12px;font-size:11px;border:1px solid var(--navy);padding:0 5px;color:var(--navy)}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+
+/* ── 상세 시트 ───────────────────────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet .inner{max-width:760px;margin:0 auto}
+.sheet header{padding:14px 18px 18px}
+.chip{--bc:#fff}.chip[aria-pressed=true]{--bc:var(--navy)}
+.close{--bc:rgba(255,255,255,.55);font-size:14px;color:#fff;border:1px solid var(--bc);padding:6px 12px}
+.sheet h2{margin:16px 0 4px;font-size:24px;line-height:1.3}
+.sheet .sub{font-size:13px;font-weight:300;opacity:.9}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.act{padding:8px 12px;font-size:13px;background:#fff;color:var(--navy);text-decoration:none;display:inline-block}
+.act.ghost{--bc:rgba(255,255,255,.6);background:transparent;color:#fff;border:1px solid var(--bc)}
+.act[aria-pressed=true]{background:var(--orange);color:#fff}
+.sec{background:#fff;margin:10px 12px 0;padding:16px 16px 14px;border:1px solid var(--line)}
+.sec.beige{background:var(--beige2) var(--pat-beige);border-color:var(--beige)}
+.sec.sky{background:var(--sky2);border-color:var(--sky)}
+.sec h3{margin:0 0 12px;font-size:17px}
+.totline{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.totline .big{font-size:52px;color:var(--orange)}
+.totline .meta{font-size:13px;color:var(--mute);padding-bottom:6px}
+.bar{display:grid;grid-template-columns:84px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.bar .tr{height:8px;background:var(--sky2);position:relative}
+.bar .fi{position:absolute;inset:0 auto 0 0;background:var(--navy)}
+.bar .by{grid-column:2/4;font-size:11px;font-weight:300;color:var(--mute);margin-top:-4px}
+.adj{font-size:13px;margin-top:8px;padding:6px 8px;background:var(--beige2);border-left:2px solid var(--navy)}
+.warn{font-size:13px;margin:4px 0;padding-left:10px;border-left:2px solid var(--navy)}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:6px 10px;font-size:14px}
+.kv dt{font-weight:300;color:var(--mute)}.kv dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:13px;padding:3px 9px;background:var(--sky2)}
+.chips.neg span{background:var(--beige2)}
+table.menu{width:100%;border-collapse:collapse;font-size:14px}
+table.menu td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.menu td.p{text-align:right;font-weight:500;white-space:nowrap}
+table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute);white-space:nowrap;width:70px}
+.seg{display:flex;border:1px solid var(--navy);width:max-content;max-width:100%;overflow-x:auto}
+.seg button{padding:7px 13px;font-size:14px;color:var(--navy);background:#fff;border-right:1px solid var(--navy)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.calc-out{margin-top:12px}
+.plan{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-top:8px}
+.plan .t{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.plan .t b{font-size:16px}
+.plan .it{font-size:13px;font-weight:300;margin-top:4px}
+.plan.best{border-color:var(--navy);border-width:2px}
+.note{font-size:12px;font-weight:300;color:var(--mute);margin-top:8px}
+.ok{font-weight:700}.over{font-weight:700;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
+.refs a{display:block;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.refs a span{font-weight:300;color:var(--mute);margin-left:6px}
+.foot{padding:24px 18px 0;font-size:12px;font-weight:300;color:var(--mute);text-align:center}
+
+/* ── 모달 (룰렛 · 변화) ─────────────────────────────────── */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(36,42,92,.55);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.modal{align-items:center}}
+.modal .box{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;padding:20px 18px 22px}
+.modal h3{margin:0 0 12px;font-size:20px}
+.modal .wx{font-size:13px;font-weight:300;margin-bottom:10px;min-height:20px}
+.modal .chip{--bc:rgba(255,255,255,.55);background:transparent;color:#fff;border:1px solid var(--bc)}
+.modal .chip[aria-pressed=true]{--bc:#fff;background:#fff;color:var(--navy);border-color:#fff}
+.reel{margin:18px 0 6px;min-height:96px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3);padding:12px 0}
+.reel .nm{font-size:26px;font-weight:700;line-height:1.3}
+.reel .ds{font-size:13px;font-weight:300;opacity:.9;margin-top:4px}
+.spin{width:100%;padding:13px;background:#fff;color:var(--navy);font-weight:700;font-size:16px;margin-top:12px}
+.rowbtn{display:flex;gap:6px;margin-top:8px}
+.rowbtn button{flex:1;padding:10px;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:14px}
+.chg h4{margin:14px 0 6px;font-size:14px;font-weight:500}
+.chg li{font-size:14px;padding:3px 0}
+.chg ul{margin:0;padding-left:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;font-size:14px;z-index:60;border-top:2px solid var(--orange);max-width:90vw}
+.closex{--bc:rgba(255,255,255,.55);float:right;color:#fff;font-size:14px;border:1px solid var(--bc);padding:4px 10px}
+</style>
+</head>
+<body>
+
+<!-- ═══ 입장 ═══ -->
+<section id="gate" class="navy" aria-label="입장">
+  <div class="gate-body">
+    <form class="panel sig" id="gateForm" autocomplete="off">
+      <p class="sub" style="margin:0 0 4px">현장 식당 가이드</p>
+      <h1><span class="l">현장</span> <span class="b">밥슐랭</span></h1>
+      <p class="sub">점심 · 회식 · 혼밥, 한 화면에서</p>
+      <label class="f" for="code">현장 코드</label>
+      <input id="code" type="password" autocapitalize="characters" spellcheck="false" inputmode="text" required>
+      <div class="row"><input type="checkbox" id="remember" checked><label for="remember">이 기기에서 코드 기억</label></div>
+      <button class="go cut" type="submit" id="goBtn">입장</button>
+      <div class="msg" id="gateMsg" role="status"></div>
+      <div class="meta" id="gateMeta"></div>
+      <button type="button" class="sample" id="sampleBtn" hidden>샘플 데이터로 둘러보기</button>
+    </form>
+  </div>
+  <div class="stripes"></div><div class="oline"></div>
+</section>
+
+<!-- ═══ 앱 ═══ -->
+<div id="app" hidden>
+  <header class="top navy">
+    <div class="wrap">
+      <div class="brand">
+        <div>
+          <svg class="logo" viewBox="0 0 212 28" role="img" aria-label="ARTERA"><path d="M73.4585 5.40984H85.4785V28H92.2981V5.40984H104.443V0H73.4585V5.40984Z" fill="currentColor"/><path d="M108.803 28H136.797V22.5902H115.622V16.6885H132.656V11.2787H115.622V5.40984H136.797V0H108.803V28Z" fill="currentColor"/><path d="M14.698 0L0 28H7.47356L10.681 21.5738H26.6246L29.832 28H37.3055L22.6387 0H14.698ZM13.3901 16.1639L18.6528 5.63934L23.9154 16.1639H13.3901Z" fill="currentColor"/><path d="M197.333 0H189.392L174.694 28H182.168L185.375 21.5738H201.319L204.526 28H212L197.333 0ZM188.084 16.1639L193.347 5.63934L198.61 16.1639H188.084Z" fill="currentColor"/><path d="M70.3451 9.47541C70.3451 4.22951 66.328 0 61.3457 0H40.0771V28H46.8968V5.40984H59.7264C61.875 5.40984 63.5877 7.2459 63.5877 9.47541C63.5877 11.7377 61.8439 13.541 59.7264 13.541H50.2599L62.9338 27.9672H71.5284L63.0272 18.7541C67.1999 17.9344 70.3451 14.0984 70.3451 9.47541Z" fill="currentColor"/><path d="M172.234 9.47541C172.234 4.2623 168.217 0 163.235 0H141.966V28H148.786V5.40984H161.616C163.764 5.40984 165.477 7.2459 165.477 9.47541C165.477 11.7377 163.733 13.541 161.616 13.541H152.149L164.823 27.9672H173.418L164.916 18.7541C169.089 17.9344 172.234 14.0984 172.234 9.47541Z" fill="currentColor"/></svg>
+          <div class="site" id="siteLabel"></div>
+        </div>
+        <div class="tools">
+          <button class="tool cut-s cutb" id="smartBtn">스마트</button>
+          <button class="tool cut-s cutb" id="hubBtn">콘텐츠</button>
+          <button class="tool cut-s cutb" id="rouletteBtn">룰렛</button>
+          <button class="tool cut-s cutb" id="lockBtn" title="코드 다시 입력">잠금</button>
+        </div>
+      </div>
+      <div class="hero sig">
+        <h1><span class="l">점심 · 회식</span> <span class="b">가이드</span></h1>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+  </header>
+  <div class="notice" hidden id="noticeBox"><div class="wrap" id="notice"></div></div>
+  <button class="changes" id="changesBar" hidden></button>
+  <nav class="tabs" aria-label="상황별 모드"><div class="wrap" id="tabs" role="tablist"></div></nav>
+  <section class="filters" aria-label="필터">
+    <div class="wrap">
+      <div class="frow" id="zoneRow"><span class="lab">권역</span></div>
+      <div class="frow" id="budgetRow"><span class="lab">식대</span></div>
+      <div class="frow" id="optRow"><span class="lab">조건</span></div>
+      <div class="frow" id="themeRow"><span class="lab">테마</span></div>
+      <div class="search">
+        <input id="q" type="search" placeholder="식당·메뉴 검색" aria-label="검색">
+        <select id="sort" aria-label="정렬">
+          <option value="rec">추천순</option><option value="dist">가까운순</option><option value="misa">미사역 가까운순</option>
+          <option value="price">가격순</option><option value="score">점수순</option>
+        </select>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="today" id="today"></div>
+    <div class="partybar" id="partyBar" hidden></div>
+    <div class="countrow"><div class="count" id="count" style="padding:0"></div><div class="legend" id="legend"></div></div>
+    <div class="list" id="list"></div>
+    <div class="foot"><button id="footSmart" style="color:inherit;font:inherit">스스로 고르고 · 마지막 한 숟갈까지 · 트인 눈으로 찾는 밥슐랭</button><br>AI가 웹 후기를 요약해 매월 갱신 · 실제와 다를 수 있음 · 가격은 근거 월 기준
+      <div id="genAt" style="margin-top:4px"></div></div>
+  </div>
+  <div style="height:20px"></div>
+  <div class="navy"><div class="stripes"></div><div class="oline"></div></div>
+</div>
+
+<!-- ═══ 상세 ═══ -->
+<div class="sheet" id="hub" hidden role="dialog" aria-modal="true" aria-label="콘텐츠"><div class="inner" id="hubInner"></div></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-label="식당 상세"><div class="inner" id="sheetInner"></div></div>
+
+<!-- ═══ 모달 ═══ -->
+<div class="modal" id="modal" hidden><div class="box navy sig cut" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script type="application/json" id="sample-data">{"data":{"meta":{"schema_version":"1.0","generated_at":"2026-12-16T09:04:55+09:00","month":"2027-01","anchor":{"label":"샘플 현장","lat":37.52,"lng":127.21},"budget":{"per_person":13000,"over_minor_margin":2000,"team_cap":100000,"team_target":[85000,95000],"team_food_servings_per_person":1.0,"drink_level":{"light":0.5,"normal":1.0,"heavy":1.8},"default_drink_price":5000},"zones":[{"id":1,"label":"초근접","max_drive_min":5},{"id":2,"label":"미사권","max_drive_min":12},{"id":3,"label":"확장권","max_drive_min":20}],"grades":{"three":90,"two":80,"one":70},"flag_labels":{"PORTION_DOWN":"최근 양 줄어듦","OWNER_CHANGED":"사장님 변경","PRICE_UP":"최근 가격 인상","SLOW_SERVING":"서빙 지연 언급","PARKING_STRICT":"주차 단속·주차비 언급","RUDE":"불친절 언급","QUALITY_DOWN":"최근 맛 변화 언급","CLOSED_RUMOR":"폐업·이전 언급"},"stats":{"total":23,"graded":22,"unexplored":1,"new_this_month":1,"staff_reviews_used":0},"sources":["공공데이터포털 일반음식점 인허가 정보","Tavily 웹 본문(요약만 저장)"],"notice":"샘플 데이터 — 실존 업소·실제 후기가 아닙니다."},"restaurants":[{"id":"p:90000001","name":"천현 순대국(샘플)","category":{"main":"한식","sub":"해장국"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.52344073141897,"lng":127.21364010587524},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%B2%9C%ED%98%84%20%EC%88%9C%EB%8C%80%EA%B5%AD%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%B2%9C%ED%98%84%20%EC%88%9C%EB%8C%80%EA%B5%AD%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":499,"drive_min":2.8,"drive_src":"est","zone":1},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"10:30","break_time":"15:00-16:30","closed":"일"},"menu":[{"name":"순대국","price":10000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"특순대국","price":12000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"모둠수육","price":28000,"unit":"중","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":10000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["모둠수육(중)×2","주류×4"],"food":56000,"drink":20000,"total":76000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":100,"dinner_solo":91,"team":80},"score":{"total":93,"grade":3,"confidence":"mid","parts":{"taste":{"pt":28,"max":30,"by":"llm","ev":3},"speed":{"pt":19,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":19,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":4},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","SPEED50","TEAM100K","SOLO"],"facts":{"pros":["국물 진함","회전 빠름"],"cons":["12시 이후 웨이팅"],"keywords":["순대국","수육","깍두기"]},"tips":[{"text":"11:50 전 도착 시 웨이팅 없음","src":"web","n":3},{"text":"깍두기 리필 자유","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":12,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000001/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000001/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000001/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":39,"first_seen":"2026-12"},{"id":"p:90000005","name":"춘궁 짬뽕(샘플)","category":{"main":"중식","sub":"중화요리"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.5189080693104,"lng":127.20219224794131},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%B6%98%EA%B6%81%20%EC%A7%AC%EB%BD%95%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%B6%98%EA%B6%81%20%EC%A7%AC%EB%BD%95%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":699,"drive_min":3.3,"drive_src":"est","zone":1},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"11:00","break_time":null,"closed":"화"},"menu":[{"name":"짜장면","price":8000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"짬뽕","price":10000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"탕수육","price":22000,"unit":"중","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":8000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["탕수육(중)×2","주류×4"],"food":44000,"drink":20000,"total":64000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":88,"dinner_solo":87,"team":100},"score":{"total":89,"grade":2,"confidence":"mid","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":18,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":19,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":4},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","SPEED50","TEAM100K","SOLO"],"facts":{"pros":["불맛 짬뽕","룸 있음"],"cons":["점심 시끄러움"],"keywords":["짬뽕","탕수육"]},"tips":[{"text":"탕수육 소스 따로 요청 가능","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000005/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000005/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000005/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":42,"first_seen":"2026-12"},{"id":"p:90000025","name":"교산 신상 국수(샘플)","category":{"main":"한식","sub":"국수"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.51533223821173,"lng":127.21339779966544},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EC%8B%A0%EC%83%81%20%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EC%8B%A0%EC%83%81%20%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":599,"drive_min":3.1,"drive_src":"est","zone":1},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"10:30","break_time":null,"closed":"일"},"menu":[{"name":"잔치국수","price":7000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"비빔국수","price":8000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":7000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["잔치국수×4","주류×4"],"food":28000,"drink":20000,"total":48000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":100,"dinner_solo":85,"team":50},"score":{"total":80,"grade":2,"confidence":"mid","parts":{"taste":{"pt":23,"max":30,"by":"llm","ev":3},"speed":{"pt":19,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":13,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":2},"hygiene":{"pt":6,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","SPEED50","SOLO","NEW"],"facts":{"pros":["새로 오픈"],"cons":[],"keywords":["국수"]},"tips":[{"text":"오픈 기념 곱빼기 무료","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":3,"ad_ratio":0.0,"last_seen":"2027-01-03","mentions":6,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000025/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000025/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000025/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":40,"first_seen":"2027-01"},{"id":"p:90000004","name":"감일 돈까스(샘플)","category":{"main":"일식","sub":"돈까스,우동"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.51550844412505,"lng":127.21980860275751},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EA%B0%90%EC%9D%BC%20%EB%8F%88%EA%B9%8C%EC%8A%A4%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EA%B0%90%EC%9D%BC%20%EB%8F%88%EA%B9%8C%EC%8A%A4%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":999,"drive_min":4.1,"drive_src":"est","zone":1},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:00","break_time":"15:00-17:00","closed":null},"menu":[{"name":"냉모밀","price":9000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"등심돈까스","price":11000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"치즈돈까스","price":13000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":9000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["냉모밀×4","주류×4"],"food":36000,"drink":20000,"total":56000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":64,"dinner_solo":86,"team":50},"score":{"total":78,"grade":1,"confidence":"mid","parts":{"taste":{"pt":24,"max":30,"by":"llm","ev":3},"speed":{"pt":17,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":12,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":3},"hygiene":{"pt":6,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","SOLO"],"facts":{"pros":["두툼한 고기"],"cons":["좌석 적음"],"keywords":["돈까스","모밀"]},"tips":[{"text":"공영주차장 10분 무료","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000004/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000004/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000004/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":46,"first_seen":"2026-12"},{"id":"p:90000006","name":"현장앞 분식(샘플)","category":{"main":"분식","sub":"분식"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.52,"lng":127.21339779966544},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%98%84%EC%9E%A5%EC%95%9E%20%EB%B6%84%EC%8B%9D%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%98%84%EC%9E%A5%EC%95%9E%20%EB%B6%84%EC%8B%9D%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":300,"drive_min":2.3,"drive_src":"est","zone":1},"parking":{"type":"없음","peak":5,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"07:00","break_time":null,"closed":"일"},"menu":[{"name":"김밥","price":4000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"라면","price":5000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"떡볶이","price":5000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"제육덮밥","price":8500,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":4000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["김밥×4","주류×4"],"food":16000,"drink":20000,"total":36000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":100,"dinner_solo":79,"team":50},"score":{"total":71,"grade":1,"confidence":"mid","parts":{"taste":{"pt":19,"max":30,"by":"llm","ev":3},"speed":{"pt":20,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":8,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":4},"hygiene":{"pt":5,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","SPEED50","SOLO"],"facts":{"pros":["저렴","빠름"],"cons":["주차 불가"],"keywords":["김밥","제육덮밥"]},"tips":[{"text":"전화 포장 주문 빠름","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":3,"ad_ratio":0.0,"last_seen":"2027-01-03","mentions":6,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000006/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000006/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000006/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":37,"first_seen":"2026-12"},{"id":"p:90000003","name":"덕풍 칼국수(샘플)","category":{"main":"한식","sub":"칼국수"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.52619331655414,"lng":127.20344780942455},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%EC%B9%BC%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%EC%B9%BC%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":899,"drive_min":3.8,"drive_src":"est","zone":1},"parking":{"type":"노상","peak":4,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:00","break_time":"15:00-17:00","closed":"월"},"menu":[{"name":"칼국수","price":9000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"수제비","price":9000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"보쌈","price":25000,"unit":"소","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":9000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["보쌈(소)×2","주류×4"],"food":50000,"drink":20000,"total":70000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":58,"dinner_solo":87,"team":50},"score":{"total":64,"grade":0,"confidence":"mid","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":16,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":8,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":3},"hygiene":{"pt":6,"max":10,"by":"llm","ev":3}},"adj":[{"pt":-10,"code":"PARKING_STRICT","label":"주차 단속·주차비 언급"}],"hard_cut":null,"evidence":3},"badges":["SOLO"],"facts":{"pros":["면 직접 뽑음","김치 맛있음"],"cons":["주차 어려움","점심 웨이팅"],"keywords":["칼국수","보쌈"]},"tips":[{"text":"김치가 본체","src":"web","n":3},{"text":"12:10 이후 자리 회전","src":"web","n":2}],"flags":[{"code":"PARKING_STRICT","label":"주차 단속·주차비 언급","since":"2027-01","src":"web","n":3}],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000003/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000003/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000003/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":47,"first_seen":"2026-12"},{"id":"p:90000002","name":"교산 기사식당(샘플)","category":{"main":"한식","sub":"한식"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.51324690894153,"lng":127.20690102419047},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":799,"drive_min":3.6,"drive_src":"est","zone":1},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"06:30","break_time":null,"closed":"일"},"menu":[{"name":"백반","price":9000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"김치찌개","price":9000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"제육볶음","price":10000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":9000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["백반×4","주류×4"],"food":36000,"drink":20000,"total":56000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":94,"dinner_solo":83,"team":80},"score":{"total":86,"grade":null,"confidence":"low","parts":{"taste":{"pt":22,"max":30,"by":"llm","ev":1},"speed":{"pt":19,"max":20,"by":"rule+llm","ev":1},"parking":{"pt":19,"max":20,"by":"rule+llm","ev":1},"value":{"pt":19,"max":20,"by":"rule","ev":3},"hygiene":{"pt":7,"max":10,"by":"llm","ev":1}},"adj":[],"hard_cut":null,"evidence":1},"badges":["SPEED50","TEAM100K","SOLO","UNEXPLORED"],"facts":{"pros":["넓은 주차장"],"cons":[],"keywords":["백반","제육"]},"tips":[{"text":"SUV·트럭 주차 넉넉","src":"web","n":1}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":1,"ad_ratio":0.0,"last_seen":"2027-01-01","mentions":2,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000002/0","date":"2027-01-01","ad":false}],"status":"unexplored","trend":0,"est_lunch_min":41,"first_seen":"2026-12"},{"id":"p:90000013","name":"망월 감자탕(샘플)","category":{"main":"한식","sub":"감자탕"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.53976284584981,"lng":127.21},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%A7%9D%EC%9B%94%20%EA%B0%90%EC%9E%90%ED%83%95%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%A7%9D%EC%9B%94%20%EA%B0%90%EC%9E%90%ED%83%95%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":2198,"drive_min":7.2,"drive_src":"est","zone":2},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"00:00","break_time":null,"closed":null},"menu":[{"name":"뼈해장국","price":10000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"감자탕","price":28000,"unit":"소","serves":2,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"감자탕","price":35000,"unit":"중","serves":3,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"감자탕","price":42000,"unit":"대","serves":4,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":10000,"over_amount":0,"combo":{"n":4,"items":["감자탕(대)×1"],"total":42000,"per_person":10500,"fits":true},"team4_normal":{"n":4,"level":"normal","items":["감자탕(대)×1","주류×4"],"food":42000,"drink":20000,"total":62000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":40,"dinner_solo":90,"team":100},"score":{"total":88,"grade":2,"confidence":"mid","parts":{"taste":{"pt":27,"max":30,"by":"llm","ev":3},"speed":{"pt":15,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":19,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":5},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","TEAM100K","SOLO"],"facts":{"pros":["24시간","해장"],"cons":[],"keywords":["감자탕","뼈해장국"]},"tips":[{"text":"대자 4인에 볶음밥 추가 추천","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":12,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000013/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000013/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000013/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":50,"first_seen":"2026-12"},{"id":"p:90000012","name":"미사 부대찌개(샘플)","category":{"main":"한식","sub":"찌개,전골"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.54447995508695,"lng":127.19876621269047},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":2897,"drive_min":9.0,"drive_src":"est","zone":2},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"10:30","break_time":null,"closed":null},"menu":[{"name":"부대찌개","price":22000,"unit":"2인","serves":2,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"라면사리","price":1500,"unit":"1인","serves":1,"kind":"side","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_COMBO","solo_min":null,"over_amount":0,"combo":{"n":2,"items":["부대찌개(2인)×1"],"total":22000,"per_person":11000,"fits":true},"team4_normal":{"n":4,"level":"normal","items":["부대찌개(2인)×2","주류×4"],"food":44000,"drink":20000,"total":64000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":0,"speed50":16,"dinner_solo":0,"team":100},"score":{"total":83,"grade":2,"confidence":"mid","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":15,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":19,"max":20,"by":"rule+llm","ev":2},"value":{"pt":16,"max":20,"by":"rule","ev":3},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","TEAM100K"],"facts":{"pros":["밥 무한리필"],"cons":[],"keywords":["부대찌개"]},"tips":[{"text":"공기밥 무한리필","src":"web","n":3}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000012/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000012/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000012/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":54,"first_seen":"2026-12"},{"id":"p:90000007","name":"미사 한우국밥(샘플)","category":{"main":"한식","sub":"국밥"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.54022696774919,"lng":127.19527620144969},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%95%9C%EC%9A%B0%EA%B5%AD%EB%B0%A5%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%95%9C%EC%9A%B0%EA%B5%AD%EB%B0%A5%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":2597,"drive_min":8.3,"drive_src":"est","zone":2},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"10:00","break_time":null,"closed":null},"menu":[{"name":"한우국밥","price":14000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"한우수육","price":45000,"unit":"중","serves":3,"kind":"side","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_OVER_MINOR","solo_min":14000,"over_amount":1000,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["한우수육(중)×2","주류×4"],"food":90000,"drink":20000,"total":110000,"fits":false,"in_target":false,"over":10000}},"tpo":{"solo":77,"speed50":28,"dinner_solo":84,"team":55},"score":{"total":79,"grade":1,"confidence":"low","parts":{"taste":{"pt":28,"max":30,"by":"llm","ev":3},"speed":{"pt":15,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":17,"max":20,"by":"rule+llm","ev":2},"value":{"pt":10,"max":20,"by":"rule","ev":3},"hygiene":{"pt":9,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":["SOLO"],"facts":{"pros":["고기 많음","깔끔"],"cons":["가격 다소 높음"],"keywords":["국밥","수육"]},"tips":[{"text":"수육 중 3인 충분","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.5,"last_seen":"2027-01-04","mentions":12,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000007/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000007/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000007/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":52,"first_seen":"2026-12"},{"id":"p:90000009","name":"미사 삼겹살(샘플)","category":{"main":"한식","sub":"삼겹살"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.5390549686666,"lng":127.18136847892191},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%82%BC%EA%B2%B9%EC%82%B4%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%82%BC%EA%B2%B9%EC%82%B4%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":3296,"drive_min":10.1,"drive_src":"est","zone":2},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"16:00","break_time":null,"closed":null},"menu":[{"name":"삼겹살","price":16000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"목살","price":16000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"된장찌개","price":3000,"unit":"1인","serves":1,"kind":"side","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"OVER","solo_min":16000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["삼겹살×4","주류×4"],"food":64000,"drink":20000,"total":84000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":69,"speed50":0,"dinner_solo":76,"team":100},"score":{"total":72,"grade":1,"confidence":"low","parts":{"taste":{"pt":26,"max":30,"by":"llm","ev":3},"speed":{"pt":11,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":18,"max":20,"by":"rule+llm","ev":2},"value":{"pt":9,"max":20,"by":"rule","ev":4},"hygiene":{"pt":8,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":["TEAM100K"],"facts":{"pros":["두꺼운 고기","단체석"],"cons":["점심 영업 없음"],"keywords":["삼겹살","된장찌개"]},"tips":[{"text":"4인 회식 소주 4병까지 10만 원 이내","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.5,"last_seen":"2027-01-04","mentions":12,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000009/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000009/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000009/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":58,"first_seen":"2026-12"},{"id":"p:90000008","name":"미사 쭈꾸미(샘플)","category":{"main":"한식","sub":"해물,생선"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.533474667624866,"lng":127.18057419172746},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%AD%88%EA%BE%B8%EB%AF%B8%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%AD%88%EA%BE%B8%EB%AF%B8%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":2996,"drive_min":9.3,"drive_src":"est","zone":2},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:00","break_time":"15:00-17:00","closed":null},"menu":[{"name":"쭈꾸미볶음","price":24000,"unit":"2인","serves":2,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"볶음밥","price":3000,"unit":"1인","serves":1,"kind":"rice","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_COMBO","solo_min":null,"over_amount":0,"combo":{"n":2,"items":["쭈꾸미볶음(2인)×1"],"total":24000,"per_person":12000,"fits":true},"team4_normal":{"n":4,"level":"normal","items":["쭈꾸미볶음(2인)×2","주류×4"],"food":48000,"drink":20000,"total":68000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":0,"speed50":4,"dinner_solo":0,"team":100},"score":{"total":71,"grade":1,"confidence":"low","parts":{"taste":{"pt":22,"max":30,"by":"llm","ev":3},"speed":{"pt":14,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":11,"max":20,"by":"rule+llm","ev":2},"value":{"pt":16,"max":20,"by":"rule","ev":3},"hygiene":{"pt":8,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":["BIB","TEAM100K"],"facts":{"pros":["매콤함 조절"],"cons":["1인 주문 불가"],"keywords":["쭈꾸미","볶음밥"]},"tips":[{"text":"2인분 시키면 1인 12,000원","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.5,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000008/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000008/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000008/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":56,"first_seen":"2026-12"},{"id":"p:90000010","name":"미사 초밥(샘플)","category":{"main":"일식","sub":"초밥,롤"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.53044617757193,"lng":127.17381394424459},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%B4%88%EB%B0%A5%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%B4%88%EB%B0%A5%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":3396,"drive_min":10.3,"drive_src":"est","zone":2},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:30","break_time":"15:00-17:00","closed":"월"},"menu":[{"name":"우동","price":8000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"모둠초밥","price":15000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"특초밥","price":22000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":8000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["우동×4","주류×4"],"food":32000,"drink":20000,"total":52000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":65,"speed50":0,"dinner_solo":72,"team":50},"score":{"total":71,"grade":1,"confidence":"low","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":10,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":10,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":3},"hygiene":{"pt":7,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":["BIB"],"facts":{"pros":["신선함"],"cons":["양 적음"],"keywords":["초밥","우동"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.5,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000010/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000010/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000010/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":60,"first_seen":"2026-12"},{"id":"p:90000011","name":"미사 쌀국수(샘플)","category":{"main":"아시아","sub":"베트남음식"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.525615643546544,"lng":127.16984584655533},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%8C%80%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%8C%80%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":3596,"drive_min":10.8,"drive_src":"est","zone":2},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:00","break_time":null,"closed":null},"menu":[{"name":"양지쌀국수","price":11000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"분짜","price":13000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"짜조","price":7000,"unit":"소","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":11000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["짜조(소)×2","주류×4"],"food":14000,"drink":20000,"total":34000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":61,"speed50":0,"dinner_solo":67,"team":50},"score":{"total":70,"grade":1,"confidence":"mid","parts":{"taste":{"pt":23,"max":30,"by":"llm","ev":3},"speed":{"pt":12,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":12,"max":20,"by":"rule+llm","ev":2},"value":{"pt":17,"max":20,"by":"rule","ev":3},"hygiene":{"pt":6,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB"],"facts":{"pros":["국물 깔끔"],"cons":[],"keywords":["쌀국수","분짜"]},"tips":[{"text":"고수 빼달라고 하면 빼줌","src":"web","n":1}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000011/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000011/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000011/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":57,"first_seen":"2026-12"},{"id":"p:90000016","name":"미사 마라탕(샘플)","category":{"main":"중식","sub":"중식"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.52,"lng":127.17035900390302},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%A7%88%EB%9D%BC%ED%83%95%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%A7%88%EB%9D%BC%ED%83%95%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":3496,"drive_min":10.6,"drive_src":"est","zone":2},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":null,"break_time":null,"closed":null},"menu":[],"budget":{"solo_class":"UNKNOWN","solo_min":null,"over_amount":0,"combo":null,"team4_normal":null},"tpo":{"solo":0,"speed50":0,"dinner_solo":0,"team":10},"score":{"total":59,"grade":0,"confidence":"low","parts":{"taste":{"pt":21,"max":30,"by":"llm","ev":3},"speed":{"pt":11,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":12,"max":20,"by":"rule+llm","ev":2},"value":{"pt":10,"max":20,"by":"rule","ev":0},"hygiene":{"pt":5,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":[],"facts":{"pros":["재료 선택"],"cons":["무게당 가격"],"keywords":["마라탕"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":3,"ad_ratio":0.33,"last_seen":"2027-01-03","mentions":6,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000016/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000016/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000016/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":59,"first_seen":"2026-12"},{"id":"p:90000014","name":"미사 파스타(샘플)","category":{"main":"양식","sub":"이탈리안"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.53706791232483,"lng":127.17272730952145},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%8C%8C%EC%8A%A4%ED%83%80%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%8C%8C%EC%8A%A4%ED%83%80%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":3795,"drive_min":11.4,"drive_src":"est","zone":2},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:30","break_time":"15:00-17:00","closed":null},"menu":[{"name":"크림파스타","price":18000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"리조또","price":19000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"피자","price":21000,"unit":"기타","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"OVER","solo_min":18000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["피자(기타)×2","주류×4"],"food":42000,"drink":20000,"total":62000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":44,"speed50":0,"dinner_solo":56,"team":50},"score":{"total":56,"grade":0,"confidence":"low","parts":{"taste":{"pt":22,"max":30,"by":"llm","ev":3},"speed":{"pt":9,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":9,"max":20,"by":"rule+llm","ev":2},"value":{"pt":9,"max":20,"by":"rule","ev":3},"hygiene":{"pt":7,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":[],"facts":{"pros":["분위기"],"cons":["작업복 방문 부담"],"keywords":["파스타"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.5,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000014/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000014/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000014/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":64,"first_seen":"2026-12"},{"id":"p:90000020","name":"위례 냉면(샘플)","category":{"main":"한식","sub":"냉면"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.49055141206072,"lng":127.16575128560659},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%9C%84%EB%A1%80%20%EB%83%89%EB%A9%B4%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%9C%84%EB%A1%80%20%EB%83%89%EB%A9%B4%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":5095,"drive_min":14.7,"drive_src":"est","zone":3},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"11:00","break_time":null,"closed":"수"},"menu":[{"name":"물냉면","price":12000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"비빔냉면","price":12000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"편육","price":18000,"unit":"소","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":12000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["편육(소)×2","주류×4"],"food":36000,"drink":20000,"total":56000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":86,"speed50":0,"dinner_solo":86,"team":50},"score":{"total":79,"grade":1,"confidence":"mid","parts":{"taste":{"pt":26,"max":30,"by":"llm","ev":3},"speed":{"pt":13,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":17,"max":20,"by":"rule+llm","ev":2},"value":{"pt":17,"max":20,"by":"rule","ev":3},"hygiene":{"pt":6,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","SOLO"],"facts":{"pros":["육수 진함"],"cons":["여름 웨이팅"],"keywords":["냉면","편육"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000020/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000020/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000020/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":63,"first_seen":"2026-12"},{"id":"p:90000023","name":"팔당 두부(샘플)","category":{"main":"한식","sub":"두부전문점"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.5399706335934,"lng":127.27917922423829},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EB%91%90%EB%B6%80%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EB%91%90%EB%B6%80%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":6492,"drive_min":18.4,"drive_src":"est","zone":3},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"09:00","break_time":null,"closed":null},"menu":[{"name":"순두부","price":11000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"두부보쌈","price":30000,"unit":"중","serves":3,"kind":"side","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":11000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["두부보쌈(중)×2","주류×4"],"food":60000,"drink":20000,"total":80000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":86,"speed50":0,"dinner_solo":85,"team":80},"score":{"total":76,"grade":1,"confidence":"mid","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":8,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":18,"max":20,"by":"rule+llm","ev":2},"value":{"pt":17,"max":20,"by":"rule","ev":2},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["BIB","TEAM100K","SOLO"],"facts":{"pros":["직접 만든 두부"],"cons":[],"keywords":["순두부"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000023/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000023/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000023/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":72,"first_seen":"2026-12"},{"id":"p:90000021","name":"덕풍 횟집(샘플)","category":{"main":"한식","sub":"회"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.48696897837791,"lng":127.24494501640241},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%ED%9A%9F%EC%A7%91%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%ED%9A%9F%EC%A7%91%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":4795,"drive_min":14.0,"drive_src":"est","zone":3},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"15:00","break_time":null,"closed":"월"},"menu":[{"name":"모둠회","price":60000,"unit":"중","serves":3,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"모둠회","price":80000,"unit":"대","serves":4,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"OVER","solo_min":null,"over_amount":0,"combo":{"n":3,"items":["모둠회(중)×1"],"total":60000,"per_person":20000,"fits":false},"team4_normal":{"n":4,"level":"normal","items":["모둠회(대)×1","주류×4"],"food":80000,"drink":20000,"total":100000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":0,"speed50":0,"dinner_solo":0,"team":100},"score":{"total":73,"grade":1,"confidence":"mid","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":10,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":17,"max":20,"by":"rule+llm","ev":2},"value":{"pt":13,"max":20,"by":"rule","ev":3},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["TEAM100K"],"facts":{"pros":["매운탕 서비스"],"cons":[],"keywords":["모둠회","매운탕"]},"tips":[{"text":"매운탕 무료","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000021/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000021/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000021/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":67,"first_seen":"2026-12"},{"id":"p:90000018","name":"팔당 장어(샘플)","category":{"main":"한식","sub":"장어"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.54784764642473,"lng":127.27081333709657},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EC%9E%A5%EC%96%B4%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EC%9E%A5%EC%96%B4%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":6192,"drive_min":17.6,"drive_src":"est","zone":3},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"11:00","break_time":null,"closed":null},"menu":[{"name":"장어탕","price":13000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"민물장어","price":35000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":13000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["장어탕×4","주류×4"],"food":52000,"drink":20000,"total":72000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":86,"speed50":0,"dinner_solo":86,"team":100},"score":{"total":72,"grade":1,"confidence":"low","parts":{"taste":{"pt":26,"max":30,"by":"llm","ev":3},"speed":{"pt":5,"max":20,"by":"rule+llm","ev":2},"parking":{"pt":16,"max":20,"by":"rule+llm","ev":2},"value":{"pt":17,"max":20,"by":"rule","ev":3},"hygiene":{"pt":8,"max":10,"by":"llm","ev":2}},"adj":[],"hard_cut":null,"evidence":2},"badges":["BIB","TEAM100K","SOLO"],"facts":{"pros":["강변 뷰"],"cons":["비쌈"],"keywords":["장어"]},"tips":[{"text":"장어탕은 점심 단품 가능","src":"web","n":2}],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.5,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000018/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000018/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000018/2","date":"2027-01-03","ad":true}],"status":"active","trend":0,"est_lunch_min":76,"first_seen":"2026-12"},{"id":"p:90000019","name":"신장 닭갈비(샘플)","category":{"main":"한식","sub":"닭요리"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.48285799917843,"lng":127.22704436695237},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EB%8B%AD%EA%B0%88%EB%B9%84%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EB%8B%AD%EA%B0%88%EB%B9%84%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":4395,"drive_min":12.9,"drive_src":"est","zone":3},"parking":{"type":"공영","peak":3,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:00","break_time":null,"closed":null},"menu":[{"name":"닭갈비","price":14000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"볶음밥","price":3000,"unit":"1인","serves":1,"kind":"rice","updated":"2027-01","src":"web","conf":0.6},{"name":"소주","price":5000,"unit":"병","serves":1,"kind":"alcohol","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_OVER_MINOR","solo_min":14000,"over_amount":1000,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["닭갈비×4","주류×4"],"food":56000,"drink":20000,"total":76000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":80,"speed50":0,"dinner_solo":81,"team":100},"score":{"total":71,"grade":1,"confidence":"mid","parts":{"taste":{"pt":25,"max":30,"by":"llm","ev":3},"speed":{"pt":11,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":13,"max":20,"by":"rule+llm","ev":2},"value":{"pt":14,"max":20,"by":"rule","ev":3},"hygiene":{"pt":8,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":["TEAM100K","SOLO"],"facts":{"pros":["양 많음"],"cons":[],"keywords":["닭갈비","볶음밥"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":10,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000019/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000019/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000019/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":63,"first_seen":"2026-12"},{"id":"p:90000017","name":"하남시청 한정식(샘플)","category":{"main":"한식","sub":"한정식"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.478677685950416,"lng":127.21},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%95%98%EB%82%A8%EC%8B%9C%EC%B2%AD%20%ED%95%9C%EC%A0%95%EC%8B%9D%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%95%98%EB%82%A8%EC%8B%9C%EC%B2%AD%20%ED%95%9C%EC%A0%95%EC%8B%9D%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":4595,"drive_min":13.4,"drive_src":"est","zone":3},"parking":{"type":"전용무료","peak":2,"suv_ok":true,"src":"web"},"hours":{"lunch_open":"11:30","break_time":"15:00-17:30","closed":null},"menu":[{"name":"점심정식","price":25000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"코스","price":45000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"OVER","solo_min":25000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["점심정식×4","주류×4"],"food":100000,"drink":20000,"total":120000,"fits":false,"in_target":false,"over":20000}},"tpo":{"solo":69,"speed50":0,"dinner_solo":77,"team":75},"score":{"total":62,"grade":0,"confidence":"mid","parts":{"taste":{"pt":27,"max":30,"by":"llm","ev":3},"speed":{"pt":9,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":14,"max":20,"by":"rule+llm","ev":2},"value":{"pt":3,"max":20,"by":"rule","ev":2},"hygiene":{"pt":9,"max":10,"by":"llm","ev":3}},"adj":[],"hard_cut":null,"evidence":3},"badges":[],"facts":{"pros":["룸 조용함"],"cons":["가격 높음"],"keywords":["한정식"]},"tips":[],"flags":[],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":4,"ad_ratio":0.25,"last_seen":"2027-01-04","mentions":8,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000017/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000017/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000017/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":68,"first_seen":"2026-12"},{"id":"p:90000022","name":"신장 중국집(샘플)","category":{"main":"중식","sub":"중화요리"},"address":"경기도 하남시 (샘플)로 0","geo":{"lat":37.48019012856131,"lng":127.21885032579975},"links":{"kakao":"https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EC%A4%91%EA%B5%AD%EC%A7%91%28%EC%83%98%ED%94%8C%29","google_place_id":null,"naver_search":"https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EC%A4%91%EA%B5%AD%EC%A7%91%28%EC%83%98%ED%94%8C%29"},"phone":null,"access":{"dist_m":4495,"drive_min":13.2,"drive_src":"est","zone":3},"parking":{"type":"노상","peak":4,"suv_ok":false,"src":"web"},"hours":{"lunch_open":"11:00","break_time":null,"closed":null},"menu":[{"name":"짜장면","price":7000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"짬뽕","price":9000,"unit":"1인","serves":1,"kind":"main","updated":"2027-01","src":"web","conf":0.6},{"name":"탕수육","price":20000,"unit":"중","serves":2,"kind":"side","updated":"2027-01","src":"web","conf":0.6}],"budget":{"solo_class":"13K_PERFECT","solo_min":7000,"over_amount":0,"combo":null,"team4_normal":{"n":4,"level":"normal","items":["탕수육(중)×2","주류×4"],"food":40000,"drink":20000,"total":60000,"fits":true,"in_target":false,"over":0}},"tpo":{"solo":90,"speed50":0,"dinner_solo":78,"team":100},"score":{"total":53,"grade":0,"confidence":"mid","parts":{"taste":{"pt":18,"max":30,"by":"llm","ev":3},"speed":{"pt":10,"max":20,"by":"rule+llm","ev":3},"parking":{"pt":10,"max":20,"by":"rule+llm","ev":2},"value":{"pt":19,"max":20,"by":"rule","ev":3},"hygiene":{"pt":6,"max":10,"by":"llm","ev":3}},"adj":[{"pt":-10,"code":"SLOW_SERVING","label":"서빙 지연 언급"}],"hard_cut":null,"evidence":3},"badges":["TEAM100K","SOLO"],"facts":{"pros":["저렴"],"cons":["최근 양 줄었다는 언급"],"keywords":["짜장면"]},"tips":[],"flags":[{"code":"PORTION_DOWN","label":"최근 양 줄어듦","since":"2027-01","src":"web","n":2},{"code":"SLOW_SERVING","label":"서빙 지연 언급","since":"2027-01","src":"web","n":3}],"staff":{"count":0,"avg":null,"last":null,"top_tags":[]},"signals":{"web_sources":3,"ad_ratio":0.0,"last_seen":"2027-01-03","mentions":6,"license":"영업"},"refs":[{"domain":"sample.invalid","url":"https://sample.invalid/90000022/0","date":"2027-01-01","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000022/1","date":"2027-01-02","ad":false},{"domain":"sample.invalid","url":"https://sample.invalid/90000022/2","date":"2027-01-03","ad":false}],"status":"active","trend":0,"est_lunch_min":66,"first_seen":"2026-12"}]},"changes":{"month":"2027-01","first_run":false,"new":[{"id":"p:90000025","name":"교산 신상 국수(샘플)","zone":1}],"up":[],"down":[],"closed":[{"id":"p:90000015","name":"풍산 백반(샘플)"}],"counts":{"new":1,"up":0,"down":0,"closed":1}}}</script>
+<script>
+"use strict";
+/* ════════════════════════════════════════════════════════════
+ *  설정
+ * ════════════════════════════════════════════════════════════ */
+const CFG = {
+  dataUrl: "data/restaurants.enc.json",
+  changesUrl: "data/changes.enc.json",
+  metaUrl: "data/public_meta.json",
+  weather: true,                 // 무료 날씨(Open-Meteo)로 룰렛 추천 모드 자동 선택
+  store: "bab.",                 // 브라우저 저장 키 접두어
+};
+const MODES = [
+  { id: "all", label: "전체" },
+  { id: "solo", label: "혼밥", key: "solo" },
+  { id: "speed", label: "점심 50분", key: "speed50" },
+  { id: "dinner", label: "저녁 1인", key: "dinner_solo" },
+  { id: "team", label: "팀 회식", party: "team" },
+  { id: "allp", label: "전체 회식", party: "all" },
+];
+const PARK_OK = ["전용무료", "전용유료", "공영"];
+const DAYS = "일월화수목금토", TODAY = DAYS[new Date().getDay()];
+const closedToday = r => !!(r.hours && r.hours.closed && String(r.hours.closed).includes(TODAY));
+const PM = () => MODES.find(x => x.id === S.mode)?.party;
+const eff = r => { const k = PM(); return k && r.party ? partyCalc(r, k) : r.score; };
+const PCFG = k => ({ food_servings_per_person: 1.5, drink: "normal", ...((S.data.meta.party || {})[k] || {}) });
+const partyN = k => S.pn[k] || store.get("pn_" + k, null) || PCFG(k).n || (k === "team" ? 4 : 25);
+function coverMin(items, need) {
+  const best = new Array(need + 1).fill(Infinity), pick = new Array(need + 1).fill(-1); best[0] = 0;
+  for (let s = 1; s <= need; s++) items.forEach((m, i) => { const c = best[Math.max(0, s - (m.serves || 1))] + m.price; if (c < best[s]) { best[s] = c; pick[s] = i; } });
+  if (!isFinite(best[need])) return null;
+  const cnt = {}; for (let s = need; s > 0;) { const i = pick[s]; cnt[i] = (cnt[i] || 0) + 1; s = Math.max(0, s - (items[i].serves || 1)); }
+  return { total: best[need], lines: Object.entries(cnt).sort((a, b) => items[b[0]].price - items[a[0]].price).map(([i, q]) => Budget.name(items[i]) + "×" + q) };
+}
+function partyCalc(r, k) {
+  const n = partyN(k), key = r.id + ":" + k + ":" + n;
+  if (S._pc.has(key)) return S._pc.get(key);
+  const base = r.party[k], pc = PCFG(k), Bd = B();
+  const pp = pc.total ? Math.round(pc.total / n) : (pc.per_person || base.per_person_cap);
+  let pool = Budget.shareables(r.menu); if (!pool.length) pool = Budget.valid(r.menu).filter(m => m.kind === "main");
+  const c = coverMin(pool, Math.ceil(n * pc.food_servings_per_person));
+  let plan = null, money = 6;
+  if (c) {
+    const bottles = Math.ceil(n * Bd.drink_level[pc.drink || "normal"]), drink = bottles * Budget.alcohol(r.menu, Bd), total = c.total + drink;
+    const per = Math.ceil(total / n / 100) * 100, q = per / pp;
+    plan = { n, items: [...c.lines, "주류×" + bottles], total, per_person: per, fits: per <= pp, over: Math.max(0, per - pp) };
+    money = q <= 0.85 ? 20 : q <= 1 ? 18 : q <= 1.1 ? 12 : q <= 1.25 ? 6 : 2;
+  }
+  const parts = { ...base.parts, budget: { pt: money, max: 20 } };
+  const total = Math.max(0, Math.min(100, Object.values(parts).reduce((a, p) => a + p.pt, 0)));
+  const g = S.data.meta.grades || { three: 90, two: 80, one: 70 };
+  let grade = r.score.grade == null ? null : total >= g.three ? 3 : total >= g.two ? 2 : total >= g.one ? 1 : 0;
+  if (k === "all" && parts.seat.pt === 0) grade = null; else if (base.cut && grade != null) grade = Math.min(grade, 0);
+  const out = { ...base, n, per_person_cap: pp, total, grade, parts, plan, soft: !!pc.soft || base.soft };
+  S._pc.set(key, out); return out;
+}
+function renderPartyBar() {
+  const k = PM(), el = $("#partyBar");
+  if (!k) { el.hidden = true; return; }
+  const pc = PCFG(k), n = partyN(k);
+  el.hidden = false;
+  el.innerHTML = `<label for="pnIn" class="pn">${k === "team" ? "팀 회식" : "전체 회식"} 예상 인원</label>
+    <input id="pnIn" type="number" inputmode="numeric" min="2" max="80" value="${n}"> 명 <span id="pnInfo"></span>
+    <div class="note">${k === "team" ? `팀 회식비 총 ${won(pc.total || 100000)} 안에서 1인 1.5인분 + 술 1병으로 계산합니다.`
+      : `전체 회식은 예산 상한이 없어 1인 ${won(pc.per_person || 40000)}을 눈치선으로 봅니다. 단체석과 홀이 확인된 곳만 나옵니다.`}</div>`;
+  partyInfo();
+}
+function partyInfo() {
+  const k = PM(); if (!k) return;
+  const pc = PCFG(k), n = partyN(k), el = $("#pnInfo"); if (!el) return;
+  el.textContent = k === "team" ? `· 1인 한도 ${won(Math.round((pc.total || 100000) / n))}` : `· 눈치선 총 ${won((pc.per_person || 40000) * n)}`;
+}
+const txt = r => [r.category.main, r.category.sub, ...(r.facts.keywords || []), ...(r.facts.pros || []), ...r.menu.map(m => m.name)].join(" ");
+const GUEST = r => r.score.grade >= 2 && PARK_OK.includes(r.parking.type) && /한정식|정식|들밥|곰탕|갈비|코다리|생선|솥밥|보리굴비|백숙/.test(txt(r));
+const THEMES = [
+  { id: "soup", label: "겨울 국물", f: r => SOUP.test(r.category.sub + " " + (r.facts.keywords || []).join(" ")) },
+  { id: "sot", label: "솥밥 나오는 집", f: r => /솥밥|가마솥|돌솥/.test(txt(r)) },
+  { id: "cheap", label: "만원 이하", f: r => (r.budget.solo_min ?? 1e9) <= 10000 },
+  { id: "guest", label: "손님 접대", f: GUEST },
+  { id: "open", label: "오늘 영업", f: r => !closedToday(r) },
+];
+const SRC_LABEL = { staff: "직원", seed: "수기", curated: "조사", web: "웹" };
+const BY_LABEL = { rule: "규칙 계산", llm: "AI 판정", curated: "직접 조사", staff: "직원 평가", "llm+staff": "AI·직원", none: "근거 부족" };
+
+/* ════════════════════════════════════════════════════════════
+ *  유틸
+ * ════════════════════════════════════════════════════════════ */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const won = n => (n == null ? "-" : Number(n).toLocaleString("ko-KR") + "원");
+const normCode = s => String(s || "").toUpperCase().replace(/[\s\-]/g, "");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(CFG.store + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(CFG.store + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(CFG.store + k); } catch (e) {} },
+};
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2200);
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove(); return ok;
+  }
+}
+const ICON = {
+  car: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 10.5V8l1.6-3.6h7.8L13.5 8v2.5h-11z"/><path d="M2.5 8h11"/><circle cx="5" cy="11.5" r="1.2"/><circle cx="11" cy="11.5" r="1.2"/></svg>',
+  park: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="2" width="12" height="12"/><path d="M6 12V4.5h2.6a2 2 0 010 4H6"/></svg>',
+  clock: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.6V8l2.4 1.5"/></svg>',
+  pin: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 14.5S3.5 9.8 3.5 6.5a4.5 4.5 0 019 0C12.5 9.8 8 14.5 8 14.5z"/><circle cx="8" cy="6.5" r="1.6"/></svg>',
+};
+
+/* ════════════════════════════════════════════════════════════
+ *  복호화 (AES-GCM + PBKDF2-SHA256, 배치 스크립트와 동일)
+ * ════════════════════════════════════════════════════════════ */
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(env, code) {
+  if (!window.crypto || !crypto.subtle) throw new Error("NO_CRYPTO");
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(normCode(code)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(env.salt), iterations: env.iter, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv), additionalData: enc.encode(env.aad || "kyosan-eats/v1") },
+    key, b64(env.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function fetchJson(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  예산 엔진 (scripts/budget.py 와 같은 규칙) + 화면 계산기
+ * ════════════════════════════════════════════════════════════ */
+const Budget = {
+  valid: menu => (menu || []).filter(m => m.price > 0),
+  singles(menu) { return this.valid(menu).filter(m => m.kind === "main" && (m.serves || 1) === 1); },
+  shareables(menu) { return this.valid(menu).filter(m => (m.kind === "main" || m.kind === "side") && (m.serves || 1) >= 2); },
+  alcohol(menu, B) { const a = this.valid(menu).filter(m => m.kind === "alcohol").map(m => m.price); return a.length ? Math.min(...a) : B.default_drink_price; },
+  name: m => m.name + (m.unit && !["1인", "병"].includes(m.unit) ? "(" + m.unit + ")" : ""),
+
+  /** 한정된 후보에서 조합 탐색. pool: [{item,max}], 조건 충족 조합을 점수 순으로 반환 */
+  search(pool, { budget, need, score, limit = 120000 }) {
+    const out = []; let nodes = 0;
+    const cnt = new Array(pool.length).fill(0);
+    const walk = (i, cost, serv) => {
+      if (++nodes > limit) return;
+      if (i === pool.length) {
+        if (serv >= need && cost > 0) out.push({ cnt: cnt.slice(), cost, serv, s: score(cnt, cost, serv) });
+        return;
+      }
+      const { item, max } = pool[i];
+      for (let k = 0; k <= max; k++) {
+        const c = cost + item.price * k;
+        if (c > budget) break;
+        cnt[i] = k;
+        walk(i + 1, c, serv + (item.kind === "main" || (item.serves || 1) >= 2 ? (item.serves || 1) * k : 0));
+      }
+      cnt[i] = 0;
+    };
+    walk(0, 0, 0);
+    out.sort((a, b) => b.s - a.s || a.cost - b.cost);
+    const seen = new Set(), res = [];
+    for (const o of out) {
+      const lines = o.cnt.map((k, i) => (k ? Budget.name(pool[i].item) + "×" + k : "")).filter(Boolean);
+      const key = lines.join("|");
+      if (seen.has(key)) continue;
+      seen.add(key); res.push({ ...o, lines });
+      if (res.length >= 3) break;
+    }
+    return res;
+  },
+
+  /** N빵 해킹: n명 × 1인 식대 안에서 가장 든든한 조합 */
+  nbbang(menu, n, B) {
+    const cap = B.per_person * n;
+    const by = (arr, k) => arr.sort((a, b) => a.price - b.price).slice(0, k);
+    const singles = by(this.singles(menu), 4), shared = by(this.valid(menu).filter(m => m.kind === "main" && (m.serves || 1) >= 2), 4);
+    const sides = by(this.valid(menu).filter(m => m.kind === "side"), 3), rice = by(this.valid(menu).filter(m => m.kind === "rice"), 1);
+    const pool = [...shared.map(i => ({ item: i, max: 2 })), ...singles.map(i => ({ item: i, max: n })),
+                  ...sides.map(i => ({ item: i, max: 2 })), ...rice.map(i => ({ item: i, max: n }))];
+    const sideIdx = new Set(pool.map((p, i) => (p.item.kind === "side" || p.item.kind === "rice" ? i : -1)).filter(i => i >= 0));
+    const plans = this.search(pool, {
+      budget: cap, need: n,
+      score: (cnt, cost, serv) => Math.min(serv, n + 1) * 10 + cnt.reduce((a, k, i) => a + (sideIdx.has(i) ? k * 3 : 0), 0) + (cost / cap) * 6,
+    });
+    const base = singles.length ? singles[0].price * n : null;
+    return { cap, base, baseName: singles[0]?.name, plans };
+  },
+
+  /** 회식: n명 · 음주 강도 → 목표 구간(85~95%) 안의 가장 푸짐한 조합 */
+  team(menu, n, level, B, extraBottles = 0) {
+    const need = Math.ceil(n * B.team_food_servings_per_person);
+    const bottles = Math.ceil(n * B.drink_level[level]) + extraBottles;
+    const drink = bottles * this.alcohol(menu, B);
+    const [lo, hi] = B.team_target;
+    const by = (arr, k) => arr.sort((a, b) => a.price - b.price).slice(0, k);
+    const shared = by(this.shareables(menu), 5), singles = by(this.singles(menu), 3);
+    const smallSides = by(this.valid(menu).filter(m => m.kind === "side" && (m.serves || 1) === 1), 2);
+    const rice = by(this.valid(menu).filter(m => m.kind === "rice"), 1);
+    const pool = [...shared.map(i => ({ item: i, max: 3 })), ...singles.map(i => ({ item: i, max: n })),
+                  ...smallSides.map(i => ({ item: i, max: 2 })), ...rice.map(i => ({ item: i, max: n }))];
+    if (!shared.length && !singles.length) return null;
+    const run = (budget, floor) => this.search(pool, {
+      budget, need,
+      score: (cnt, cost, serv) => (cost >= floor ? 40 : 0) + Math.min(serv, need + 2) * 10
+        + cnt.reduce((a, k, i) => a + (pool[i].item.kind !== "main" && (pool[i].item.serves || 1) < 2 ? k * 2 : 0), 0)
+        + (cost / Math.max(1, budget)) * 8,
+    });
+    let plans = run(hi - drink, lo - drink), status;
+    if (plans.length) status = plans[0].cost + drink >= lo ? "target" : "under";
+    else if ((plans = run(B.team_cap - drink, 0)).length) status = "cap";
+    else { plans = this.search(pool, { budget: 10 * B.team_cap, need, score: (c, cost) => -cost }); status = "over"; }
+    return { need, bottles, drink, plans: plans.map(p => ({ ...p, total: p.cost + drink })), status };
+  },
+};
+
+/* ════════════════════════════════════════════════════════════
+ *  상태
+ * ════════════════════════════════════════════════════════════ */
+const S = {
+  data: null, changes: null, sample: false,
+  mode: "all", zones: new Set(), budgets: new Set(), opts: new Set(), themes: new Set(), q: "", sort: "rec",
+  pn: { team: null, all: null }, _pc: new Map(),
+  visited: new Set(store.get("visited", [])),
+};
+const B = () => S.data.meta.budget;
+const fmtK = n => (n % 10000 === 0 ? n / 10000 + "만" : n.toLocaleString("ko-KR"));
+
+/* ════════════════════════════════════════════════════════════
+ *  입장
+ * ════════════════════════════════════════════════════════════ */
+let ENV = null, ENV_CHG = null;
+async function initGate() {
+  try {
+    const m = await fetchJson(CFG.metaUrl);
+    $("#gateMeta").textContent = "최근 갱신 " + String(m.updated_at || "").slice(0, 10).replace(/-/g, ".") + (m.sample ? " · 샘플 데이터" : "");
+  } catch (e) {}
+  try { ENV = await fetchJson(CFG.dataUrl); } catch (e) { ENV = null; }
+  try { ENV_CHG = await fetchJson(CFG.changesUrl); } catch (e) { ENV_CHG = null; }
+  if (!ENV) {
+    $("#gateMsg").textContent = "아직 데이터가 없습니다. 첫 자동 수집 후 이용할 수 있습니다.";
+    $("#sampleBtn").hidden = false;
+  }
+  const saved = store.get("code", "");
+  if (ENV && saved) {
+    $("#code").value = saved;
+    unlock(saved, true);
+  }
+}
+async function unlock(code, silent) {
+  const btn = $("#goBtn"), msg = $("#gateMsg");
+  if (!ENV) { msg.textContent = "아직 데이터가 없습니다."; return; }
+  btn.disabled = true; btn.textContent = "확인 중"; msg.textContent = "";
+  try {
+    S.data = await decrypt(ENV, code);
+    try { S.changes = ENV_CHG ? await decrypt(ENV_CHG, code) : null; } catch (e) { S.changes = null; }
+    if ($("#remember").checked) store.set("code", normCode(code)); else store.del("code");
+    S.sample = false;
+    start();
+  } catch (e) {
+    msg.textContent = e.message === "NO_CRYPTO" ? "이 브라우저는 지원하지 않습니다. 최신 크롬·사파리를 이용하세요." : (silent ? "" : "코드가 맞지 않습니다.");
+    if (silent) store.del("code");
+  } finally { btn.disabled = false; btn.textContent = "입장"; }
+}
+function startSample() {
+  const s = JSON.parse($("#sample-data").textContent);
+  S.data = s.data; S.changes = s.changes; S.sample = true;
+  start();
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  메인 화면
+ * ════════════════════════════════════════════════════════════ */
+function start() {
+  $("#gate").hidden = true; $("#app").hidden = false;
+  const meta = S.data.meta;
+  $("#siteLabel").textContent = meta.anchor?.label || "";
+  document.title = "밥슐랭 · " + (meta.anchor?.label || "");
+  const n = S.data.restaurants.length, g3 = S.data.restaurants.filter(r => r.score.grade === 3).length, g2 = S.data.restaurants.filter(r => r.score.grade === 2).length;
+  $("#stats").innerHTML =
+    `<div class="stat"><span class="big">${n}</span><span class="u">곳</span></div>` +
+    `<div class="stat"><span class="big">${g3}</span><span class="u">S등급</span></div>` +
+    `<div class="stat"><span class="big">${g2}</span><span class="u">A등급</span></div>` +
+    `<div class="stat"><span class="big" id="visitedN">${[...S.visited].filter(id => S.data.restaurants.some(r => r.id === id)).length}</span><span class="u">방문</span></div>`;
+  const notice = meta.notice || (S.sample ? "샘플 데이터 — 실존 업소·실제 후기가 아닙니다." : "");
+  $("#noticeBox").hidden = !notice; $("#notice").textContent = notice;
+  $("#genAt").textContent = "갱신 " + String(meta.generated_at || "").slice(0, 10).replace(/-/g, ".");
+  $("#legend").innerHTML = legendHtml();
+  renderChanges(); renderTabs(); renderFilters(); renderPartyBar(); render();
+}
+
+function renderChanges() {
+  const c = S.changes, bar = $("#changesBar");
+  if (!c || c.first_run || !c.counts) { bar.hidden = true; return; }
+  const k = c.counts;
+  bar.hidden = false;
+  bar.innerHTML = `<div class="wrap"><span><span class="k">이달의 변화</span>신규 <b class="hl">${k.new}</b> · 상승 ${k.up} · 하락 ${k.down} · 폐업 의심 ${k.closed}</span><span class="arrow"></span></div>`;
+}
+
+function renderTabs() {
+  $("#tabs").innerHTML = MODES.map(m => `<button class="tab" role="tab" data-mode="${m.id}" aria-selected="${S.mode === m.id}">${m.label}</button>`).join("");
+}
+
+// 직원 거주지 기준점 (미사역 5호선) — 도보 분 = 직선거리 × 1.25 ÷ 분당 70m
+const MISA = { lat: 37.5631, lng: 127.1929, label: "미사역", walkMax: 15 };
+function misaWalk(r) {
+  if (r._mw != null) return r._mw;
+  if (r.access.home_walk_min != null) return (r._mw = r.access.home_walk_min);
+  const R = 6371000, rad = Math.PI / 180, a = MISA.lat * rad, b = r.geo.lat * rad;
+  const h = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin((r.geo.lng - MISA.lng) * rad / 2) ** 2;
+  return (r._mw = Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.25 / 70));
+}
+const showMisa = () => S.zones.has("misa") || S.sort === "misa";
+
+function renderFilters() {
+  const zones = S.data.meta.zones || [];
+  const pp = B().per_person;
+  const chip = (group, val, label) => `<button class="chip cut-s" data-g="${group}" data-v="${esc(val)}" aria-pressed="${S[group].has(val)}">${esc(label)}</button>`;
+  $("#zoneRow").innerHTML = '<span class="lab">권역</span>' + zones.map(z => chip("zones", String(z.id), `${z.label} ${z.max_drive_min}분`)).join("")
+    + chip("zones", "misa", `${MISA.label} 도보 ${MISA.walkMax}분`);
+  $("#budgetRow").innerHTML = '<span class="lab">식대</span>' +
+    chip("budgets", "13K_PERFECT", `1인 ${fmtK(pp)}원 이내`) + chip("budgets", "13K_COMBO", "N빵 시 이내") + chip("budgets", "13K_OVER_MINOR", "소폭 초과 포함");
+  $("#optRow").innerHTML = '<span class="lab">조건</span>' +
+    chip("opts", "park", "주차 가능") + chip("opts", "graded", "B등급 이상") + chip("opts", "unvisited", "안 가본 집");
+  $("#themeRow").innerHTML = '<span class="lab">테마</span>' + THEMES.map(t => chip("themes", t.id, t.label)).join("");
+}
+
+function filtered() {
+  const m = MODES.find(x => x.id === S.mode);
+  const q = S.q.trim().toLowerCase();
+  let list = S.data.restaurants.filter(r => {
+    if (m.key && (r.tpo[m.key] || 0) < 50) return false;
+    if (m.party && (!r.party || /식사 위주|단체석·홀/.test(r.party[m.party].cut || ""))) return false;
+    for (const t of S.themes) { const T = THEMES.find(x => x.id === t); if (T && !T.f(r)) return false; }
+    if (S.zones.size && !S.zones.has(String(r.access.zone)) && !(S.zones.has("misa") && misaWalk(r) <= MISA.walkMax)) return false;
+    if (S.budgets.size) {
+      const okSet = new Set(S.budgets);
+      if (okSet.has("13K_OVER_MINOR")) { okSet.add("13K_PERFECT"); okSet.add("13K_COMBO"); }
+      if (!okSet.has(r.budget.solo_class)) return false;
+    }
+    if (S.opts.has("park") && !PARK_OK.includes(r.parking.type)) return false;
+    if (S.opts.has("graded") && !(eff(r).grade >= 1)) return false;
+    if (S.opts.has("unvisited") && S.visited.has(r.id)) return false;
+    if (q) {
+      const hay = [r.name, r.category.main, r.category.sub, ...(r.facts.keywords || []), ...r.menu.map(x => x.name)].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const minPrice = r => r.budget.solo_min ?? r.budget.combo?.per_person ?? 1e9;
+  const rec = r => m.party ? r.party[m.party].total - (r.party[m.party].cut ? 15 : 0)
+    : (r.score.grade == null ? -20 : 0) + (m.key ? r.tpo[m.key] * 0.6 + r.score.total * 0.4 : r.score.total);
+  const sorters = {
+    rec: (a, b) => S.mode === "speed" ? a.est_lunch_min - b.est_lunch_min || rec(b) - rec(a) : rec(b) - rec(a),
+    dist: (a, b) => a.access.drive_min - b.access.drive_min,
+    misa: (a, b) => misaWalk(a) - misaWalk(b) || rec(b) - rec(a),
+    price: (a, b) => minPrice(a) - minPrice(b),
+    score: (a, b) => (eff(b).grade == null ? -1 : eff(b).total) - (eff(a).grade == null ? -1 : eff(a).total),
+  };
+  return list.sort(sorters[S.sort]);
+}
+
+const GRADE = {
+  3: { L: "S", name: "최우수", desc: "일부러 찾아갈 집" },
+  2: { L: "A", name: "우수", desc: "믿고 데려가는 집" },
+  1: { L: "B", name: "양호", desc: "근처면 무난한 집" },
+  0: { L: "C", name: "보통", desc: "등급 기준 미달" },
+};
+function plaque(r, lg, sc = r.score) {
+  const g = sc.grade, size = lg ? " lg" : "";
+  if (g == null) return `<span class="plaque out nx cut-s cutb${size}"><span class="gn">미개척</span></span>`;
+  const G = GRADE[g];
+  if (!g) return `<span class="plaque out cut-s cutb${size}"><span class="gl">${G.L}</span><span class="gn">${G.name}</span></span>`;
+  return `<span class="plaque cut-s${g === 3 ? " s" : ""}${size}" aria-label="${G.L}등급 ${G.name}"><span class="gl">${G.L}</span><span class="gn">${G.name}</span></span>`;
+}
+const gradeName = r => (r.score.grade ? GRADE[r.score.grade].L + "등급" : "");
+function legendHtml() {
+  const gr = S.data.meta.grades || { three: 90, two: 80, one: 70 };
+  const cut = { 3: gr.three, 2: gr.two, 1: gr.one };
+  return [3, 2, 1].map(g => `<span><b>${GRADE[g].L}</b>${GRADE[g].name} ${cut[g]}점↑</span>`).join("");
+}
+function moneyLine(r) {
+  const b = r.budget, pp = B().per_person;
+  switch (b.solo_class) {
+    case "13K_PERFECT": return `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">식대 내</span>`;
+    case "13K_COMBO": return `${b.combo.n}인 N빵 시 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 내</span>`;
+    case "13K_OVER_MINOR": return `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">개인 +${won(b.over_amount)}</span>`;
+    case "OVER": return b.solo_min ? `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">식대 초과</span>` : (b.combo ? `${b.combo.n}인 이상 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 초과</span>` : `나눠 먹는 메뉴 위주<span class="tag">식대 초과</span>`);
+    default: return `<span style="color:var(--mute)">가격 미확인</span>`;
+  }
+}
+function partyLine(q) {
+  const p = q.plan;
+  if (!p) return `<span style="color:var(--mute)">회식 메뉴 가격 미확인</span>`;
+  const tag = q.soft ? (p.fits ? "적정선" : "1인 " + fmtK(q.per_person_cap) + "원선 +" + won(p.over)) : (p.fits ? "예산 내" : "예산 +" + won(p.over));
+  return `${q.n}명 기준 1인 약 <span class="v">${won(p.per_person)}</span><span class="tag">${tag}</span>`;
+}
+function seedPick(arr, salt) {
+  if (!arr.length) return null;
+  const d = new Date(), key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}-${salt}`;
+  let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return arr[h % arr.length];
+}
+function renderToday() {
+  const el = $("#today");
+  const plain = S.mode === "all" && !S.q.trim() && !S.zones.size && !S.budgets.size && !S.opts.size && !S.themes.size;
+  if (!plain) { el.hidden = true; return; }
+  const all = S.data.restaurants.filter(r => !closedToday(r)), near = all.filter(r => r.access.dist_m <= NEAR_M);
+  const inBudget = ["13K_PERFECT", "13K_COMBO", "13K_OVER_MINOR"];
+  const slots = [
+    ["오늘의 현장 점심", seedPick(near.filter(r => r.score.grade >= 2 && inBudget.includes(r.budget.solo_class)), "lunch"),
+      r => `${gradeName(r)} · 차량 ${Math.round(r.access.drive_min)}분 · 1인 ${won(r.budget.solo_min ?? r.budget.combo.per_person)}`],
+    ["만원 이하 한끼", seedPick(near.filter(r => (r.budget.solo_min ?? 1e9) <= 10000 && r.score.grade >= 1), "cheap"),
+      r => `${esc(r.category.sub || r.category.main)} · 1인 ${won(r.budget.solo_min)}`],
+    ["퇴근 후 미사역 회식", seedPick(all.filter(r => r.party && partyCalc(r, "team").grade >= 2 && misaWalk(r) <= 10), "party"),
+      r => `팀 회식 ${GRADE[partyCalc(r, "team").grade].L}등급 · ${MISA.label} 도보 ${misaWalk(r)}분`],
+  ].filter(x => x[1]);
+  el.hidden = !slots.length;
+  el.innerHTML = slots.map(([k, r, d]) => `<button class="card cut cutb" data-id="${esc(r.id)}"><div class="k">${k}</div><div class="nm">${esc(r.name)}</div><div class="d">${d(r)}</div></button>`).join("");
+}
+function badgeLabel(code) {
+  return { BIB: "식대 가성비", SPEED50: "50분 스피드컷", TEAM100K: `${fmtK(B().team_cap)}원 회식왕`, SOLO: "혼밥 성지",
+    STAFF_VERIFIED: "임직원 검증", UNEXPLORED: "미개척 로컬", NEW: "신규" }[code] || code;
+}
+function zoneLabel(z) { return (S.data.meta.zones || []).find(x => x.id === z)?.label || ""; }
+
+function render() {
+  renderToday();
+  const list = filtered();
+  $("#count").textContent = `${list.length}곳`;
+  if (!list.length) { $("#list").innerHTML = '<div class="empty">조건에 맞는 식당이 없습니다. 필터를 줄여 보세요.</div>'; return; }
+  $("#list").innerHTML = list.map(r => {
+    const e = eff(r), graded = e.grade != null, pq = PM() && r.party ? e : null;
+    const tip = (r.tips || [])[0];
+    return `<button class="card cut cutb" data-id="${esc(r.id)}">
+      <div class="head">
+        <div><div class="nm">${esc(r.name)}</div><div class="cat">${esc(r.category.sub || r.category.main)} · ${esc(zoneLabel(r.access.zone))}</div></div>
+        <div class="score">${plaque(r, false, e)}${graded ? `<div class="pts">${e.total}점</div>` : ""}</div>
+      </div>
+      <div class="facts">
+        ${showMisa() ? `<span class="fact">${ICON.clock}${MISA.label} 도보 ${misaWalk(r)}분</span>` : `<span class="fact">${ICON.car}${Math.round(r.access.drive_min)}분</span>`}
+        <span class="fact">${ICON.park}${esc(r.parking.type)}</span>
+        ${closedToday(r) ? `<span class="fact off">오늘(${TODAY}) 휴무</span>` : ""}
+        ${S.mode === "speed" ? `<span class="fact">${ICON.clock}왕복+식사 약 ${r.est_lunch_min}분</span>` : ""}
+      </div>
+      <div class="money">${pq ? partyLine(pq) : moneyLine(r)}</div>
+      ${pq && pq.cut ? `<div class="cutnote">${esc(pq.cut)}</div>` : ""}
+      ${r.badges.filter(c => c !== "UNEXPLORED").length ? `<div class="badges">${r.badges.filter(c => c !== "UNEXPLORED").map(c => `<span class="badge cut-s${c === "UNEXPLORED" || c === "NEW" ? " alt" : ""}">${esc(badgeLabel(c))}</span>`).join("")}</div>` : ""}
+      ${tip ? `<div class="tip">${esc(tip.text)}</div>` : ""}
+      ${S.visited.has(r.id) ? '<span class="stamp">방문</span>' : ""}
+    </button>`;
+  }).join("");
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  상세
+ * ════════════════════════════════════════════════════════════ */
+let CUR = null;
+function openDetail(id) {
+  const r = S.data.restaurants.find(x => x.id === id);
+  if (!r) return;
+  CUR = { r, nb: 3, tn: 4, lv: "normal", extra: 0 };
+  drawDetail();
+  $("#sheet").hidden = false; $("#sheet").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  history.pushState({ sheet: id }, "");
+}
+function closeDetail(fromPop) {
+  if ($("#sheet").hidden) return;
+  $("#sheet").hidden = true; document.body.style.overflow = $("#hub").hidden ? "" : "hidden";
+  if (!$("#hub").hidden) drawHub();
+  if (!fromPop && history.state?.sheet) { S._skipPop = true; history.back(); }
+}
+function drawDetail() {
+  const { r } = CUR, sc = r.score, graded = sc.grade != null;
+  const parts = [["taste", "맛·일관성"], ["speed", "기동성"], ["parking", "주차·현장"], ["value", "가성비"], ["hygiene", "위생·서비스"]];
+  const visited = S.visited.has(r.id);
+  const pk = r.parking, h = r.hours || {};
+  $("#sheetInner").innerHTML = `
+  <header class="navy sig">
+    <button class="close cut-s cutb" data-act="close">닫기</button>
+    <h2>${esc(r.name)}</h2>
+    <div class="sub">${esc(r.category.main)}${r.category.sub ? " · " + esc(r.category.sub) : ""} · ${esc(zoneLabel(r.access.zone))} · 차량 ${Math.round(r.access.drive_min)}분${r.access.drive_src === "est" ? "(추정)" : ""}${misaWalk(r) <= 25 ? ` · ${MISA.label} 도보 ${misaWalk(r)}분` : ""}</div>
+    <div class="sub">${esc(r.address)}${r.geo && r.geo.approx ? ' <span class="tag">위치 대략 · 거리 오차 있음</span>' : ""}</div>
+    <div class="acts">
+      ${r.links.kakao ? `<a class="act cut-s" href="${esc(r.links.kakao)}" target="_blank" rel="noopener">카카오맵</a>` : ""}
+      <a class="act cut-s" href="${esc(r.links.naver_search)}" target="_blank" rel="noopener">네이버 검색</a>
+      <button class="act cut-s" data-act="share">카톡 공유 문구</button>
+      <button class="act ghost cut-s cutb" data-act="visit" aria-pressed="${visited}">${visited ? "방문함" : "방문 체크"}</button>
+    </div>
+  </header>
+
+  <section class="sec">
+    <h3><span class="l">평가</span> <span class="b">점수</span></h3>
+    <div class="totline">
+      ${plaque(r, true)}
+      <div><div class="gdesc">${graded ? GRADE[sc.grade].L + "등급 · " + GRADE[sc.grade].desc : "아직 근거가 부족한 집"}</div>
+      <div class="meta" style="padding:2px 0 0">${graded ? sc.total + "점 · " : ""}근거 ${sc.evidence ?? "-"}건 · 신뢰도 ${({ high: "높음", mid: "보통", low: "낮음" })[sc.confidence]}</div></div>
+    </div>
+    ${!graded ? `<div class="note" style="margin:-4px 0 8px">광고가 아닌 근거가 부족해 등급을 매기지 않았습니다. 아래 점수는 참고용입니다.</div>` : ""}
+    ${parts.map(([k, lab]) => { const p = sc.parts[k]; const by = p.by.replace("rule+", "");
+      const byTxt = p.by.startsWith("rule+") ? "규칙 계산 + " + (BY_LABEL[by] || by) : (BY_LABEL[p.by] || p.by);
+      return `<div class="bar"><span>${lab}</span><span class="tr"><span class="fi" style="width:${Math.round(p.pt / p.max * 100)}%"></span></span><span style="text-align:right">${p.pt}/${p.max}</span><span class="by">${esc(byTxt)}${p.ev ? " · 근거 " + p.ev : ""}</span></div>`; }).join("")}
+    ${sc.adj.map(a => `<div class="adj">감점 ${a.pt} · ${esc(a.label || a.code)}</div>`).join("")}
+    <div class="legend legend-box">${legendHtml()}</div>
+    ${r.flags.length ? `<div style="margin-top:10px">${r.flags.map(f => `<div class="warn">주의 · ${esc(f.label)} (근거 ${f.n})</div>`).join("")}</div>` : ""}
+  </section>
+
+  ${r.party ? `<section class="sec">
+    <h3><span class="l">회식</span> <span class="b">평가</span></h3>
+    ${["team", "all"].map(k => { const q = partyCalc(r, k), P = { taste: "맛", menu: "회식 메뉴", budget: "예산", seat: "자리", location: "위치", mood: "분위기·서비스" };
+      return `<div class="totline" style="margin-top:8px">${plaque(r, false, q)}<div><div class="gdesc" style="font-size:15px">${esc(q.label)} · ${q.n}명 · ${q.soft ? "예산 제한 없음(1인 " + won(q.per_person_cap) + "선 참고)" : "총 " + won(PCFG(k).total || q.per_person_cap * q.n) + " (1인 " + won(q.per_person_cap) + ")"} 기준</div>
+      <div class="meta" style="padding:2px 0 0">${q.grade == null && k === "all" ? "전체 회식 후보 아님 · " : ""}${q.total}점${q.plan ? " · 예상 1인 " + won(q.plan.per_person) : ""}${q.cut ? " · " + esc(q.cut) : ""}</div></div></div>
+      ${Object.entries(q.parts).map(([pk, p]) => `<div class="bar"><span>${P[pk]}</span><span class="tr"><span class="fi" style="width:${Math.round(p.pt / p.max * 100)}%"></span></span><span style="text-align:right">${p.pt}/${p.max}</span><span class="by"></span></div>`).join("")}
+      ${q.plan ? `<div class="note">예상 주문 ${q.plan.items.map(esc).join(" + ")} · 총 ${won(q.plan.total)}</div>` : ""}`; }).join("")}
+    <div class="note" style="margin-top:8px">회식 등급은 점심 등급과 따로 매깁니다. 자리 점수는 후기·소개의 단체석 언급 기준이라 실제 수용 인원은 예약할 때 확인하세요.</div>
+  </section>` : ""}
+
+  ${(r.tips.length || r.facts.pros.length || r.facts.cons.length) ? `
+  <section class="sec">
+    <h3><span class="l">현장</span> <span class="b">인사이더 팁</span></h3>
+    ${r.tips.map(t => `<div class="warn" style="border-left-color:var(--sky)">${esc(t.text)} <span class="note">· ${t.src === "staff" ? "직원" : t.src === "curated" ? "조사" : "웹"} 근거 ${t.n}</span></div>`).join("")}
+    ${r.facts.pros.length ? `<div class="chips" style="margin-top:10px">${r.facts.pros.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+    ${r.facts.cons.length ? `<div class="chips neg" style="margin-top:6px">${r.facts.cons.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+  </section>` : ""}
+
+  <section class="sec">
+    <h3><span class="l">이용</span> <span class="b">정보</span></h3>
+    <dl class="kv">
+      <dt>주차</dt><dd>${esc(pk.type)}${pk.peak ? ` · 점심 피크 난이도 ${pk.peak}/5` : ""}${pk.suv_ok === true ? " · 큰 차 가능" : pk.suv_ok === false ? " · 큰 차 불편" : ""}</dd>
+      <dt>영업</dt><dd>${h.lunch_open ? esc(h.lunch_open) + " 오픈" : "오픈 시간 미확인"}${h.break_time ? " · 브레이크 " + esc(h.break_time) : ""}${h.closed ? " · " + esc(h.closed) + "요일 휴무" : ""}</dd>
+      <dt>점심 소요</dt><dd>왕복 + 식사 약 ${r.est_lunch_min}분</dd>
+      ${r.phone ? `<dt>전화</dt><dd><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></dd>` : ""}
+    </dl>
+  </section>
+
+  <section class="sec">
+    <h3><span class="l">메뉴</span> <span class="b">가격</span></h3>
+    ${r.menu.length ? `<table class="menu">${r.menu.map(m => `<tr><td>${esc(m.name)}${m.unit && m.unit !== "1인" ? ` <span class="note">(${esc(m.unit)})</span>` : ""}</td><td class="p">${won(m.price)}</td><td class="s">${SRC_LABEL[m.src] || ""} ${esc(m.updated || "")}</td></tr>`).join("")}</table>`
+      : `<div class="note">확인된 가격이 없습니다.</div>`}
+    <div class="money" style="margin-top:10px">${moneyLine(r)}</div>
+  </section>
+
+  <section class="sec beige" id="nbSec"></section>
+  <section class="sec sky" id="teamSec"></section>
+
+  ${r.refs.length ? `<section class="sec refs"><h3><span class="l">근거</span> <span class="b">원문 링크</span></h3>
+    ${r.refs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.domain)}<span>${esc(x.date || "")}${x.ad ? " · 광고 표식" : ""}</span></a>`).join("")}</section>` : ""}
+  <div class="foot">AI 요약 기반 · 실제와 다를 수 있음</div><div style="height:28px"></div>`;
+  drawNbbang(); drawTeam();
+}
+
+function drawNbbang() {
+  const { r } = CUR, Bd = B();
+  const res = Budget.nbbang(r.menu, CUR.nb, Bd);
+  const segs = [2, 3, 4].map(n => `<button data-nb="${n}" aria-pressed="${CUR.nb === n}">${n}명</button>`).join("");
+  let out;
+  if (!r.menu.length) out = `<div class="note">가격 정보가 없어 계산할 수 없습니다.</div>`;
+  else if (!res.plans.length) out = `<div class="plan"><div class="t"><span>${CUR.nb}명 · 1인 ${won(Bd.per_person)} 안의 조합</span><b class="over">없음</b></div>
+      <div class="it">${res.base ? `각자 ${esc(res.baseName)} 시 ${won(res.base)} (1인 ${won(Math.ceil(res.base / CUR.nb))})` : ""}</div></div>`;
+  else out = (res.base ? `<div class="note">각자 ${esc(res.baseName)} 주문 시 ${won(res.base)}</div>` : "") +
+    res.plans.map((p, i) => `<div class="plan${i === 0 ? " best" : ""}">
+      <div class="t"><span>${i === 0 ? "추천" : "대안 " + i} · 합계 ${won(p.cost)}</span><b>1인 ${won(Math.ceil(p.cost / CUR.nb / 10) * 10)}</b></div>
+      <div class="it">${p.lines.map(esc).join(" + ")}</div></div>`).join("");
+  $("#nbSec").innerHTML = `<h3><span class="l">식대</span> <span class="b">N빵 계산기</span></h3>
+    <div class="seg">${segs}</div>
+    <div class="note">${CUR.nb}명 합산 한도 ${won(res.cap)} 안에서 가장 든든한 조합</div>
+    <div class="calc-out">${out}</div>`;
+}
+
+function drawTeam() {
+  const { r } = CUR, Bd = B();
+  const t = Budget.team(r.menu, CUR.tn, CUR.lv, Bd, CUR.extra);
+  const segN = [3, 4, 5, 6].map(n => `<button data-tn="${n}" aria-pressed="${CUR.tn === n}">${n}명</button>`).join("");
+  const segL = [["light", "가볍게"], ["normal", "보통"], ["heavy", "확실하게"]].map(([k, l]) => `<button data-lv="${k}" aria-pressed="${CUR.lv === k}">${l}</button>`).join("");
+  let out;
+  if (!t) out = `<div class="note">나눠 먹을 메뉴 가격이 없어 계산할 수 없습니다.</div>`;
+  else {
+    const p = t.plans[0], cap = Bd.team_cap;
+    const over = p.total > cap;
+    const stTxt = over ? `<span class="over">한도 ${won(p.total - cap)} 초과</span>` :
+      t.status === "target" && p.total >= Bd.team_target[0] ? `<span class="ok">목표 구간 안</span>` : `<span class="ok">한도 안</span>`;
+    out = `<div class="plan best"><div class="t"><span>총액 ${won(p.total)}</span><b>${stTxt}</b></div>
+        <div class="it">${p.lines.map(esc).join(" + ")} + 주류 ${t.bottles}병 (${won(t.drink)})</div></div>
+      ${t.plans.slice(1).map((q, i) => `<div class="plan"><div class="t"><span>대안 ${i + 1} · 총액 ${won(q.total)}</span><b>${q.total > cap ? '<span class="over">초과</span>' : "한도 안"}</b></div><div class="it">${q.lines.map(esc).join(" + ")} + 주류 ${t.bottles}병</div></div>`).join("")}
+      <div class="rowbtn" style="margin-top:10px"><button class="chip" data-extra="1" style="border-color:var(--navy);background:#fff">주류 1병 추가</button>
+      ${CUR.extra ? `<button class="chip" data-extra="-1" style="border-color:var(--navy);background:#fff">1병 빼기</button>` : ""}</div>
+      ${CUR.extra ? `<div class="note">추가 ${CUR.extra}병 반영 · 병당 ${won(Budget.alcohol(r.menu, Bd))}</div>` : ""}`;
+  }
+  $("#teamSec").innerHTML = `<h3><span class="l">팀</span> <span class="b">회식 시뮬레이터</span></h3>
+    <div class="seg">${segN}</div><div class="seg" style="margin-top:6px">${segL}</div>
+    <div class="note">한도 ${won(Bd.team_cap)} · 목표 ${won(Bd.team_target[0])}~${won(Bd.team_target[1])} · 음식 ${Math.ceil(CUR.tn * Bd.team_food_servings_per_person)}인분 이상</div>
+    <div class="calc-out">${out}</div>`;
+}
+
+function shareText(r) {
+  const dep = (() => { const t = 11 * 60 + 50 - Math.ceil(r.access.drive_min / 5) * 5; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; })();
+  const b = r.budget;
+  const price = b.solo_class === "13K_COMBO" ? `${b.combo.n}인 N빵 1인 ${won(b.combo.per_person)}` : b.solo_min ? `1인 ${won(b.solo_min)}부터` : "가격 미확인";
+  const lines = [`오늘 점심 ${r.name}${gradeName(r) ? " (" + gradeName(r) + ")" : ""}`, `${dep} 출발 · 차량 ${Math.round(r.access.drive_min)}분 · 주차 ${r.parking.type}`, price];
+  if (r.tips[0]) lines.push(r.tips[0].text);
+  if (r.links.kakao) lines.push(r.links.kakao);
+  return lines.join("\n");
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  룰렛
+ * ════════════════════════════════════════════════════════════ */
+const SOUP = /국|탕|찌개|전골|해장|칼국수|짬뽕|순두부|감자탕|쌀국수|라멘|우동/;
+const HEARTY = /고기|육류|삼겹|국밥|돈까스|제육|닭|감자탕|부대/;
+const NOODLE = /국수|칼국수|냉면|막국수|짬뽕|짜장|우동|라멘|쌀국수|소바|칼제비/;
+const RMODES = [
+  { id: "all", label: "전체", f: r => true },
+  { id: "rain", label: "비·눈", f: r => PARK_OK.includes(r.parking.type) && r.access.drive_min <= 10 && SOUP.test(r.category.sub + r.category.main + r.facts.keywords.join(" ") + r.menu.map(m => m.name).join(" ")) },
+  { id: "cold", label: "한파", f: r => r.access.drive_min <= 8 && SOUP.test(r.category.sub + r.facts.keywords.join(" ") + r.menu.map(m => m.name).join(" ")) },
+  { id: "hearty", label: "든든하게", f: r => HEARTY.test(r.category.sub + r.category.main + r.menu.map(m => m.name).join(" ")) || r.facts.pros.some(p => /양.*많/.test(p)) },
+  { id: "noodle", label: "면 땡길 때", f: r => NOODLE.test(txt(r)) },
+  { id: "cheap", label: "만원의 행복", f: r => (r.budget.solo_min ?? 1e9) <= 10000 },
+  { id: "guest", label: "손님 접대", f: GUEST },
+  { id: "hang", label: "해장", f: r => /해장|국밥|순대|감자탕|짬뽕|콩나물|북엇|선지|뼈/.test(r.category.sub + r.facts.keywords.join(" ") + r.menu.map(m => m.name).join(" ")) },
+  { id: "speed", label: "50분 스피드", f: r => r.tpo.speed50 >= 70 },
+];
+let RL = { mode: "all", pick: null, wx: "" };
+function openRoulette() {
+  RL.pick = null;
+  drawRoulette();
+  $("#modal").hidden = false;
+  if (CFG.weather && !RL.wxDone && S.data.meta.anchor?.lat) loadWeather();
+}
+async function loadWeather() {
+  RL.wxDone = true;
+  try {
+    const a = S.data.meta.anchor;
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${a.lat}&longitude=${a.lng}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`).then(x => x.json());
+    const t = r.current.temperature_2m, c = r.current.weather_code;
+    const wet = (c >= 51 && c <= 67) || (c >= 71 && c <= 86) || c >= 95;
+    const mode = wet ? "rain" : t <= -5 ? "cold" : null;
+    RL.wx = `현재 ${Math.round(t)}°${wet ? " · 비·눈" : ""}${mode ? " → '" + RMODES.find(m => m.id === mode).label + "' 추천" : ""}`;
+    if (mode && RL.mode === "all" && !RL.pick) RL.mode = mode;
+    if (!$("#modal").hidden) drawRoulette();
+  } catch (e) { RL.wx = ""; }
+}
+function rlPool() {
+  const recent = store.get("recent", []);
+  const base = S.data.restaurants.filter(r => r.access.zone <= 2 && r.budget.solo_class !== "UNKNOWN" && !closedToday(r));
+  let pool = base.filter(RMODES.find(m => m.id === RL.mode).f);
+  const fresh = pool.filter(r => !recent.includes(r.id));
+  return fresh.length ? fresh : pool;
+}
+function drawRoulette() {
+  const pool = rlPool(), p = RL.pick;
+  $("#modalBox").innerHTML = `<button class="closex cut-s cutb" data-act="mclose">닫기</button>
+    <h3><span class="l">점심</span> <span class="b">룰렛</span></h3>
+    <div class="wx">${esc(RL.wx)}</div>
+    <div class="frow">${RMODES.map(m => `<button class="chip cut-s cutb" data-rm="${m.id}" aria-pressed="${RL.mode === m.id}">${m.label}</button>`).join("")}</div>
+    <div class="reel" id="reel">${p ? `<div class="nm">${esc(p.name)}</div><div class="ds">${gradeName(p) ? '<span class="hl">' + gradeName(p) + "</span> · " : ""}${esc(p.category.sub || p.category.main)} · 차량 ${Math.round(p.access.drive_min)}분 · ${p.budget.solo_min ? "1인 " + won(p.budget.solo_min) + "부터" : "가격 미확인"}</div>`
+      : `<div class="ds">후보 ${pool.length}곳 · 최근 3번 나온 곳 제외</div>`}</div>
+    <button class="spin cut" data-act="spin" ${pool.length ? "" : "disabled"}>${p ? "다시 돌리기" : "돌리기"}</button>
+    ${p ? `<div class="rowbtn"><button class="cut-s" data-act="rdetail">상세 보기</button><button class="cut-s" data-act="rshare">카톡 공유 문구</button></div>` : ""}
+    ${p && RL.quip ? `<div class="eggline">${esc(RL.quip)}</div>` : ""}`;
+}
+function spin() {
+  const pool = rlPool(); if (!pool.length) return;
+  const weight = r => Math.max(5, (r.score.grade == null ? 50 : r.score.total) - 40);
+  const total = pool.reduce((a, r) => a + weight(r), 0);
+  let x = Math.random() * total, pick = pool[0];
+  for (const r of pool) { x -= weight(r); if (x <= 0) { pick = r; break; } }
+  const reel = $("#reel"); let i = 0;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const steps = reduce ? 0 : 14;
+  const tick = () => {
+    if (i++ < steps) { const r = pool[Math.floor(Math.random() * pool.length)]; reel.innerHTML = `<div class="nm">${esc(r.name)}</div>`; setTimeout(tick, 40 + i * 12); return; }
+    RL.pick = pick; RL.quip = Math.random() < 0.35 ? smartQuip() : "";
+    store.set("recent", [pick.id, ...store.get("recent", []).filter(id => id !== pick.id)].slice(0, 3));
+    drawRoulette();
+  };
+  tick();
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  콘텐츠 허브 — 주간 플래너 · 투표 · 메뉴 시세표 · 분야별 TOP3 · 점심 월드컵 · 도장판
+ * ════════════════════════════════════════════════════════════ */
+function rng(seed) { let h = 1779033703; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 3432918353) >>> 0;
+  return () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+const shuffle = (arr, rnd) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function weekKey(d = new Date()) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return `${t.getUTCFullYear()}-W${Math.ceil(((t - y0) / 864e5 + 1) / 7)}`; }
+const IN_BUDGET = ["13K_PERFECT", "13K_COMBO", "13K_OVER_MINOR"];
+const NEAR_M = 1250;   // 현장(천현동) 직선 1.25km — 백년곰탕·검단산 입구 거리선
+const lunchPool = () => S.data.restaurants.filter(r => r.access.dist_m <= NEAR_M && r.score.grade >= 1 && ["13K_PERFECT", "13K_COMBO"].includes(r.budget.solo_class));
+const HOLI = ["01-01", "03-01", "05-05", "06-06", "08-15", "10-03", "10-09", "12-25"];
+const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+function planDays(kind) {
+  const t = new Date(); t.setHours(0, 0, 0, 0); const out = [];
+  let d = new Date(t), end;
+  if (kind === "week") { d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); end = new Date(d); end.setDate(d.getDate() + 4); }
+  else end = new Date(t.getFullYear(), t.getMonth() + 1, 0);
+  for (; d <= end; d.setDate(d.getDate() + 1)) {
+    const w = d.getDay(), key = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (w === 0 || w === 6 || HOLI.includes(key)) continue;
+    out.push(new Date(d));
+  }
+  return out;
+}
+const pp1 = r => r.budget.solo_min ?? r.budget.combo?.per_person;
+const GROUPS = [
+  { id: "soup", label: "국밥·해장", re: /국밥|해장|순대|감자탕|곰탕|설렁탕|소머리|뼈/ },
+  { id: "set", label: "백반·정식", re: /백반|정식|한정식|들밥|솥밥|한식뷔페|생선|코다리|집밥/ },
+  { id: "noodle", label: "면", re: /칼국수|국수|냉면|막국수|우동|라멘|수제비|칼제비/ },
+  { id: "chinese", label: "중식", re: /중식|짬뽕|짜장|중화|반점/ },
+  { id: "stew", label: "찌개·전골", re: /찌개|부대|동태|전골|매운탕|짜글|아구|코다리/ },
+  { id: "meat", label: "고기", re: /삼겹|갈비|고기|돼지|소고기|구이|정육|목살/ },
+  { id: "jp", label: "일식·회", re: /일식|초밥|스시|회|돈까스|카츠|텐동|덮밥/ },
+];
+const catTxt = r => r.category.main + " " + r.category.sub;
+const PRICE_ROWS = [
+  ["김치찌개", /김치찌개|김치뚝배기/], ["된장찌개", /된장찌개/], ["순대국", /순대국|순댓국|순대국밥/], ["뼈해장국", /뼈해장국/],
+  ["곰탕·설렁탕", /곰탕|설렁탕/], ["칼국수", /칼국수/], ["짜장면", /^짜장|간짜장|짜장면/], ["짬뽕", /짬뽕(?!밥)/],
+  ["냉면", /냉면/], ["돈까스", /돈까스|돈가스|카츠/], ["제육", /제육/], ["삼겹살 1인분", /삼겹/, /삼겹|고기|돼지|구이|정육/],
+];
+const H = { tab: "smart", pk: "month", salt: 0, wc: null };
+function openHub(tab) {
+  if (tab) H.tab = tab;
+  drawHub(); $("#hub").hidden = false; $("#hub").scrollTop = 0; document.body.style.overflow = "hidden";
+  history.pushState({ hub: 1 }, "");
+}
+function closeHub(fromPop) {
+  if ($("#hub").hidden) return;
+  $("#hub").hidden = true; document.body.style.overflow = "";
+  if (!fromPop && history.state?.hub) { S._skipPop = true; history.back(); }
+}
+const HUB_TABS = [["smart", "스마트 점심"], ["plan", "점심 플래너"], ["vote", "단톡 투표"], ["price", "메뉴 시세표"], ["top", "분야별 TOP3"], ["wc", "점심 월드컵"], ["stamp", "도장판"]];
+const hrow = (d, r, right) => `<button class="hrow" data-open="${esc(r.id)}"><span class="dd">${d}</span><span><span class="nm">${esc(r.name)}</span><span class="sm">${esc(r.category.sub || r.category.main)} · 차량 ${Math.round(r.access.drive_min)}분${gradeName(r) ? " · " + gradeName(r) : ""}</span></span><span class="pr">${right}</span></button>`;
+function lunchPlan() {
+  const days = planDays(H.pk), now = new Date();
+  const rnd = rng((H.pk === "week" ? weekKey() : now.getFullYear() + "-" + now.getMonth()) + ":" + H.salt);
+  const pool = shuffle(lunchPool(), rnd), cat = r => r.category.sub || r.category.main, out = [];
+  let used = new Set(), prev = [];
+  for (const day of days) {
+    const dn = DAYS[day.getDay()];
+    const open = r => !(r.hours?.closed && String(r.hours.closed).includes(dn));
+    if (!pool.some(r => open(r) && !used.has(r.id))) used = new Set();          // 한 바퀴 다 돌면 다시
+    const fresh = r => open(r) && !used.has(r.id);
+    const r = pool.find(x => fresh(x) && !prev.includes(cat(x))) || pool.find(fresh);
+    if (!r) continue;
+    used.add(r.id); prev = [cat(r), ...prev].slice(0, 2); out.push([day, r]);    // 이틀 연속 같은 메뉴 피함
+  }
+  return out;
+}
+function votePicks() {
+  const rnd = rng(new Date().toDateString() + ":v" + H.salt), out = [], cats = new Set();
+  for (const r of shuffle(lunchPool().filter(x => !closedToday(x) && x.score.grade >= 1), rnd)) {
+    const c = r.category.sub || r.category.main; if (cats.has(c)) continue; cats.add(c); out.push(r); if (out.length === 3) break;
+  }
+  return out;
+}
+function priceTable() {
+  return PRICE_ROWS.map(([label, re, catRe]) => {
+    const hits = [];
+    for (const r of S.data.restaurants) {
+      if (catRe && !catRe.test(catTxt(r))) continue;
+      const m = r.menu.filter(x => re.test(x.name) && !/사리|추가|곱빼기|세트|정식|\+/.test(x.name) && (x.serves || 1) === 1 && x.kind === "main" && x.price >= 3000)
+        .sort((a, b) => a.price - b.price)[0];
+      if (m) hits.push({ r, price: m.price });
+    }
+    if (hits.length < 2) return null;
+    hits.sort((a, b) => a.price - b.price);
+    const avg = Math.round(hits.reduce((a, x) => a + x.price, 0) / hits.length / 100) * 100;
+    return { label, n: hits.length, avg, lo: hits[0], hi: hits[hits.length - 1] };
+  }).filter(Boolean);
+}
+function wcStart() {
+  const rnd = rng(Date.now()), pick = shuffle(lunchPool().filter(r => !closedToday(r)), rnd).slice(0, 8);
+  H.wc = { cur: pick, next: [], i: 0, size: pick.length };
+}
+function drawHub() {
+  const tab = H.tab;
+  let body = "";
+  if (tab === "smart") {
+    body = `<h3><span class="l">오늘의</span> <span class="b">스마트 점심</span></h3>${smartFrame()}
+      ${smartPicks().map(([L, c, h, r, d, act]) => `<button class="smartpick" ${r ? `data-open="${esc(r.id)}"` : act ? `data-h="${act}"` : ""}>
+        <span class="L ${c}" style="color:${c === "c1" ? "#C8352B" : c === "c2" ? "#2E7D3A" : "#2B4C9B"}">${L}</span>
+        <span><span class="h">${h}</span><div class="nm">${r ? esc(r.name) : "점심 룰렛 돌리기"}</div><div class="d">${esc(d)}</div></span></button>`).join("")}
+      <div class="note">${esc(smartQuip())}</div>`;
+  } else if (tab === "plan") {
+    const plan = lunchPlan(), n = lunchPool().length;
+    body = `<h3><span class="l">${H.pk === "week" ? "이번 주" : "이번 달"}</span> <span class="b">점심 플래너</span></h3>
+      <div class="seg" style="margin:-2px 0 10px"><button data-pk="month" aria-pressed="${H.pk === "month"}">이번 달</button><button data-pk="week" aria-pressed="${H.pk === "week"}">이번 주</button></div>
+      <div class="note" style="margin:-4px 0 6px">현장에서 1.2km 안(백년곰탕·검단산 입구 거리선) ${n}곳 · B등급 이상 · 식대 안에서 고릅니다. 이틀 연속 같은 메뉴와 휴무일·공휴일은 피하고, ${n}곳을 다 돌기 전엔 같은 집이 다시 나오지 않습니다.</div>
+      ${plan.map(([d, r]) => hrow(`${md(d)}<br>${DAYS[d.getDay()]}`, r, `1인 ${won(pp1(r))}`)).join("")}
+      <div class="hbtns"><button data-h="reshuffle">다시 짜기</button><button class="pri" data-h="copyplan">카톡 공유 문구</button></div>`;
+  } else if (tab === "vote") {
+    const v = votePicks();
+    body = `<h3><span class="l">오늘</span> <span class="b">점심 투표</span></h3>
+      <div class="note" style="margin:-6px 0 6px">메뉴가 겹치지 않게 후보 3곳을 뽑습니다. 문구를 복사해 단톡방에 붙여넣으세요.</div>
+      ${v.map((r, i) => hrow(i + 1 + "번", r, `1인 ${won(pp1(r))}`)).join("")}
+      <div class="hbtns"><button data-h="revote">후보 바꾸기</button><button class="pri" data-h="copyvote">투표 문구 복사</button></div>`;
+  } else if (tab === "price") {
+    const rows = priceTable();
+    body = `<h3><span class="l">하남</span> <span class="b">메뉴 시세표</span></h3>
+      <div class="note" style="margin:-6px 0 8px">밥슐랭에 등록된 ${S.data.restaurants.length}곳 메뉴판 기준 1인분 가격입니다.</div>
+      <table class="price"><tr><th>메뉴</th><th style="text-align:right">평균</th><th>가장 싼 집</th></tr>
+      ${rows.map(x => `<tr><td><b>${x.label}</b><div class="note" style="margin:2px 0 0">${x.n}곳 · 최고 ${won(x.hi.price)}</div></td><td class="n">${won(x.avg)}</td>
+        <td><button data-open="${esc(x.lo.r.id)}">${esc(x.lo.r.name)}</button><div class="note" style="margin:2px 0 0">${won(x.lo.price)}</div></td></tr>`).join("")}</table>`;
+  } else if (tab === "top") {
+    body = `<h3><span class="l">분야별</span> <span class="b">TOP3</span></h3><div class="note" style="margin:-6px 0 6px">점심 점수 기준 · 위치 상관없이 전체 ${S.data.restaurants.length}곳에서</div>` +
+      GROUPS.map(g => {
+        const top = S.data.restaurants.filter(r => r.score.grade != null && g.re.test(catTxt(r))).sort((a, b) => b.score.total - a.score.total).slice(0, 3);
+        return top.length ? `<div style="margin-top:14px;font-weight:700;color:var(--navy)">${g.label}</div>${top.map((r, i) => hrow(i + 1 + "위", r, `${r.score.total}점`)).join("")}` : "";
+      }).join("");
+  } else if (tab === "wc") {
+    if (!H.wc) wcStart();
+    const w = H.wc;
+    if (w.cur.length === 1 && !w.next.length) {
+      const r = w.cur[0];
+      body = `<h3><span class="l">점심</span> <span class="b">월드컵</span></h3><div class="champ"><div class="k">오늘의 우승</div><div class="nm">${esc(r.name)}</div>
+        <div class="note">${esc(r.category.sub || r.category.main)} · 차량 ${Math.round(r.access.drive_min)}분 · 1인 ${won(pp1(r))}</div></div>
+        <div class="hbtns"><button data-open="${esc(r.id)}">상세 보기</button><button class="pri" data-h="wcnew">새 대진</button></div>`;
+    } else {
+      const a = w.cur[w.i], b = w.cur[w.i + 1], roundName = w.cur.length === 2 ? "결승" : w.cur.length + "강";
+      const c = r => `<button class="card cut cutb" data-wc="${esc(r.id)}"><div class="nm">${esc(r.name)}</div><div class="cat">${esc(r.category.sub || r.category.main)}</div>
+        <div class="note">차량 ${Math.round(r.access.drive_min)}분 · 1인 ${won(pp1(r))}${gradeName(r) ? " · " + gradeName(r) : ""}</div></button>`;
+      body = `<h3><span class="l">점심</span> <span class="b">월드컵</span></h3><div class="note" style="margin:-6px 0 0">${roundName} · ${w.i / 2 + 1}/${w.cur.length / 2} — 더 끌리는 쪽을 누르세요</div>
+        <div class="wc">${c(a)}${c(b)}<div class="vs">VS</div></div><div class="hbtns"><button data-h="wcnew">새 대진</button></div>`;
+    }
+  } else if (tab === "stamp") {
+    const all = S.data.restaurants, v = all.filter(r => S.visited.has(r.id));
+    const sa = all.filter(r => r.score.grade >= 2), saV = sa.filter(r => S.visited.has(r.id));
+    const cnt = re => v.filter(r => re.test(catTxt(r))).length;
+    const ST = [
+      ["국밥 감별사", cnt(GROUPS[0].re), 5], ["면식 수행자", cnt(GROUPS[2].re), 5], ["짬뽕 원정대", cnt(GROUPS[3].re), 3],
+      ["고기 회식러", cnt(GROUPS[5].re), 3], ["솥밥 애호가", v.filter(r => /솥밥|가마솥|돌솥/.test(txt(r))).length, 3],
+      ["만원의 행복", v.filter(r => (r.budget.solo_min ?? 1e9) <= 10000).length, 5],
+      ["미사역 단골", v.filter(r => misaWalk(r) <= 10).length, 5], ["밥슐랭 컬렉터", saV.length, 10],
+      store.get("egg_smart", false) ? ["스마트 안전왕", v.length, 3] : ["??? (히든)", 0, 1],
+    ];
+    body = `<h3><span class="l">나의</span> <span class="b">밥슐랭 도장판</span></h3>
+      <div class="note" style="margin:-6px 0 8px">상세 화면의 '방문 체크'로 도장이 찍힙니다. 이 기기에만 저장됩니다.</div>
+      <div style="font-size:14px">전체 <b>${v.length}</b>/${all.length}곳 · S·A 정복 <b>${saV.length}</b>/${sa.length}곳</div>
+      <div class="prog" style="margin-bottom:12px"><i style="width:${Math.round(saV.length / Math.max(1, sa.length) * 100)}%"></i></div>
+      <div class="stampgrid">${ST.map(([t, n, goal]) => `<div class="st${n >= goal ? " on" : ""}"><div class="t">${n >= goal ? "획득 · " : ""}${t}</div><div class="p">${Math.min(n, goal)}/${goal}곳</div><div class="prog"><i style="width:${Math.round(Math.min(1, n / goal) * 100)}%"></i></div></div>`).join("")}</div>
+      ${sa.length - saV.length ? `<div style="margin-top:16px;font-weight:700;color:var(--navy)">아직 안 가본 S·A 집 (가까운 순)</div>
+        ${sa.filter(r => !S.visited.has(r.id)).sort((a, b) => a.access.drive_min - b.access.drive_min).slice(0, 5).map((r, i) => hrow("", r, `1인 ${r.budget.solo_min ? won(r.budget.solo_min) : "-"}`)).join("")}` : ""}`;
+  }
+  $("#hubInner").innerHTML = `<header class="navy sig"><button class="close cut-s cutb" data-h="close">닫기</button><h2>밥슐랭 콘텐츠</h2>
+      <div class="sub">점심 고르기부터 도장 깨기까지</div></header>
+    <div class="hubtabs">${HUB_TABS.map(([id, l]) => `<button data-ht="${id}" aria-pressed="${tab === id}">${l}</button>`).join("")}</div>
+    <section class="sec">${body}</section><div style="height:28px"></div>`;
+}
+function planText() {
+  return [`${H.pk === "week" ? "이번 주" : "이번 달"} 점심 (밥슐랭)`, ...lunchPlan().map(([d, r]) => `${md(d)}(${DAYS[d.getDay()]}) ${r.name} · ${r.category.sub || r.category.main} · 1인 ${won(pp1(r))}`)].join("\n");
+}
+function voteText() {
+  return ["오늘 점심 어디로 갈까요. 번호로 답 주세요.", ...votePicks().map((r, i) => `${i + 1}. ${r.name} (${r.category.sub || r.category.main}, 차량 ${Math.round(r.access.drive_min)}분, 1인 ${won(pp1(r))})`)].join("\n");
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  스마트 — 현장 안전·보건 경영방침 (스·마·트) + 이스터에그
+ * ════════════════════════════════════════════════════════════ */
+const SMART = [
+  ["스", "c1", "스로 지키는 안전"],
+  ["마", "c2", "지막 한 걸음까지 확인하는 안전"],
+  ["트", "c3", "인 눈으로 위험요소 찾는 안전"],
+];
+const SMART_LUNCH = [
+  "스스로 지키는 안전 — 과식은 금물, 오후 작업이 남았습니다.",
+  "마지막 한 걸음까지 확인 — 브레이크타임·휴무일 보고 출발하세요.",
+  "트인 눈으로 위험요소 찾기 — 식당 주차장 후진 차량 조심.",
+  "스스로 지키는 안전 — 식후 바로 고소작업 금지, 10분 쉬고 갑시다.",
+  "마지막 한 걸음까지 확인 — 계산 전에 영수증 한 번 더.",
+  "트인 눈으로 위험요소 찾기 — 뜨거운 뚝배기 조심, 손 데지 마세요.",
+  "스·마·트 점심 — 스스로 고르고, 마지막 한 숟갈까지, 트인 눈으로 맛집 찾기.",
+];
+const smartQuip = () => SMART_LUNCH[Math.floor(Math.random() * SMART_LUNCH.length)];
+function smartFrame() {
+  const pol = S.data?.meta?.policy || {}, sign = [S.data?.meta?.anchor?.label, pol.signer].filter(Boolean).join(" ");
+  return `<div class="smart"><div class="sbar"><div class="t">현장 안전 · 보건 경영방침</div><div class="o"></div><div class="s"></div></div>
+    <ol>${SMART.map(([L, c, rest]) => `<li><span class="${c}">${L}</span>${rest}</li>`).join("")}</ol>
+    ${sign ? `<div class="sg">${esc(sign)}</div>` : ""}</div>`;
+}
+function smartPicks() {
+  const rnd = rng(new Date().toDateString() + ":smart"), near = S.data.restaurants.filter(r => r.access.dist_m <= NEAR_M && !closedToday(r));
+  const valuePick = shuffle(near.filter(r => ["13K_PERFECT", "13K_COMBO"].includes(r.budget.solo_class) && r.score.grade >= 1)
+    .sort((a, b) => b.score.parts.value.pt - a.score.parts.value.pt).slice(0, 5), rnd)[0];
+  const hidden = shuffle(S.data.restaurants.filter(r => r.access.zone <= 2 && r.score.grade >= 2 && !S.visited.has(r.id) && !closedToday(r)), rnd)[0];
+  return [
+    ["스", "c1", "스스로 고르는 점심", null, "룰렛을 직접 돌려 보세요", "roulette"],
+    ["마", "c2", "마지막 한 숟갈까지 가성비", valuePick, valuePick ? `현장 1.2km 안 가성비 상위 · 1인 ${won(pp1(valuePick))}` : ""],
+    ["트", "c3", "트인 눈으로 찾은 숨은 맛집", hidden, hidden ? `아직 안 가본 ${gradeName(hidden)} · 차량 ${Math.round(hidden.access.drive_min)}분` : ""],
+  ];
+}
+function smartEgg(src) {
+  const first = !store.get("egg_smart", false);
+  store.set("egg_smart", true);
+  $("#modalBox").innerHTML = `<button class="closex cut-s cutb" data-act="mclose">닫기</button>
+    <h3><span class="l">발견</span> <span class="b">스마트</span></h3>${smartFrame()}
+    <div class="eggline">${esc(smartQuip())}</div>
+    ${first ? `<div class="eggline">히든 칭호 '스마트 안전왕'이 도장판에 열렸습니다. 3곳 방문하면 획득.</div>` : ""}`;
+  $("#modal").hidden = false;
+}
+
+function openChanges() {
+  const c = S.changes; if (!c) return;
+  const li = (arr, f) => arr.length ? `<ul>${arr.map(f).join("")}</ul>` : `<div class="note" style="color:#fff;opacity:.7">없음</div>`;
+  $("#modalBox").innerHTML = `<button class="closex cut-s cutb" data-act="mclose">닫기</button>
+    <h3><span class="l">${esc(c.month)}</span> <span class="b">이달의 변화</span></h3>
+    <div class="chg">
+      <h4>신규 ${c.counts.new}</h4>${li(c.new, x => `<li><button data-open="${esc(x.id)}" style="text-decoration:underline;text-underline-offset:3px">${esc(x.name)}</button> · ${esc(zoneLabel(x.zone))}</li>`)}
+      <h4>점수 상승 ${c.counts.up}</h4>${li(c.up, x => `<li><button data-open="${esc(x.id)}">${esc(x.name)}</button> <span class="hl">+${x.delta}</span></li>`)}
+      <h4>점수 하락 ${c.counts.down}</h4>${li(c.down, x => `<li><button data-open="${esc(x.id)}">${esc(x.name)}</button> ${x.delta}</li>`)}
+      <h4>폐업 의심 ${c.counts.closed}</h4>${li(c.closed, x => `<li>${esc(x.name)}</li>`)}
+    </div>`;
+  $("#modal").hidden = false;
+}
+
+/* ════════════════════════════════════════════════════════════
+ *  이벤트
+ * ════════════════════════════════════════════════════════════ */
+$("#gateForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (/^(스마트|smart)$/i.test($("#code").value.trim())) { $("#gateMsg").textContent = "스스로 지키는 안전 · 마지막 한 걸음까지 확인 · 트인 눈으로 위험요소 찾기. 좋은 자세입니다. 이제 현장 코드를 입력하세요."; return; }
+  unlock($("#code").value, false);
+});
+$("#sampleBtn").addEventListener("click", startSample);
+$("#lockBtn").addEventListener("click", () => { store.del("code"); location.reload(); });
+$("#rouletteBtn").addEventListener("click", openRoulette);
+$("#hubBtn").addEventListener("click", () => openHub());
+$("#smartBtn").addEventListener("click", () => openHub("smart"));
+$("#footSmart").addEventListener("click", () => smartEgg("foot"));
+{ let taps = 0, tt; document.querySelector(".top .logo").addEventListener("click", () => {
+    clearTimeout(tt); tt = setTimeout(() => (taps = 0), 1500); if (++taps >= 5) { taps = 0; smartEgg("logo"); } }); }
+{ let buf = ""; document.addEventListener("keydown", e => {
+    if (e.target.matches("input,select,textarea")) return;
+    buf = (buf + (e.key || "").toLowerCase()).slice(-5); if (buf === "smart" && !$("#app").hidden) smartEgg("keys"); }); }
+$("#hub").addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.ht) { H.tab = t.dataset.ht; drawHub(); $("#hub").scrollTop = 0; return; }
+  if (t.dataset.pk) { H.pk = t.dataset.pk; drawHub(); return; }
+  if (t.dataset.open) { openDetail(t.dataset.open); return; }
+  if (t.dataset.wc) {
+    const w = H.wc; w.next.push(w.cur.find(r => r.id === t.dataset.wc)); w.i += 2;
+    if (w.i >= w.cur.length) { w.cur = w.next; w.next = []; w.i = 0; }
+    drawHub(); return;
+  }
+  const h = t.dataset.h;
+  if (h === "close") return closeHub();
+  if (h === "roulette") { openRoulette(); return; }
+  if (h === "reshuffle" || h === "revote") { H.salt++; drawHub(); return; }
+  if (h === "wcnew") { wcStart(); drawHub(); return; }
+  if (h === "copyplan" || h === "copyvote") toast((await copyText(h === "copyplan" ? planText() : voteText())) ? "복사했습니다. 단톡방에 붙여넣으세요." : "복사하지 못했습니다.");
+});
+$("#changesBar").addEventListener("click", openChanges);
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (!b) return; S.mode = b.dataset.mode; renderTabs(); renderPartyBar(); render(); });
+$("#partyBar").addEventListener("input", e => {
+  if (e.target.id !== "pnIn") return;
+  const v = Math.round(+e.target.value); if (!(v >= 2 && v <= 80)) return;
+  const k = PM(); S.pn[k] = v; store.set("pn_" + k, v); S._pc.clear(); partyInfo();
+  clearTimeout(render._p); render._p = setTimeout(render, 150);
+});
+document.querySelector(".filters").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]"); if (!b) return;
+  const set = S[b.dataset.g], v = b.dataset.v;
+  set.has(v) ? set.delete(v) : set.add(v);
+  b.setAttribute("aria-pressed", set.has(v)); render();
+});
+$("#q").addEventListener("input", e => { if (/^(스마트|smart)$/i.test(e.target.value.trim())) smartEgg("search"); S.q = e.target.value; clearTimeout(render._t); render._t = setTimeout(render, 120); });
+$("#sort").addEventListener("change", e => { S.sort = e.target.value; render(); });
+$("#list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
+$("#today").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
+$("#sheet").addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.act === "close") return closeDetail();
+  if (t.dataset.act === "share") { toast((await copyText(shareText(CUR.r))) ? "복사했습니다. 단톡방에 붙여넣으세요." : "복사하지 못했습니다."); return; }
+  if (t.dataset.act === "visit") {
+    S.visited.has(CUR.r.id) ? S.visited.delete(CUR.r.id) : (S.visited.add(CUR.r.id), toast("마지막 한 걸음까지 확인! 도장 찍었습니다."));
+    store.set("visited", [...S.visited]); drawDetail(); render();
+    const vn = $("#visitedN"); if (vn) vn.textContent = [...S.visited].filter(id => S.data.restaurants.some(r => r.id === id)).length;
+    return;
+  }
+  if (t.dataset.nb) { CUR.nb = +t.dataset.nb; drawNbbang(); return; }
+  if (t.dataset.tn) { CUR.tn = +t.dataset.tn; CUR.extra = 0; drawTeam(); return; }
+  if (t.dataset.lv) { CUR.lv = t.dataset.lv; CUR.extra = 0; drawTeam(); return; }
+  if (t.dataset.extra) { CUR.extra = Math.max(0, CUR.extra + +t.dataset.extra); drawTeam(); return; }
+});
+$("#modal").addEventListener("click", async e => {
+  if (e.target.id === "modal") { $("#modal").hidden = true; return; }
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.act === "mclose") { $("#modal").hidden = true; return; }
+  if (t.dataset.rm) { RL.mode = t.dataset.rm; RL.pick = null; drawRoulette(); return; }
+  if (t.dataset.act === "spin") { spin(); return; }
+  if (t.dataset.act === "rdetail" && RL.pick) { $("#modal").hidden = true; openDetail(RL.pick.id); return; }
+  if (t.dataset.act === "rshare" && RL.pick) { toast((await copyText(shareText(RL.pick))) ? "복사했습니다. 단톡방에 붙여넣으세요." : "복사하지 못했습니다."); return; }
+  if (t.dataset.open) { $("#modal").hidden = true; openDetail(t.dataset.open); }
+});
+window.addEventListener("popstate", () => { if (S._skipPop) { S._skipPop = false; return; } if (!$("#sheet").hidden) closeDetail(true); else closeHub(true); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("#modal").hidden) $("#modal").hidden = true; else if (!$("#sheet").hidden) closeDetail(); else closeHub(); } });
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+initGate();
+</script>
+</body>
+</html>

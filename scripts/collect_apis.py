@@ -1,0 +1,265 @@
+"""[수집] 공공데이터 식당 목록 → 대상 선정 → Tavily 본문 발췌 → data/raw/collected.json
+
+  python scripts/collect_apis.py            # 실제 수집 (GitHub Secrets 필요)
+  python scripts/collect_apis.py --mock     # 가상 데이터로 전 과정 시험 (키 불필요)
+
+식당 목록·위치·영업상태: 공공데이터포털 '행정안전부_식품_일반음식점 조회서비스' (저장·가공 가능)
+후기·가격 근거: Tavily Search (본문은 메모리·임시 폴더에서만 사용)
+data/raw/ 는 실행 서버 임시 폴더. 저장소에 올리지 않고 워크플로 종료 시 삭제.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import os
+import re
+import statistics
+import urllib.parse
+
+import yaml
+
+import mock_data
+from common import (CONFIG, RAW, Http, estimate_drive_min, haversine_m, load_config, log, month_str, now_kst,
+                    passcode, setup_logging, walk_min_to_home, write_json, zone_for)
+from sources import curated as cur
+from sources.evidence import core_name
+from sources.public_data import PublicRestaurants
+from sources.staff_sheet import fetch_staff
+from sources.tavily import Tavily
+from state import load_state
+
+
+def load_overrides() -> dict:
+    p = CONFIG / "overrides.yml"
+    o = yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else {}
+    o = o or {}
+    return {"exclude_ids": set(map(str, o.get("exclude_ids") or [])),
+            "include_ids": set(map(str, o.get("include_ids") or [])),
+            "exclude_names": [str(x) for x in (o.get("exclude_names") or [])],
+            "fixed": {str(k): v for k, v in (o.get("fixed") or {}).items()}}
+
+
+def load_seed_menu() -> dict[str, list[dict]]:
+    p = CONFIG / "seed_menu.csv"
+    out: dict[str, list[dict]] = {}
+    if not p.exists():
+        return out
+    with p.open(encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            try:
+                name = core_name(row["place_name"])
+                price = int(str(row["price"]).replace(",", "").strip())
+            except (KeyError, ValueError):
+                continue
+            if not name or price <= 0:
+                continue
+            out.setdefault(name, []).append({
+                "name": row.get("menu_name", "").strip(), "price": price, "unit": row.get("unit", "1인").strip() or "1인",
+                "serves": int(row.get("serves") or 1), "kind": (row.get("kind") or "main").strip(),
+                "updated": (row.get("updated") or month_str()).strip(), "src": "seed", "conf": 0.8})
+    return out
+
+
+def dong_of(addr: str) -> str:
+    m = re.search(r"\(([가-힣0-9]+동)[,)]", addr or "")          # 도로명주소 괄호 안 법정동
+    if m:
+        return m.group(1)
+    for tok in str(addr or "").split():
+        if re.fullmatch(r"[가-힣0-9]+(동|읍|면)", tok):
+            return tok
+    return ""
+
+
+def map_link(name: str, addr: str) -> str:
+    """카카오맵 검색 바로가기 링크 (API 아님 — 링크만 제공)."""
+    area = dong_of(addr) or "하남"
+    return "https://map.kakao.com/link/search/" + urllib.parse.quote(f"{area} {name}")
+
+
+def normalize(s: dict, anchor: tuple[float, float], cfg: dict) -> dict | None:
+    if any(k in s["cat_raw"] + " " + s["name"] for k in cfg["selection"]["exclude_category_keywords"]):
+        return None
+    dist = round(haversine_m(anchor[0], anchor[1], s["lat"], s["lng"]))
+    if dist > cfg["search_radius_m"]:
+        return None
+    drive = estimate_drive_min(dist, cfg)
+    zone = zone_for(drive, cfg["zones"])
+    if zone is None:
+        return None
+    addr = s["road"] or s["lot"]
+    return {
+        "id": f"p:{s['pid']}", "src_id": s["pid"], "name": s["name"],
+        "category": {"main": s["cat_main"], "sub": s["cat_raw"], "full": f"{s['cat_main']} > {s['cat_raw']}"},
+        "address": addr, "dong": dong_of(s["road"]) or dong_of(s["lot"]), "geo": {"lat": s["lat"], "lng": s["lng"]},
+        "phone": s.get("phone"), "links": {"kakao": map_link(s["name"], s["road"] or s["lot"])},
+        "access": {"dist_m": int(dist), "drive_min": drive, "drive_src": "est", "zone": zone,
+                   "home_walk_min": walk_min_to_home(s["lat"], s["lng"], cfg)},
+    }
+
+
+def from_curated(c: dict, anchor: tuple[float, float], cfg: dict) -> dict | None:
+    """조사 식당 → 수집 형식 (공공데이터 목록에 없을 때도 노출)."""
+    p = normalize({"pid": c["id"].split(":", 1)[1], "name": c["name"], "cat_raw": c["category"].get("sub") or "",
+                   "cat_main": c["category"].get("main") or "기타", "road": c["address"], "lot": "",
+                   "lat": c["geo"]["lat"], "lng": c["geo"]["lng"], "phone": None}, anchor, cfg)
+    if p:
+        p["id"] = c["id"]
+        p["dong"] = p["dong"] or next((t for t in c["address"].split() if t.endswith("동")), "")
+        if (c.get("geo") or {}).get("src") in ("dong", "osm-road"):
+            p["geo"]["approx"] = True      # 동 중심점·도로 위 대략 위치 → 화면에 '위치 대략' 표시
+    return p
+
+
+def attach_curated(p: dict, c: dict) -> None:
+    p["curated"] = {"id": c["id"], "checked": c.get("checked"), "summary": c.get("summary", "")}
+    p["curated_web"] = cur.evidence(c)
+    p["curated_assessment"] = cur.assessment(c, p["curated_web"])
+    p["curated_menu"] = cur.menu(c)
+
+
+def resolve_anchor(cfg: dict, rows: list[dict]) -> tuple[float, float]:
+    a = cfg["anchor"]
+    if a.get("lat") and a.get("lng"):
+        return float(a["lat"]), float(a["lng"])
+    dong = (a.get("dong") or "").strip()
+    pts = [(r["lat"], r["lng"]) for r in rows if dong and dong in (r["lot"] + r["road"])]
+    if len(pts) >= 3:
+        log.warning("기준점 좌표가 없어 '%s' 식당 %d곳의 중앙 위치를 기준점으로 씁니다. 정확한 좌표를 넣어 주세요.", dong, len(pts))
+        return statistics.median(p[0] for p in pts), statistics.median(p[1] for p in pts)
+    raise SystemExit("기준점이 없습니다. SITE_PRIVATE_YML 에 anchor.lat / anchor.lng (또는 anchor.dong)을 넣어 주세요.")
+
+
+def mention_count(corpus_compact: str, name: str) -> int:
+    n = core_name(name)
+    if len(n) < 3 and not re.search(r"[A-Za-z]", n):   # 두 글자 상호는 오탐이 많아 제외
+        return 0
+    return corpus_compact.count(n)
+
+
+def select(places: dict[str, dict], prev_ids: set[str], ov: dict, cfg: dict) -> list[str]:
+    sel = cfg["selection"]
+    ids = [pid for pid in places
+           if places[pid]["src_id"] not in ov["exclude_ids"]
+           and not any(x and x in places[pid]["name"] for x in ov["exclude_names"])]
+    chosen = [pid for pid in ids if places[pid]["src_id"] in ov["include_ids"]]
+    chosen += [pid for pid in ids if pid in prev_ids and pid not in chosen]
+    z1 = sorted([p for p in ids if places[p]["access"]["zone"] == 1 and p not in chosen],
+                key=lambda p: places[p]["access"]["dist_m"])
+    chosen += z1[: sel["max_zone1"]]
+    rest = [p for p in ids if places[p]["access"]["zone"] in (2, 3) and p not in chosen and places[p]["mentions"] > 0]
+    rest.sort(key=lambda p: (-places[p]["mentions"], places[p]["access"]["dist_m"]))
+    chosen += rest[: max(0, sel["max_restaurants"] - len(chosen))]
+    return chosen
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mock", action="store_true", help="가상 데이터로 실행 (API 호출 없음)")
+    ap.add_argument("--curated", action="store_true", help="직접 조사 데이터(config/curated.yml)만으로 실행 (API 없음)")
+    ap.add_argument("--public-only", action="store_true", help="공공데이터 키만 있을 때: 조사 식당을 인허가 데이터와 짝지어 좌표만 바로잡음 (Tavily·AI 없음)")
+    ap.add_argument("--limit", type=int, default=0, help="대상 식당 수 제한 (시험용)")
+    ap.add_argument("--month", default="", help=argparse.SUPPRESS)
+    args = ap.parse_args()
+    setup_logging()
+
+    cfg = load_config(args.mock)
+    code = passcode()
+    http = Http()
+    month = args.month or month_str()
+    state = load_state(code, args.mock)
+    prev_ids = set((state.get("snapshot") or {}).keys())
+    ov = load_overrides()
+    seeds = load_seed_menu()
+    locality = list(cfg["selection"]["locality_tokens"])
+
+    # ── 1. 식당 목록 (공공데이터) · 기준점 ──────────────────
+    curated = [] if args.mock else cur.load()
+    if args.mock:
+        anchor = (cfg["anchor"]["lat"], cfg["anchor"]["lng"])
+        rows = mock_data.places(*anchor)
+    elif args.curated:
+        if not (cfg["anchor"].get("lat") and cfg["anchor"].get("lng")):
+            raise SystemExit("--curated 실행에는 SITE_PRIVATE_YML 의 anchor.lat / anchor.lng 가 필요합니다.")
+        anchor = (float(cfg["anchor"]["lat"]), float(cfg["anchor"]["lng"]))
+        rows = []
+    else:
+        rows = PublicRestaurants(os.environ.get("DATA_GO_KR_KEY", ""), http, cfg).all()
+        anchor = resolve_anchor(cfg, rows)
+
+    places = {}
+    for r in rows:
+        p = normalize(r, anchor, cfg)
+        if p:
+            places[p["id"]] = p
+    # 직접 조사 식당: 공공데이터와 짝지으면 id 를 조사 id 로 고정, 못 찾으면 조사 좌표로 추가
+    by_cid = {c["id"]: c for c in curated}
+    pairs = cur.match(places, curated) if curated and places else {}
+    for pid, cid in pairs.items():
+        p = places.pop(pid)
+        p["id"] = cid
+        places[cid] = p
+    for c in curated:
+        if c["id"] not in places:
+            p = from_curated(c, anchor, cfg)
+            if p:
+                places[c["id"]] = p
+    for cid in by_cid:
+        if cid in places:
+            attach_curated(places[cid], by_cid[cid])
+    if curated:
+        log.info("직접 조사 식당 %d곳 반영 (공공데이터와 짝 %d · 조사 좌표 사용 %d)",
+                 sum(1 for c in by_cid if c in places), len(pairs), sum(1 for c in by_cid if c in places) - len(pairs))
+    log.info("권역 내 영업 중 식당: %d곳 (Zone1 %d · Zone2 %d · Zone3 %d)", len(places),
+             *[sum(1 for p in places.values() if p["access"]["zone"] == z) for z in (1, 2, 3)])
+
+    # ── 2. 인기도 (Tavily 탐색 검색) · 대상 선정 ──────────────
+    tav = None if args.mock or args.curated or args.public_only or not cfg["sources"]["tavily"] else Tavily(os.environ.get("TAVILY_API_KEY", ""), http, cfg)
+    if args.mock:
+        for p in places.values():
+            p["mentions"] = mock_data.mentions(p["src_id"])
+    elif args.curated or args.public_only:
+        for p in places.values():
+            p["mentions"] = 0
+    else:
+        corpus = tav.discover(cfg["selection"]["discovery_queries"]) if tav else ""
+        compact = re.sub(r"\s+", "", corpus)
+        for p in places.values():
+            p["mentions"] = mention_count(compact, p["name"])
+        del corpus, compact                                        # 본문 즉시 폐기
+    chosen = list(places) if args.curated else [c for c in places if "curated" in places[c]] if args.public_only else select(places, prev_ids, ov, cfg)
+    chosen = [c for c in places if "curated" in places[c] and c not in chosen] + chosen   # 조사 식당은 항상 포함
+    if args.limit:
+        chosen = chosen[: args.limit]
+    log.info("채점 대상: %d곳 (전월 유지 %d)", len(chosen), len([c for c in chosen if c in prev_ids]))
+
+    # ── 3. 대상별 근거 수집 ─────────────────────────────────
+    out = []
+    for n, pid in enumerate(chosen, 1):
+        p = places[pid]
+        tokens = locality + ([p["dong"]] if p["dong"] else [])
+        p["web"] = mock_data.evidence(p["src_id"], month) if args.mock else (tav.evidence(p["name"], tokens) if tav else [])
+        p.setdefault("mentions", 0)
+        p["popularity"] = {"mentions": p.pop("mentions", 0)}
+        p["license"] = "영업"                                     # 공공데이터 영업 중 목록에서 왔으므로
+        p["seed_menu"] = (p.pop("curated_menu", None) or []) + seeds.get(core_name(p["name"]), [])
+        p["fixed"] = ov["fixed"].get(p["src_id"], {})
+        p["first_seen"] = (state.get("snapshot") or {}).get(pid, {}).get("first_seen") or month
+        out.append(p)
+        if n % 25 == 0:
+            log.info("  근거 수집 %d/%d", n, len(chosen))
+
+    staff = fetch_staff(os.environ.get("GAS_URL", ""), os.environ.get("GAS_EXPORT_TOKEN", ""), http,
+                        bool(cfg["sources"].get("staff_sheet")) and not args.mock)
+
+    write_json(RAW / "collected.json", {
+        "generated_at": now_kst().isoformat(timespec="seconds"), "month": month, "mock": args.mock,
+        "mode": "mock" if args.mock else ("curated" if args.curated else "public" if args.public_only else "real"),
+        "anchor": {"label": cfg["anchor"]["label"], "lat": anchor[0], "lng": anchor[1]},
+        "places": out, "staff": staff,
+        "stats": {"calls": http.calls, "tavily_credits": tav.credits if tav else 0, "candidates": len(places)},
+    })
+    log.info("수집 완료 → data/raw/collected.json  (API 호출: %s, Tavily 크레딧 %s)", http.calls, tav.credits if tav else 0)
+
+
+if __name__ == "__main__":
+    main()

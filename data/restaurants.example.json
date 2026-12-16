@@ -1,0 +1,4544 @@
+{
+ "meta": {
+  "schema_version": "1.0",
+  "generated_at": "2026-12-16T09:04:55+09:00",
+  "month": "2027-01",
+  "anchor": {
+   "label": "샘플 현장",
+   "lat": 37.52,
+   "lng": 127.21
+  },
+  "budget": {
+   "per_person": 13000,
+   "over_minor_margin": 2000,
+   "team_cap": 100000,
+   "team_target": [
+    85000,
+    95000
+   ],
+   "team_food_servings_per_person": 1.0,
+   "drink_level": {
+    "light": 0.5,
+    "normal": 1.0,
+    "heavy": 1.8
+   },
+   "default_drink_price": 5000
+  },
+  "zones": [
+   {
+    "id": 1,
+    "label": "초근접",
+    "max_drive_min": 5
+   },
+   {
+    "id": 2,
+    "label": "미사권",
+    "max_drive_min": 12
+   },
+   {
+    "id": 3,
+    "label": "확장권",
+    "max_drive_min": 20
+   }
+  ],
+  "grades": {
+   "three": 90,
+   "two": 80,
+   "one": 70
+  },
+  "flag_labels": {
+   "PORTION_DOWN": "최근 양 줄어듦",
+   "OWNER_CHANGED": "사장님 변경",
+   "PRICE_UP": "최근 가격 인상",
+   "SLOW_SERVING": "서빙 지연 언급",
+   "PARKING_STRICT": "주차 단속·주차비 언급",
+   "RUDE": "불친절 언급",
+   "QUALITY_DOWN": "최근 맛 변화 언급",
+   "CLOSED_RUMOR": "폐업·이전 언급"
+  },
+  "stats": {
+   "total": 23,
+   "graded": 22,
+   "unexplored": 1,
+   "new_this_month": 1,
+   "staff_reviews_used": 0
+  },
+  "sources": [
+   "공공데이터포털 일반음식점 인허가 정보",
+   "Tavily 웹 본문(요약만 저장)"
+  ],
+  "notice": "샘플 데이터 — 실존 업소·실제 후기가 아닙니다."
+ },
+ "restaurants": [
+  {
+   "id": "p:90000001",
+   "name": "천현 순대국(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "해장국"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.52344073141897,
+    "lng": 127.21364010587524
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%B2%9C%ED%98%84%20%EC%88%9C%EB%8C%80%EA%B5%AD%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%B2%9C%ED%98%84%20%EC%88%9C%EB%8C%80%EA%B5%AD%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 499,
+    "drive_min": 2.8,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "10:30",
+    "break_time": "15:00-16:30",
+    "closed": "일"
+   },
+   "menu": [
+    {
+     "name": "순대국",
+     "price": 10000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "특순대국",
+     "price": 12000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "모둠수육",
+     "price": 28000,
+     "unit": "중",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 10000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "모둠수육(중)×2",
+      "주류×4"
+     ],
+     "food": 56000,
+     "drink": 20000,
+     "total": 76000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 100,
+    "dinner_solo": 91,
+    "team": 80
+   },
+   "score": {
+    "total": 93,
+    "grade": 3,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 28,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 4
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "SPEED50",
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "국물 진함",
+     "회전 빠름"
+    ],
+    "cons": [
+     "12시 이후 웨이팅"
+    ],
+    "keywords": [
+     "순대국",
+     "수육",
+     "깍두기"
+    ]
+   },
+   "tips": [
+    {
+     "text": "11:50 전 도착 시 웨이팅 없음",
+     "src": "web",
+     "n": 3
+    },
+    {
+     "text": "깍두기 리필 자유",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 12,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000001/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000001/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000001/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 39,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000005",
+   "name": "춘궁 짬뽕(샘플)",
+   "category": {
+    "main": "중식",
+    "sub": "중화요리"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.5189080693104,
+    "lng": 127.20219224794131
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%B6%98%EA%B6%81%20%EC%A7%AC%EB%BD%95%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%B6%98%EA%B6%81%20%EC%A7%AC%EB%BD%95%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 699,
+    "drive_min": 3.3,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": null,
+    "closed": "화"
+   },
+   "menu": [
+    {
+     "name": "짜장면",
+     "price": 8000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "짬뽕",
+     "price": 10000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "탕수육",
+     "price": 22000,
+     "unit": "중",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 8000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "탕수육(중)×2",
+      "주류×4"
+     ],
+     "food": 44000,
+     "drink": 20000,
+     "total": 64000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 88,
+    "dinner_solo": 87,
+    "team": 100
+   },
+   "score": {
+    "total": 89,
+    "grade": 2,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 18,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 4
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "SPEED50",
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "불맛 짬뽕",
+     "룸 있음"
+    ],
+    "cons": [
+     "점심 시끄러움"
+    ],
+    "keywords": [
+     "짬뽕",
+     "탕수육"
+    ]
+   },
+   "tips": [
+    {
+     "text": "탕수육 소스 따로 요청 가능",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000005/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000005/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000005/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 42,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000025",
+   "name": "교산 신상 국수(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "국수"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.51533223821173,
+    "lng": 127.21339779966544
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EC%8B%A0%EC%83%81%20%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EC%8B%A0%EC%83%81%20%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 599,
+    "drive_min": 3.1,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "10:30",
+    "break_time": null,
+    "closed": "일"
+   },
+   "menu": [
+    {
+     "name": "잔치국수",
+     "price": 7000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "비빔국수",
+     "price": 8000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 7000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "잔치국수×4",
+      "주류×4"
+     ],
+     "food": 28000,
+     "drink": 20000,
+     "total": 48000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 100,
+    "dinner_solo": 85,
+    "team": 50
+   },
+   "score": {
+    "total": 80,
+    "grade": 2,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 23,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 13,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 2
+     },
+     "hygiene": {
+      "pt": 6,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "SPEED50",
+    "SOLO",
+    "NEW"
+   ],
+   "facts": {
+    "pros": [
+     "새로 오픈"
+    ],
+    "cons": [],
+    "keywords": [
+     "국수"
+    ]
+   },
+   "tips": [
+    {
+     "text": "오픈 기념 곱빼기 무료",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 3,
+    "ad_ratio": 0.0,
+    "last_seen": "2027-01-03",
+    "mentions": 6,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000025/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000025/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000025/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 40,
+   "first_seen": "2027-01"
+  },
+  {
+   "id": "p:90000004",
+   "name": "감일 돈까스(샘플)",
+   "category": {
+    "main": "일식",
+    "sub": "돈까스,우동"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.51550844412505,
+    "lng": 127.21980860275751
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EA%B0%90%EC%9D%BC%20%EB%8F%88%EA%B9%8C%EC%8A%A4%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EA%B0%90%EC%9D%BC%20%EB%8F%88%EA%B9%8C%EC%8A%A4%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 999,
+    "drive_min": 4.1,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": "15:00-17:00",
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "냉모밀",
+     "price": 9000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "등심돈까스",
+     "price": 11000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "치즈돈까스",
+     "price": 13000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 9000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "냉모밀×4",
+      "주류×4"
+     ],
+     "food": 36000,
+     "drink": 20000,
+     "total": 56000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 64,
+    "dinner_solo": 86,
+    "team": 50
+   },
+   "score": {
+    "total": 78,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 24,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 12,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 6,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "두툼한 고기"
+    ],
+    "cons": [
+     "좌석 적음"
+    ],
+    "keywords": [
+     "돈까스",
+     "모밀"
+    ]
+   },
+   "tips": [
+    {
+     "text": "공영주차장 10분 무료",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000004/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000004/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000004/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 46,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000006",
+   "name": "현장앞 분식(샘플)",
+   "category": {
+    "main": "분식",
+    "sub": "분식"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.52,
+    "lng": 127.21339779966544
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%98%84%EC%9E%A5%EC%95%9E%20%EB%B6%84%EC%8B%9D%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%98%84%EC%9E%A5%EC%95%9E%20%EB%B6%84%EC%8B%9D%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 300,
+    "drive_min": 2.3,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "없음",
+    "peak": 5,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "07:00",
+    "break_time": null,
+    "closed": "일"
+   },
+   "menu": [
+    {
+     "name": "김밥",
+     "price": 4000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "라면",
+     "price": 5000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "떡볶이",
+     "price": 5000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "제육덮밥",
+     "price": 8500,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 4000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "김밥×4",
+      "주류×4"
+     ],
+     "food": 16000,
+     "drink": 20000,
+     "total": 36000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 100,
+    "dinner_solo": 79,
+    "team": 50
+   },
+   "score": {
+    "total": 71,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 19,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 20,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 8,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 4
+     },
+     "hygiene": {
+      "pt": 5,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "SPEED50",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "저렴",
+     "빠름"
+    ],
+    "cons": [
+     "주차 불가"
+    ],
+    "keywords": [
+     "김밥",
+     "제육덮밥"
+    ]
+   },
+   "tips": [
+    {
+     "text": "전화 포장 주문 빠름",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 3,
+    "ad_ratio": 0.0,
+    "last_seen": "2027-01-03",
+    "mentions": 6,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000006/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000006/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000006/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 37,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000003",
+   "name": "덕풍 칼국수(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "칼국수"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.52619331655414,
+    "lng": 127.20344780942455
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%EC%B9%BC%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%EC%B9%BC%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 899,
+    "drive_min": 3.8,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "노상",
+    "peak": 4,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": "15:00-17:00",
+    "closed": "월"
+   },
+   "menu": [
+    {
+     "name": "칼국수",
+     "price": 9000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "수제비",
+     "price": 9000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "보쌈",
+     "price": 25000,
+     "unit": "소",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 9000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "보쌈(소)×2",
+      "주류×4"
+     ],
+     "food": 50000,
+     "drink": 20000,
+     "total": 70000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 58,
+    "dinner_solo": 87,
+    "team": 50
+   },
+   "score": {
+    "total": 64,
+    "grade": 0,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 16,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 8,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 6,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [
+     {
+      "pt": -10,
+      "code": "PARKING_STRICT",
+      "label": "주차 단속·주차비 언급"
+     }
+    ],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "면 직접 뽑음",
+     "김치 맛있음"
+    ],
+    "cons": [
+     "주차 어려움",
+     "점심 웨이팅"
+    ],
+    "keywords": [
+     "칼국수",
+     "보쌈"
+    ]
+   },
+   "tips": [
+    {
+     "text": "김치가 본체",
+     "src": "web",
+     "n": 3
+    },
+    {
+     "text": "12:10 이후 자리 회전",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [
+    {
+     "code": "PARKING_STRICT",
+     "label": "주차 단속·주차비 언급",
+     "since": "2027-01",
+     "src": "web",
+     "n": 3
+    }
+   ],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000003/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000003/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000003/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 47,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000002",
+   "name": "교산 기사식당(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "한식"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.51324690894153,
+    "lng": 127.20690102419047
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EA%B5%90%EC%82%B0%20%EA%B8%B0%EC%82%AC%EC%8B%9D%EB%8B%B9%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 799,
+    "drive_min": 3.6,
+    "drive_src": "est",
+    "zone": 1
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "06:30",
+    "break_time": null,
+    "closed": "일"
+   },
+   "menu": [
+    {
+     "name": "백반",
+     "price": 9000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "김치찌개",
+     "price": 9000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "제육볶음",
+     "price": 10000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 9000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "백반×4",
+      "주류×4"
+     ],
+     "food": 36000,
+     "drink": 20000,
+     "total": 56000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 94,
+    "dinner_solo": 83,
+    "team": 80
+   },
+   "score": {
+    "total": 86,
+    "grade": null,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 22,
+      "max": 30,
+      "by": "llm",
+      "ev": 1
+     },
+     "speed": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 1
+     },
+     "parking": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 1
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 7,
+      "max": 10,
+      "by": "llm",
+      "ev": 1
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 1
+   },
+   "badges": [
+    "SPEED50",
+    "TEAM100K",
+    "SOLO",
+    "UNEXPLORED"
+   ],
+   "facts": {
+    "pros": [
+     "넓은 주차장"
+    ],
+    "cons": [],
+    "keywords": [
+     "백반",
+     "제육"
+    ]
+   },
+   "tips": [
+    {
+     "text": "SUV·트럭 주차 넉넉",
+     "src": "web",
+     "n": 1
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 1,
+    "ad_ratio": 0.0,
+    "last_seen": "2027-01-01",
+    "mentions": 2,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000002/0",
+     "date": "2027-01-01",
+     "ad": false
+    }
+   ],
+   "status": "unexplored",
+   "trend": 0,
+   "est_lunch_min": 41,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000013",
+   "name": "망월 감자탕(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "감자탕"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.53976284584981,
+    "lng": 127.21
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%A7%9D%EC%9B%94%20%EA%B0%90%EC%9E%90%ED%83%95%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%A7%9D%EC%9B%94%20%EA%B0%90%EC%9E%90%ED%83%95%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 2198,
+    "drive_min": 7.2,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "00:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "뼈해장국",
+     "price": 10000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "감자탕",
+     "price": 28000,
+     "unit": "소",
+     "serves": 2,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "감자탕",
+     "price": 35000,
+     "unit": "중",
+     "serves": 3,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "감자탕",
+     "price": 42000,
+     "unit": "대",
+     "serves": 4,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 10000,
+    "over_amount": 0,
+    "combo": {
+     "n": 4,
+     "items": [
+      "감자탕(대)×1"
+     ],
+     "total": 42000,
+     "per_person": 10500,
+     "fits": true
+    },
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "감자탕(대)×1",
+      "주류×4"
+     ],
+     "food": 42000,
+     "drink": 20000,
+     "total": 62000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 40,
+    "dinner_solo": 90,
+    "team": 100
+   },
+   "score": {
+    "total": 88,
+    "grade": 2,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 27,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 15,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 5
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "24시간",
+     "해장"
+    ],
+    "cons": [],
+    "keywords": [
+     "감자탕",
+     "뼈해장국"
+    ]
+   },
+   "tips": [
+    {
+     "text": "대자 4인에 볶음밥 추가 추천",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 12,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000013/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000013/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000013/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 50,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000012",
+   "name": "미사 부대찌개(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "찌개,전골"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.54447995508695,
+    "lng": 127.19876621269047
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 2897,
+    "drive_min": 9.0,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "10:30",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "부대찌개",
+     "price": 22000,
+     "unit": "2인",
+     "serves": 2,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "라면사리",
+     "price": 1500,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_COMBO",
+    "solo_min": null,
+    "over_amount": 0,
+    "combo": {
+     "n": 2,
+     "items": [
+      "부대찌개(2인)×1"
+     ],
+     "total": 22000,
+     "per_person": 11000,
+     "fits": true
+    },
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "부대찌개(2인)×2",
+      "주류×4"
+     ],
+     "food": 44000,
+     "drink": 20000,
+     "total": 64000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 0,
+    "speed50": 16,
+    "dinner_solo": 0,
+    "team": 100
+   },
+   "score": {
+    "total": 83,
+    "grade": 2,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 15,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 16,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "TEAM100K"
+   ],
+   "facts": {
+    "pros": [
+     "밥 무한리필"
+    ],
+    "cons": [],
+    "keywords": [
+     "부대찌개"
+    ]
+   },
+   "tips": [
+    {
+     "text": "공기밥 무한리필",
+     "src": "web",
+     "n": 3
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000012/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000012/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000012/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 54,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000007",
+   "name": "미사 한우국밥(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "국밥"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.54022696774919,
+    "lng": 127.19527620144969
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%95%9C%EC%9A%B0%EA%B5%AD%EB%B0%A5%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%95%9C%EC%9A%B0%EA%B5%AD%EB%B0%A5%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 2597,
+    "drive_min": 8.3,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "10:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "한우국밥",
+     "price": 14000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "한우수육",
+     "price": 45000,
+     "unit": "중",
+     "serves": 3,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_OVER_MINOR",
+    "solo_min": 14000,
+    "over_amount": 1000,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "한우수육(중)×2",
+      "주류×4"
+     ],
+     "food": 90000,
+     "drink": 20000,
+     "total": 110000,
+     "fits": false,
+     "in_target": false,
+     "over": 10000
+    }
+   },
+   "tpo": {
+    "solo": 77,
+    "speed50": 28,
+    "dinner_solo": 84,
+    "team": 55
+   },
+   "score": {
+    "total": 79,
+    "grade": 1,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 28,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 15,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 9,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "고기 많음",
+     "깔끔"
+    ],
+    "cons": [
+     "가격 다소 높음"
+    ],
+    "keywords": [
+     "국밥",
+     "수육"
+    ]
+   },
+   "tips": [
+    {
+     "text": "수육 중 3인 충분",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.5,
+    "last_seen": "2027-01-04",
+    "mentions": 12,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000007/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000007/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000007/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 52,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000009",
+   "name": "미사 삼겹살(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "삼겹살"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.5390549686666,
+    "lng": 127.18136847892191
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%82%BC%EA%B2%B9%EC%82%B4%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%82%BC%EA%B2%B9%EC%82%B4%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 3296,
+    "drive_min": 10.1,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "16:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "삼겹살",
+     "price": 16000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "목살",
+     "price": 16000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "된장찌개",
+     "price": 3000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "OVER",
+    "solo_min": 16000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "삼겹살×4",
+      "주류×4"
+     ],
+     "food": 64000,
+     "drink": 20000,
+     "total": 84000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 69,
+    "speed50": 0,
+    "dinner_solo": 76,
+    "team": 100
+   },
+   "score": {
+    "total": 72,
+    "grade": 1,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 26,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 11,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 18,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 9,
+      "max": 20,
+      "by": "rule",
+      "ev": 4
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [
+    "TEAM100K"
+   ],
+   "facts": {
+    "pros": [
+     "두꺼운 고기",
+     "단체석"
+    ],
+    "cons": [
+     "점심 영업 없음"
+    ],
+    "keywords": [
+     "삼겹살",
+     "된장찌개"
+    ]
+   },
+   "tips": [
+    {
+     "text": "4인 회식 소주 4병까지 10만 원 이내",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.5,
+    "last_seen": "2027-01-04",
+    "mentions": 12,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000009/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000009/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000009/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 58,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000008",
+   "name": "미사 쭈꾸미(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "해물,생선"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.533474667624866,
+    "lng": 127.18057419172746
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%AD%88%EA%BE%B8%EB%AF%B8%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%AD%88%EA%BE%B8%EB%AF%B8%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 2996,
+    "drive_min": 9.3,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": "15:00-17:00",
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "쭈꾸미볶음",
+     "price": 24000,
+     "unit": "2인",
+     "serves": 2,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "볶음밥",
+     "price": 3000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "rice",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_COMBO",
+    "solo_min": null,
+    "over_amount": 0,
+    "combo": {
+     "n": 2,
+     "items": [
+      "쭈꾸미볶음(2인)×1"
+     ],
+     "total": 24000,
+     "per_person": 12000,
+     "fits": true
+    },
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "쭈꾸미볶음(2인)×2",
+      "주류×4"
+     ],
+     "food": 48000,
+     "drink": 20000,
+     "total": 68000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 0,
+    "speed50": 4,
+    "dinner_solo": 0,
+    "team": 100
+   },
+   "score": {
+    "total": 71,
+    "grade": 1,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 22,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 14,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 11,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 16,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [
+    "BIB",
+    "TEAM100K"
+   ],
+   "facts": {
+    "pros": [
+     "매콤함 조절"
+    ],
+    "cons": [
+     "1인 주문 불가"
+    ],
+    "keywords": [
+     "쭈꾸미",
+     "볶음밥"
+    ]
+   },
+   "tips": [
+    {
+     "text": "2인분 시키면 1인 12,000원",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.5,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000008/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000008/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000008/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 56,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000010",
+   "name": "미사 초밥(샘플)",
+   "category": {
+    "main": "일식",
+    "sub": "초밥,롤"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.53044617757193,
+    "lng": 127.17381394424459
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%B4%88%EB%B0%A5%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%B4%88%EB%B0%A5%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 3396,
+    "drive_min": 10.3,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:30",
+    "break_time": "15:00-17:00",
+    "closed": "월"
+   },
+   "menu": [
+    {
+     "name": "우동",
+     "price": 8000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "모둠초밥",
+     "price": 15000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "특초밥",
+     "price": 22000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 8000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "우동×4",
+      "주류×4"
+     ],
+     "food": 32000,
+     "drink": 20000,
+     "total": 52000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 65,
+    "speed50": 0,
+    "dinner_solo": 72,
+    "team": 50
+   },
+   "score": {
+    "total": 71,
+    "grade": 1,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 7,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [
+    "BIB"
+   ],
+   "facts": {
+    "pros": [
+     "신선함"
+    ],
+    "cons": [
+     "양 적음"
+    ],
+    "keywords": [
+     "초밥",
+     "우동"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.5,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000010/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000010/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000010/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 60,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000011",
+   "name": "미사 쌀국수(샘플)",
+   "category": {
+    "main": "아시아",
+    "sub": "베트남음식"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.525615643546544,
+    "lng": 127.16984584655533
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%8C%80%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EC%8C%80%EA%B5%AD%EC%88%98%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 3596,
+    "drive_min": 10.8,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "양지쌀국수",
+     "price": 11000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "분짜",
+     "price": 13000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "짜조",
+     "price": 7000,
+     "unit": "소",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 11000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "짜조(소)×2",
+      "주류×4"
+     ],
+     "food": 14000,
+     "drink": 20000,
+     "total": 34000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 61,
+    "speed50": 0,
+    "dinner_solo": 67,
+    "team": 50
+   },
+   "score": {
+    "total": 70,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 23,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 12,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 12,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 6,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB"
+   ],
+   "facts": {
+    "pros": [
+     "국물 깔끔"
+    ],
+    "cons": [],
+    "keywords": [
+     "쌀국수",
+     "분짜"
+    ]
+   },
+   "tips": [
+    {
+     "text": "고수 빼달라고 하면 빼줌",
+     "src": "web",
+     "n": 1
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000011/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000011/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000011/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 57,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000016",
+   "name": "미사 마라탕(샘플)",
+   "category": {
+    "main": "중식",
+    "sub": "중식"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.52,
+    "lng": 127.17035900390302
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%A7%88%EB%9D%BC%ED%83%95%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%EB%A7%88%EB%9D%BC%ED%83%95%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 3496,
+    "drive_min": 10.6,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": null,
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [],
+   "budget": {
+    "solo_class": "UNKNOWN",
+    "solo_min": null,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": null
+   },
+   "tpo": {
+    "solo": 0,
+    "speed50": 0,
+    "dinner_solo": 0,
+    "team": 10
+   },
+   "score": {
+    "total": 59,
+    "grade": 0,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 21,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 11,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 12,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule",
+      "ev": 0
+     },
+     "hygiene": {
+      "pt": 5,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [],
+   "facts": {
+    "pros": [
+     "재료 선택"
+    ],
+    "cons": [
+     "무게당 가격"
+    ],
+    "keywords": [
+     "마라탕"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 3,
+    "ad_ratio": 0.33,
+    "last_seen": "2027-01-03",
+    "mentions": 6,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000016/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000016/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000016/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 59,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000014",
+   "name": "미사 파스타(샘플)",
+   "category": {
+    "main": "양식",
+    "sub": "이탈리안"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.53706791232483,
+    "lng": 127.17272730952145
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%8C%8C%EC%8A%A4%ED%83%80%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%AF%B8%EC%82%AC%20%ED%8C%8C%EC%8A%A4%ED%83%80%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 3795,
+    "drive_min": 11.4,
+    "drive_src": "est",
+    "zone": 2
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:30",
+    "break_time": "15:00-17:00",
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "크림파스타",
+     "price": 18000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "리조또",
+     "price": 19000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "피자",
+     "price": 21000,
+     "unit": "기타",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "OVER",
+    "solo_min": 18000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "피자(기타)×2",
+      "주류×4"
+     ],
+     "food": 42000,
+     "drink": 20000,
+     "total": 62000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 44,
+    "speed50": 0,
+    "dinner_solo": 56,
+    "team": 50
+   },
+   "score": {
+    "total": 56,
+    "grade": 0,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 22,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 9,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 9,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 9,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 7,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [],
+   "facts": {
+    "pros": [
+     "분위기"
+    ],
+    "cons": [
+     "작업복 방문 부담"
+    ],
+    "keywords": [
+     "파스타"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.5,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000014/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000014/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000014/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 64,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000020",
+   "name": "위례 냉면(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "냉면"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.49055141206072,
+    "lng": 127.16575128560659
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%9C%84%EB%A1%80%20%EB%83%89%EB%A9%B4%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%9C%84%EB%A1%80%20%EB%83%89%EB%A9%B4%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 5095,
+    "drive_min": 14.7,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": null,
+    "closed": "수"
+   },
+   "menu": [
+    {
+     "name": "물냉면",
+     "price": 12000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "비빔냉면",
+     "price": 12000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "편육",
+     "price": 18000,
+     "unit": "소",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 12000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "편육(소)×2",
+      "주류×4"
+     ],
+     "food": 36000,
+     "drink": 20000,
+     "total": 56000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 86,
+    "speed50": 0,
+    "dinner_solo": 86,
+    "team": 50
+   },
+   "score": {
+    "total": 79,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 26,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 13,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 6,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "육수 진함"
+    ],
+    "cons": [
+     "여름 웨이팅"
+    ],
+    "keywords": [
+     "냉면",
+     "편육"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000020/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000020/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000020/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 63,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000023",
+   "name": "팔당 두부(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "두부전문점"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.5399706335934,
+    "lng": 127.27917922423829
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EB%91%90%EB%B6%80%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EB%91%90%EB%B6%80%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 6492,
+    "drive_min": 18.4,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "09:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "순두부",
+     "price": 11000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "두부보쌈",
+     "price": 30000,
+     "unit": "중",
+     "serves": 3,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 11000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "두부보쌈(중)×2",
+      "주류×4"
+     ],
+     "food": 60000,
+     "drink": 20000,
+     "total": 80000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 86,
+    "speed50": 0,
+    "dinner_solo": 85,
+    "team": 80
+   },
+   "score": {
+    "total": 76,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 8,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 18,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule",
+      "ev": 2
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "BIB",
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "직접 만든 두부"
+    ],
+    "cons": [],
+    "keywords": [
+     "순두부"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000023/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000023/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000023/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 72,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000021",
+   "name": "덕풍 횟집(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "회"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.48696897837791,
+    "lng": 127.24494501640241
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%ED%9A%9F%EC%A7%91%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EB%8D%95%ED%92%8D%20%ED%9A%9F%EC%A7%91%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 4795,
+    "drive_min": 14.0,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "15:00",
+    "break_time": null,
+    "closed": "월"
+   },
+   "menu": [
+    {
+     "name": "모둠회",
+     "price": 60000,
+     "unit": "중",
+     "serves": 3,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "모둠회",
+     "price": 80000,
+     "unit": "대",
+     "serves": 4,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "OVER",
+    "solo_min": null,
+    "over_amount": 0,
+    "combo": {
+     "n": 3,
+     "items": [
+      "모둠회(중)×1"
+     ],
+     "total": 60000,
+     "per_person": 20000,
+     "fits": false
+    },
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "모둠회(대)×1",
+      "주류×4"
+     ],
+     "food": 80000,
+     "drink": 20000,
+     "total": 100000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 0,
+    "speed50": 0,
+    "dinner_solo": 0,
+    "team": 100
+   },
+   "score": {
+    "total": 73,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 13,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "TEAM100K"
+   ],
+   "facts": {
+    "pros": [
+     "매운탕 서비스"
+    ],
+    "cons": [],
+    "keywords": [
+     "모둠회",
+     "매운탕"
+    ]
+   },
+   "tips": [
+    {
+     "text": "매운탕 무료",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000021/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000021/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000021/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 67,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000018",
+   "name": "팔당 장어(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "장어"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.54784764642473,
+    "lng": 127.27081333709657
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EC%9E%A5%EC%96%B4%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%8C%94%EB%8B%B9%20%EC%9E%A5%EC%96%B4%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 6192,
+    "drive_min": 17.6,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "장어탕",
+     "price": 13000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "민물장어",
+     "price": 35000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 13000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "장어탕×4",
+      "주류×4"
+     ],
+     "food": 52000,
+     "drink": 20000,
+     "total": 72000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 86,
+    "speed50": 0,
+    "dinner_solo": 86,
+    "team": 100
+   },
+   "score": {
+    "total": 72,
+    "grade": 1,
+    "confidence": "low",
+    "parts": {
+     "taste": {
+      "pt": 26,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 5,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "parking": {
+      "pt": 16,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 17,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 2
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 2
+   },
+   "badges": [
+    "BIB",
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "강변 뷰"
+    ],
+    "cons": [
+     "비쌈"
+    ],
+    "keywords": [
+     "장어"
+    ]
+   },
+   "tips": [
+    {
+     "text": "장어탕은 점심 단품 가능",
+     "src": "web",
+     "n": 2
+    }
+   ],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.5,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000018/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000018/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000018/2",
+     "date": "2027-01-03",
+     "ad": true
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 76,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000019",
+   "name": "신장 닭갈비(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "닭요리"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.48285799917843,
+    "lng": 127.22704436695237
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EB%8B%AD%EA%B0%88%EB%B9%84%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EB%8B%AD%EA%B0%88%EB%B9%84%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 4395,
+    "drive_min": 12.9,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "공영",
+    "peak": 3,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "닭갈비",
+     "price": 14000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "볶음밥",
+     "price": 3000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "rice",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "소주",
+     "price": 5000,
+     "unit": "병",
+     "serves": 1,
+     "kind": "alcohol",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_OVER_MINOR",
+    "solo_min": 14000,
+    "over_amount": 1000,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "닭갈비×4",
+      "주류×4"
+     ],
+     "food": 56000,
+     "drink": 20000,
+     "total": 76000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 80,
+    "speed50": 0,
+    "dinner_solo": 81,
+    "team": 100
+   },
+   "score": {
+    "total": 71,
+    "grade": 1,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 25,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 11,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 13,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 14,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 8,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "양 많음"
+    ],
+    "cons": [],
+    "keywords": [
+     "닭갈비",
+     "볶음밥"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 10,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000019/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000019/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000019/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 63,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000017",
+   "name": "하남시청 한정식(샘플)",
+   "category": {
+    "main": "한식",
+    "sub": "한정식"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.478677685950416,
+    "lng": 127.21
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%ED%95%98%EB%82%A8%EC%8B%9C%EC%B2%AD%20%ED%95%9C%EC%A0%95%EC%8B%9D%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%ED%95%98%EB%82%A8%EC%8B%9C%EC%B2%AD%20%ED%95%9C%EC%A0%95%EC%8B%9D%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 4595,
+    "drive_min": 13.4,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "전용무료",
+    "peak": 2,
+    "suv_ok": true,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:30",
+    "break_time": "15:00-17:30",
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "점심정식",
+     "price": 25000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "코스",
+     "price": 45000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "OVER",
+    "solo_min": 25000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "점심정식×4",
+      "주류×4"
+     ],
+     "food": 100000,
+     "drink": 20000,
+     "total": 120000,
+     "fits": false,
+     "in_target": false,
+     "over": 20000
+    }
+   },
+   "tpo": {
+    "solo": 69,
+    "speed50": 0,
+    "dinner_solo": 77,
+    "team": 75
+   },
+   "score": {
+    "total": 62,
+    "grade": 0,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 27,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 9,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 14,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 3,
+      "max": 20,
+      "by": "rule",
+      "ev": 2
+     },
+     "hygiene": {
+      "pt": 9,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [],
+   "facts": {
+    "pros": [
+     "룸 조용함"
+    ],
+    "cons": [
+     "가격 높음"
+    ],
+    "keywords": [
+     "한정식"
+    ]
+   },
+   "tips": [],
+   "flags": [],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 4,
+    "ad_ratio": 0.25,
+    "last_seen": "2027-01-04",
+    "mentions": 8,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000017/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000017/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000017/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 68,
+   "first_seen": "2026-12"
+  },
+  {
+   "id": "p:90000022",
+   "name": "신장 중국집(샘플)",
+   "category": {
+    "main": "중식",
+    "sub": "중화요리"
+   },
+   "address": "경기도 하남시 (샘플)로 0",
+   "geo": {
+    "lat": 37.48019012856131,
+    "lng": 127.21885032579975
+   },
+   "links": {
+    "kakao": "https://map.kakao.com/link/search/%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EC%A4%91%EA%B5%AD%EC%A7%91%28%EC%83%98%ED%94%8C%29",
+    "google_place_id": null,
+    "naver_search": "https://m.search.naver.com/search.naver?query=%ED%95%98%EB%82%A8%20%EC%8B%A0%EC%9E%A5%20%EC%A4%91%EA%B5%AD%EC%A7%91%28%EC%83%98%ED%94%8C%29"
+   },
+   "phone": null,
+   "access": {
+    "dist_m": 4495,
+    "drive_min": 13.2,
+    "drive_src": "est",
+    "zone": 3
+   },
+   "parking": {
+    "type": "노상",
+    "peak": 4,
+    "suv_ok": false,
+    "src": "web"
+   },
+   "hours": {
+    "lunch_open": "11:00",
+    "break_time": null,
+    "closed": null
+   },
+   "menu": [
+    {
+     "name": "짜장면",
+     "price": 7000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "짬뽕",
+     "price": 9000,
+     "unit": "1인",
+     "serves": 1,
+     "kind": "main",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    },
+    {
+     "name": "탕수육",
+     "price": 20000,
+     "unit": "중",
+     "serves": 2,
+     "kind": "side",
+     "updated": "2027-01",
+     "src": "web",
+     "conf": 0.6
+    }
+   ],
+   "budget": {
+    "solo_class": "13K_PERFECT",
+    "solo_min": 7000,
+    "over_amount": 0,
+    "combo": null,
+    "team4_normal": {
+     "n": 4,
+     "level": "normal",
+     "items": [
+      "탕수육(중)×2",
+      "주류×4"
+     ],
+     "food": 40000,
+     "drink": 20000,
+     "total": 60000,
+     "fits": true,
+     "in_target": false,
+     "over": 0
+    }
+   },
+   "tpo": {
+    "solo": 90,
+    "speed50": 0,
+    "dinner_solo": 78,
+    "team": 100
+   },
+   "score": {
+    "total": 53,
+    "grade": 0,
+    "confidence": "mid",
+    "parts": {
+     "taste": {
+      "pt": 18,
+      "max": 30,
+      "by": "llm",
+      "ev": 3
+     },
+     "speed": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 3
+     },
+     "parking": {
+      "pt": 10,
+      "max": 20,
+      "by": "rule+llm",
+      "ev": 2
+     },
+     "value": {
+      "pt": 19,
+      "max": 20,
+      "by": "rule",
+      "ev": 3
+     },
+     "hygiene": {
+      "pt": 6,
+      "max": 10,
+      "by": "llm",
+      "ev": 3
+     }
+    },
+    "adj": [
+     {
+      "pt": -10,
+      "code": "SLOW_SERVING",
+      "label": "서빙 지연 언급"
+     }
+    ],
+    "hard_cut": null,
+    "evidence": 3
+   },
+   "badges": [
+    "TEAM100K",
+    "SOLO"
+   ],
+   "facts": {
+    "pros": [
+     "저렴"
+    ],
+    "cons": [
+     "최근 양 줄었다는 언급"
+    ],
+    "keywords": [
+     "짜장면"
+    ]
+   },
+   "tips": [],
+   "flags": [
+    {
+     "code": "PORTION_DOWN",
+     "label": "최근 양 줄어듦",
+     "since": "2027-01",
+     "src": "web",
+     "n": 2
+    },
+    {
+     "code": "SLOW_SERVING",
+     "label": "서빙 지연 언급",
+     "since": "2027-01",
+     "src": "web",
+     "n": 3
+    }
+   ],
+   "staff": {
+    "count": 0,
+    "avg": null,
+    "last": null,
+    "top_tags": []
+   },
+   "signals": {
+    "web_sources": 3,
+    "ad_ratio": 0.0,
+    "last_seen": "2027-01-03",
+    "mentions": 6,
+    "license": "영업"
+   },
+   "refs": [
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000022/0",
+     "date": "2027-01-01",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000022/1",
+     "date": "2027-01-02",
+     "ad": false
+    },
+    {
+     "domain": "sample.invalid",
+     "url": "https://sample.invalid/90000022/2",
+     "date": "2027-01-03",
+     "ad": false
+    }
+   ],
+   "status": "active",
+   "trend": 0,
+   "est_lunch_min": 66,
+   "first_seen": "2026-12"
+  }
+ ]
+}
