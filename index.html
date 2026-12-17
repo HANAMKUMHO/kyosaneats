@@ -120,6 +120,62 @@ header.top h1{margin:0 0 10px;font-size:24px;letter-spacing:-.3px}
 .search select{padding:9px 8px;border:1px solid #fff;background:#fff;font-size:14px}
 .count{padding:12px 0 4px;font-size:13px;font-weight:300;color:var(--mute)}
 
+
+/* 메인 화면 전환 · 골프 투화면 */
+.views{background:var(--navy);border-top:1px solid rgba(255,255,255,.18)}
+.views .wrap{display:flex;gap:0}
+.vbtn{flex:1;padding:12px 8px 10px;color:rgba(255,255,255,.7);text-align:center;border-bottom:3px solid transparent;line-height:1.2}
+.vbtn b{display:block;font-size:17px}
+.vbtn small{display:block;font-size:11px;font-weight:300;opacity:.85;margin-top:2px}
+.vbtn[aria-pressed=true]{color:#fff;border-bottom-color:var(--orange);background:rgba(255,255,255,.06)}
+#app.golfmode .tabs,#app.golfmode .filters,#app.golfmode #today,#app.golfmode #partyBar,#app.golfmode .countrow,#app.golfmode #list{display:none!important}
+#app:not(.golfmode) #golfView{display:none}
+#golfView{padding:14px 0 10px;color:var(--navy)}
+.gvbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gvseg{display:flex;gap:0;border:1px solid var(--navy)}
+.gvseg button{padding:8px 12px;font-size:14px;color:var(--navy);background:#fff}
+.gvseg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.gvsort{display:flex;gap:4px}
+.gvsort button{padding:5px 9px;font-size:12px;border:1px solid var(--line);color:var(--navy);background:#fff}
+.gvsort button[aria-pressed=true]{border-color:var(--navy);font-weight:700}
+.gsplit{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.gvl{display:flex;flex-direction:column;gap:0;border-top:2px solid var(--navy)}
+.gvi{display:grid;grid-template-columns:44px 1fr 10px;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);background:#fff;color:inherit}
+.gvi b{color:var(--navy);font-size:15px}
+.gvi small{display:block;font-size:12px;font-weight:300;color:var(--mute);margin-top:2px}
+.gvi .ar{width:8px;height:8px;border-top:1.5px solid var(--navy);border-right:1.5px solid var(--navy);transform:rotate(45deg)}
+.gvi[aria-pressed=true]{background:var(--sky);box-shadow:inset 4px 0 0 var(--orange)}
+.gvi[aria-pressed=true] .ar{transform:rotate(135deg)}
+.gvd{background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy);padding:14px 14px 16px;position:relative}
+.gvd.inl{border-left:0;border-right:0;margin:0 0 6px}
+.gvd h3{margin:0;font-size:19px;color:var(--navy)}
+.gvd .gvh{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center}
+.gvd .gvh .gchip{width:48px;height:48px;font-size:23px}
+.gvd .sm{display:block;font-size:12px;font-weight:300;color:var(--mute);margin-top:2px}
+.gvd .pr{text-align:right;font-size:13px}.gvd .pr b{display:block;white-space:nowrap}.gvd .pr small{display:block;font-size:11px;color:var(--mute)}
+.gvd .maps{display:flex;gap:4px;margin:10px 0 0}
+.gvd .maps a{font-size:12px;padding:4px 9px;border:1px solid var(--line);color:var(--navy);text-decoration:none}
+.gvsec{margin:16px 0 6px;font-weight:700;font-size:14px;color:var(--navy);display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px solid var(--navy);padding-bottom:4px}
+.gvsec small{font-weight:300;color:var(--mute);font-size:11px;text-align:right}
+.why .wcat{padding:6px 0;border-bottom:1px dashed var(--line)}
+.why .wh{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:14px}
+.why .bar{height:6px;background:#eef0f4;position:relative}.why .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--navy)}
+.why .n{font-weight:700;white-space:nowrap}.why .n small{font-weight:300;color:var(--mute);font-size:11px}
+.why .wi{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:12px;padding:3px 0 0 10px}
+.why .wi small{display:block;color:var(--mute);font-weight:300}
+.why .wi .n small{display:inline}
+.why .wsum{margin-top:8px;font-size:13px}.why .wsum b{color:var(--orange);font-size:16px}
+.why .wsum small{display:block;color:var(--mute);font-weight:300;font-size:11px;margin-top:2px}
+.gvd .geat{border-bottom:1px solid #eef0f4;padding:7px 0}
+.boss{display:block;width:100%;text-align:left;padding:10px 10px;margin-top:6px;background:#f6f7f9;border-left:3px solid var(--orange);color:inherit}
+.boss .bq{display:block;font-size:11px;font-weight:700;color:var(--orange);margin-bottom:2px}
+.boss .bt{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.boss .bt b{color:var(--navy);font-size:15px}
+.boss .bt i{font-style:normal;font-size:11px;font-weight:700;padding:0 5px;background:var(--navy);color:#fff}.boss .bt i.g3{background:var(--orange)}
+.boss .bs{margin-left:auto;font-weight:700;color:var(--orange)}
+.boss .bd{display:block;font-size:13px;margin-top:3px;color:var(--navy)}
+.boss .bw{display:block;font-size:11px;color:var(--mute);font-weight:300;margin-top:3px}
+.gvnote{font-size:12px;color:var(--mute);font-weight:300;margin-top:14px;line-height:1.6}
+@media(min-width:860px){.gsplit{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.gvdp{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
 /* 목록 카드 */
 .list{display:grid;grid-template-columns:1fr;gap:10px;padding:8px 0 28px}
 @media(min-width:860px){.list{grid-template-columns:1fr 1fr}}
@@ -274,6 +330,7 @@ table.price button{color:var(--navy);text-decoration:underline;text-underline-of
 .tsrc b{color:var(--orange)}
 .tpend{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid var(--line);font-size:12px;color:var(--mute)}
 .tip{margin-top:8px;font-size:13px;font-weight:300;color:var(--ink);border-left:2px solid var(--sky);padding-left:8px}
+.tip.lic{color:var(--mute,#6b7280);border-left-color:#cbd5e1}
 .stamp{position:absolute;bottom:10px;right:12px;font-size:11px;border:1px solid var(--navy);padding:0 5px;color:var(--navy)}
 .empty{padding:40px 20px;text-align:center;color:var(--mute)}
 
@@ -435,6 +492,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
       </div>
     </div>
   </header>
+  <nav class="views" aria-label="화면 전환"><div class="wrap" id="views"></div></nav>
   <div class="notice" hidden id="noticeBox"><div class="wrap" id="notice"></div></div>
   <button class="changes" id="changesBar" hidden></button>
   <nav class="tabs" aria-label="상황별 모드"><div class="wrap" id="tabs" role="tablist"></div></nav>
@@ -454,6 +512,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
       </div>
     </div>
   </section>
+  <div class="wrap" id="golfView" aria-label="골프"></div>
   <div class="wrap">
     <div class="today" id="today"></div>
     <div class="partybar" id="partyBar" hidden></div>
@@ -550,6 +609,7 @@ function partyInfo() {
   const pc = PCFG(k), n = partyN(k), el = $("#pnInfo"); if (!el) return;
   el.textContent = k === "team" ? `· 1인 한도 ${won(Math.round((pc.total || 100000) / n))}` : `· 눈치선 총 ${won((pc.per_person || 40000) * n)}`;
 }
+const LIC_ONLY = r => r.status === "unexplored" && !(r.score.evidence || 0) && !(r.signals?.web_sources || 0);
 const txt = r => [r.category.main, r.category.sub, ...(r.facts.keywords || []), ...(r.facts.pros || []), ...r.menu.map(m => m.name)].join(" ");
 const GUEST = r => r.score.grade >= 2 && PARK_OK.includes(r.parking.type) && /한정식|정식|들밥|곰탕|갈비|코다리|생선|솥밥|보리굴비|백숙/.test(txt(r));
 const THEMES = [
@@ -825,6 +885,7 @@ function start() {
   $("#genAt").textContent = "갱신 " + String(meta.generated_at || "").slice(0, 10).replace(/-/g, ".");
   $("#legend").innerHTML = legendHtml();
   renderChanges(); renderTabs(); renderFilters(); renderPartyBar(); render();
+  setView(store.get("view", "eat"));
   openIntro(false);
 }
 
@@ -864,7 +925,7 @@ function renderFilters() {
   const pk = PM();
   $("#budgetRow").innerHTML = pk ? '<span class="lab">회식비</span>' + chip("budgets", "PARTY_FIT", pk === "team" ? "팀 회식비 안만" : "1인 눈치선 안만")
     + `<span class="note" style="align-self:center">입력한 인원 기준 예상 주문으로 판단</span>` : '<span class="lab">식대</span>' +
-    chip("budgets", "13K_PERFECT", `혼자 ${fmtK(pp)}원 이내`, "1인 메뉴 한 그릇") + chip("budgets", "13K_COMBO", "같이 시켜 정산하면 이내", "2~4인 메뉴 인원수로 정산") +
+    chip("budgets", "13K_PERFECT", `혼자 ${fmtK(pp)}원 이내`, "1인 메뉴 한 그릇") + chip("budgets", "13K_COMBO", "같이 시켜 정산하면 이내", `2~4명이 나눠 1인 ${fmtK(pp)}원 이내`) +
     chip("budgets", "13K_OVER_MINOR", `${fmtK(B().over_minor_margin || 2000)}원 초과까지`, "조금 넘어도 보기");
   $("#optRow").innerHTML = '<span class="lab">조건</span>' +
     chip("opts", "park", "주차 가능") + chip("opts", "graded", "B등급 이상") + chip("opts", "unvisited", "안 가본 집", "이 폰에서 방문 체크 기준");
@@ -875,7 +936,7 @@ function filtered() {
   const m = MODES.find(x => x.id === S.mode);
   const q = S.q.replace(/\s+/g, "").toLowerCase();   // 띄어쓰기 무시 ('몽촌토성보리밥' = '몽촌토성 보리밥')
   let list = S.data.restaurants.filter(r => {
-    if (m.key && (r.tpo[m.key] || 0) < 50) return false;
+    if (m.key && (r.tpo[m.key] || 0) < 50 && !(S.budgets.has("13K_COMBO") && r.budget.combo?.fits)) return false;
     if (m.party && (!r.party || /식사 위주|단체석·홀/.test(r.party[m.party].cut || ""))) return false;
     for (const t of S.themes) { const T = THEMES.find(x => x.id === t); if (T && !T.f(r)) return false; }
     if (S.zones.size && !S.zones.has(String(r.access.zone)) && !(S.zones.has("misa") && misaWalk(r) <= MISA.walkMax)) return false;
@@ -883,7 +944,7 @@ function filtered() {
     else if ([...S.budgets].some(v => v !== "PARTY_FIT")) {
       const okSet = new Set(S.budgets);
       if (okSet.has("13K_OVER_MINOR")) { okSet.add("13K_PERFECT"); okSet.add("13K_COMBO"); }
-      if (!okSet.has(r.budget.solo_class)) return false;
+      if (!okSet.has(r.budget.solo_class) && !(okSet.has("13K_COMBO") && r.budget.combo?.fits)) return false;   // 같이 시켜 정산하면 식대 안: 나눠 먹는 메뉴가 맞으면 포함
     }
     if (S.opts.has("park") && !PARK_OK.includes(r.parking.type)) return false;
     if (S.opts.has("graded") && !(eff(r).grade >= 1)) return false;
@@ -896,7 +957,7 @@ function filtered() {
   });
   const minPrice = r => r.budget.solo_min ?? r.budget.combo?.per_person ?? 1e9;
   const rec = r => m.party ? r.party[m.party].total - (r.party[m.party].cut ? 15 : 0)
-    : (r.score.grade == null ? -20 : 0) + (m.key ? r.tpo[m.key] * 0.6 + r.score.total * 0.4 : r.score.total);
+    : (r.score.grade == null ? (LIC_ONLY(r) ? -60 : -20) : 0) + (m.key ? r.tpo[m.key] * 0.6 + r.score.total * 0.4 : r.score.total);
   const sorters = {
     rec: (a, b) => S.mode === "speed" ? a.est_lunch_min - b.est_lunch_min || rec(b) - rec(a) : rec(b) - rec(a),
     dist: (a, b) => a.access.drive_min - b.access.drive_min,
@@ -929,6 +990,8 @@ function legendHtml() {
 }
 function moneyLine(r) {
   const b = r.budget, pp = B().per_person;
+  if (S.budgets.has("13K_COMBO") && b.combo?.fits && b.solo_class !== "13K_COMBO")
+    return `${b.combo.n}명이 ${esc(b.combo.items[0].replace(/×\d+$/, ""))} 정산 시 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 내</span>`;
   switch (b.solo_class) {
     case "13K_PERFECT": return `1인 <span class="v">${won(b.solo_min)}</span>부터<span class="tag">식대 내</span>`;
     case "13K_COMBO": return `${b.combo.n}인 메뉴 정산 시 1인 <span class="v">${won(b.combo.per_person)}</span><span class="tag">식대 내</span>`;
@@ -1001,7 +1064,7 @@ function render() {
       <div class="money">${pq ? partyLine(pq) : moneyLine(r)}</div>
       ${pq && pq.cut ? `<div class="cutnote">${esc(pq.cut)}</div>` : ""}
       ${badgeRow(r)}
-      ${tip ? `<div class="tip">${esc(tip.text)}</div>` : ""}
+      ${tip ? `<div class="tip">${esc(tip.text)}</div>` : LIC_ONLY(r) ? `<div class="tip lic">현장 인근 인허가 등록 식당 · 후기·메뉴 확인 전</div>` : ""}
       ${S.visited.has(r.id) ? '<span class="stamp">방문</span>' : ""}
     </button>`;
   }).join("");
@@ -1053,11 +1116,11 @@ function drawDetail() {
       <div><div class="gdesc">${graded ? GRADE[sc.grade].L + "등급 · " + GRADE[sc.grade].desc : "아직 근거가 부족한 집"}</div>
       <div class="meta" style="padding:2px 0 0">${graded ? sc.total + "점 · " : ""}근거 ${sc.evidence ?? "-"}건 · 신뢰도 ${({ high: "높음", mid: "보통", low: "낮음" })[sc.confidence]}</div></div>
     </div>
-    ${!graded ? `<div class="note" style="margin:-4px 0 8px">광고가 아닌 근거가 부족해 등급을 매기지 않았습니다. 아래 점수는 참고용입니다.</div>` : ""}
-    ${parts.map(([k, lab]) => { const p = sc.parts[k]; const by = p.by.replace("rule+", "");
+    ${LIC_ONLY(r) ? `<div class="note" style="margin:-4px 0 8px">현장 인근에서 영업 중인 일반음식점(공공데이터 인허가 기준)이라 목록에 넣었습니다. 아직 후기·메뉴를 모으지 못해 점수와 등급을 매기지 않았습니다. 다녀오신 분이 리뷰를 남기면 다음 갱신 때 평가에 반영됩니다.</div>` : !graded ? `<div class="note" style="margin:-4px 0 8px">광고가 아닌 근거가 부족해 등급을 매기지 않았습니다. 아래 점수는 참고용입니다.</div>` : ""}
+    ${LIC_ONLY(r) ? "" : parts.map(([k, lab]) => { const p = sc.parts[k]; const by = p.by.replace("rule+", "");
       const byTxt = p.by.startsWith("rule+") ? "규칙 계산 + " + (BY_LABEL[by] || by) : (BY_LABEL[p.by] || p.by);
       return `<div class="bar"><span>${lab}</span><span class="tr"><span class="fi" style="width:${Math.round(p.pt / p.max * 100)}%"></span></span><span style="text-align:right">${p.pt}/${p.max}</span><span class="by">${esc(byTxt)}${p.ev ? " · 근거 " + p.ev : ""}</span></div>`; }).join("")}
-    ${r.taste_src ? `<div class="tsrc"><span class="note" style="margin:0">맛 근거</span> ${r.taste_src.why.length ? r.taste_src.why.map(esc).join(" · ") + ` <b>+${r.taste_src.bonus}</b>` : "후기 평가만 있음"}${r.taste_src.verified === false ? ` <span class="tpend">맛 검증 대기 · S등급 보류</span>` : ""}</div>` : ""}
+    ${r.taste_src && !LIC_ONLY(r) ? `<div class="tsrc"><span class="note" style="margin:0">맛 근거</span> ${r.taste_src.why.length ? r.taste_src.why.map(esc).join(" · ") + ` <b>+${r.taste_src.bonus}</b>` : "후기 평가만 있음"}${r.taste_src.verified === false ? ` <span class="tpend">맛 검증 대기 · S등급 보류</span>` : ""}</div>` : ""}
     ${sc.adj.map(a => `<div class="adj">감점 ${a.pt} · ${esc(a.label || a.code)}</div>`).join("")}
     <div class="legend legend-box">${legendHtml()}</div>
     ${r.flags.length ? `<div style="margin-top:10px">${r.flags.map(f => `<div class="warn">주의 · ${esc(f.label)} (근거 ${f.n})</div>`).join("")}</div>` : ""}
@@ -1396,6 +1459,86 @@ function golfBody() {
       <p><b>식사 추천</b> — 밥슐랭 점수에서 거리만큼 뺀 값으로 고릅니다. 스크린은 걸어서 12분 안, 골프장은 근처 5km 안이거나 돌아오는 길에서 3km 안쪽.</p>
       <p>요금은 ${esc(G.month)} 업체 게시가(18홀 1인)이고 요일·시간대·회원가에 따라 다릅니다. 예약 사이트 실시간 요금은 가져오지 않습니다.</p></details>`;
 }
+
+/* ── 골프 메인 화면(투화면) ───────────────────────────── */
+const GV = { kind: "screen", sel: 0, sort: "rank", open: true };
+const VIEWS = [["eat", "밥슐랭", "점심 · 회식"], ["golf", "골프", "스크린 · 라운딩"]];
+function renderViews() {
+  $("#views").innerHTML = VIEWS.map(([id, b, s]) => `<button class="vbtn" data-view="${id}" aria-pressed="${(S.view || "eat") === id}"><b>${b}</b><small>${s}</small></button>`).join("");
+  $("header.top .hero h1").innerHTML = S.view === "golf" ? '<span class="l">스크린 · 라운딩</span> <span class="b">골프</span>' : '<span class="l">점심 · 회식</span> <span class="b">가이드</span>';
+}
+function setView(v) {
+  if (v === "golf" && !S.data.golf) { toast("골프 정보가 아직 없습니다."); v = "eat"; }
+  S.view = v; store.set("view", v);
+  $("#app").classList.toggle("golfmode", v === "golf");
+  renderViews(); if (v === "golf") drawGolfView();
+}
+const gvWide = () => matchMedia("(min-width:860px)").matches;
+function gvItems() {
+  const G = S.data.golf; if (!G) return [];
+  if (GV.kind === "cc") return G.ccs || [];
+  if (GV.kind === "range") return G.ranges || [];
+  const l = [...(G.screens || [])];
+  if (GV.sort === "party") l.sort((a, b) => (b.score.party ?? 0) - (a.score.party ?? 0));
+  else if (GV.sort === "near") l.sort((a, b) => a.walk_min - b.walk_min);
+  return l;
+}
+const gradeLetter = sc => sc?.grade == null ? "등급 보류" : GOLF_G[sc.grade] + "등급";
+function whyTable(sc) {
+  if (!sc?.why) return `<div class="note">항목별 근거는 다음 갱신 때 표시됩니다.</div>`;
+  return `<div class="why">${sc.why.map(c => `<div class="wcat"><div class="wh"><b>${esc(c.name)}</b><span class="bar"><i style="width:${Math.round(c.pt / c.max * 100)}%"></i></span><span class="n">${c.pt}<small>/${c.max}</small></span></div>
+    ${c.items.map(it => `<div class="wi"><span>${esc(it.label)}<small>${esc(it.ev)}</small></span><span class="n">${it.pt}<small>/${it.max}</small></span></div>`).join("")}</div>`).join("")}
+    <div class="wsum">합계 <b>${sc.total}점</b> · ${gradeLetter(sc)}<small>${esc(sc.rule || "")}</small></div></div>`;
+}
+function gvEats(list, label, sub) {
+  if (!list?.length) return "";
+  return `<div class="gvsec">${label}<small>${sub}</small></div>${list.map(e => {
+    const r = S.data.restaurants.find(x => x.id === e.id); if (!r) return "";
+    const how = e.walk_min != null ? `도보 ${e.walk_min}분` : e.from_cc_km <= 5 ? `골프장 ${e.from_cc_km}km` : `돌아오는 길 · 우회 ${e.detour_km}km`;
+    return `<button class="geat" data-open="${esc(e.id)}"><b>${esc(e.name)}</b> ${gradeName(r) ? `<i class="g${r.score.grade}">${GOLF_G[r.score.grade]}</i>` : ""} <span>밥슐랭 ${r.score.total}점</span><span style="display:block;font-size:12px;color:var(--mute)">${esc(e.cat)} · ${how}${e.solo ? " · 1인 " + won(e.solo) : ""}</span></button>`;
+  }).join("")}`;
+}
+function gvBoss(list) {
+  const G = S.data.golf;
+  if (!list?.length) return "";
+  return `<div class="gvsec">${esc(G.after_round_label || "라운딩 후 추천")}<small>${esc(G.after_round_rule || "")}</small></div>${list.map((b, i) => {
+    const r = S.data.restaurants.find(x => x.id === b.id);
+    return `<button class="boss" data-open="${esc(b.id)}"><span class="bq">${i === 0 ? "여기는 어떨까요?" : "이곳도 좋습니다"}</span><span class="bt"><b>${esc(b.name)}</b>${r && gradeName(r) ? `<i class="g${r.score.grade}">${GOLF_G[r.score.grade]}</i>` : ""}<span class="bs">${b.total}점</span></span>
+      <span class="bd">${esc(b.tag)}${b.dish ? ` · 추천 메뉴 <b>${esc(b.dish.name)}</b>${b.dish.price ? " " + won(b.dish.price) : ""}${b.dish.serves > 1 ? ` (${b.dish.serves}인분)` : ""}` : ""}</span>
+      <span class="bw">${b.why.map(w => `${esc(w.name)} ${w.pt}`).join(" + ")} = ${b.total} · ${esc(b.cat)} · ${b.from_cc_km <= 8 ? `골프장 ${b.from_cc_km}km` : `미사역 가는 길 · 우회 ${b.detour_km}km`} · ${esc(parkLabel(b.parking))}</span></button>`;
+  }).join("")}`;
+}
+function gvDetail(g) {
+  const G = S.data.golf, k = GV.kind, sc = g.score;
+  const facts = k === "cc"
+    ? [g.area, g.holes ? g.holes + "홀" : "", g.type, `미사역에서 차 약 ${g.drive_min}분(추정)`]
+    : k === "range" ? [g.bays ? g.bays + "타석" : "", g.hours, `미사역 도보 ${g.walk_min}분`]
+    : [g.brand, g.system, g.rooms ? `룸 ${g.rooms}개` : "", g.parking_n ? `주차 ${g.parking_n}대` : "", g.hours, `미사역 도보 ${g.walk_min}분`];
+  const price = k === "cc" ? `<b style="color:var(--mute);font-weight:300">그린피</b><small>공식 요금표 확인</small>` : gPrice(g.price, G.month);
+  const party = sc?.party_why ? `<div class="gvsec">2차·단체 점수 ${sc.party}점<small>회식 뒤 2차로 갈 때</small></div><div style="font-size:13px">${sc.party_why.map(p => `${esc(p.label)} ${p.pt}<small style="color:var(--mute)">/${p.max}</small>`).join(" + ")} = <b>${sc.party}</b></div>` : "";
+  return `<div class="gvh">${k === "range" ? '<span class="gchip nx">연습</span>' : gchip(sc)}<div><h3>${esc(g.name)}</h3><span class="sm">${facts.filter(Boolean).map(esc).join(" · ")}</span>${sc?.rating ? `<span class="sm">평점 ${sc.rating.score} · 후기 ${sc.rating.n.toLocaleString("ko-KR")}건 (김캐디)</span>` : ""}</div><div class="pr">${price}</div></div>
+    ${gMaps(g)}
+    ${k === "range" ? "" : `<div class="gvsec">왜 ${sc?.total ?? "-"}점인가<small>항목 점수는 모두 정수 · 합계와 일치</small></div>${whyTable(sc)}`}
+    ${party}
+    ${k === "cc" ? gvBoss(g.boss) + gvEats(g.eats, "가는 길 · 오는 길 맛집", "밥슐랭 점수 − 거리") : gvEats(g.eats, k === "range" ? "연습 뒤 식사" : "치고 나서 식사", "도보 12분 안 · 밥슐랭 점수 − 도보")}`;
+}
+function drawGolfView() {
+  const G = S.data.golf, root = $("#golfView");
+  if (!G) { root.innerHTML = `<div class="note">골프 정보가 아직 없습니다.</div>`; return; }
+  const items = gvItems(), wide = gvWide();
+  if (GV.sel >= items.length) GV.sel = 0;
+  const line = g => GV.kind === "cc" ? [`차 약 ${g.drive_min}분`, g.type, g.holes ? g.holes + "홀" : ""]
+    : GV.kind === "range" ? [g.bays ? g.bays + "타석" : "", `도보 ${g.walk_min}분`]
+    : [`도보 ${g.walk_min}분`, g.price ? won(g.price.amount) : "요금 확인", g.score?.rating ? `평점 ${g.score.rating.score}` : "평점 없음", GV.sort === "party" ? `2차 ${g.score.party}점` : ""];
+  const open = i => i === GV.sel && (wide || GV.open);
+  const list = items.map((g, i) => `<button class="gvi" data-gv="${i}" aria-pressed="${open(i)}">${GV.kind === "range" ? '<span class="gchip nx">연습</span>' : gchip(g.score)}<span><b>${GV.kind !== "range" && GV.sort === "rank" ? g.rank + ". " : ""}${esc(g.name)}</b><small>${line(g).filter(Boolean).map(esc).join(" · ")}</small></span><span class="ar"></span></button>`
+    + (!wide && open(i) ? `<div class="gvd inl">${gvDetail(g)}</div>` : "")).join("");
+  const seg = [["screen", "스크린골프", G.screens.length], ["cc", "골프장", (G.ccs || []).length], ["range", "연습장", (G.ranges || []).length]].filter(x => x[2]);
+  root.innerHTML = `<div class="gvbar"><div class="gvseg">${seg.map(([k, l, n]) => `<button data-gk="${k}" aria-pressed="${GV.kind === k}">${l} ${n}</button>`).join("")}</div>
+      ${GV.kind === "screen" ? `<div class="gvsort">${[["rank", "종합순"], ["party", "2차·단체순"], ["near", "가까운 순"]].map(([k, l]) => `<button data-gsort="${k}" aria-pressed="${GV.sort === k}">${l}</button>`).join("")}</div>` : ""}</div>
+    <div class="gsplit"><div class="gvl">${list}</div>${wide && items[GV.sel] ? `<div class="gvdp"><div class="gvd">${gvDetail(items[GV.sel])}</div></div>` : ""}</div>
+    <div class="gvnote">점수는 공개된 사실(기종·시설·영업시간·요금·평점·거리)만 넣어 계산합니다. 확인 못 한 시설은 절반, 공식 정보로 없다고 확인된 시설은 0점. 평점은 후기가 적을수록 평균(9.3) 쪽으로 당겨 셉니다. 요금은 ${esc(G.month)} 업체 게시가(18홀 1인)이고 실시간 요금은 가져오지 않습니다.</div>`;
+}
 function drawHub() {
   const tab = H.tab;
   let body = "";
@@ -1577,6 +1720,20 @@ $("#hub").addEventListener("click", async e => {
   if (h === "copyplan" || h === "copyvote") toast((await copyText(h === "copyplan" ? planText() : voteText())) ? "복사했습니다. 단톡방에 붙여넣으세요." : "복사하지 못했습니다.");
 });
 $("#changesBar").addEventListener("click", openChanges);
+$("#views").addEventListener("click", e => { const b = e.target.closest("[data-view]"); if (b) { setView(b.dataset.view); window.scrollTo({ top: 0 }); } });
+$("#golfView").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.open) { openDetail(t.dataset.open); return; }
+  if (t.dataset.gk) { GV.kind = t.dataset.gk; GV.sel = 0; GV.open = true; drawGolfView(); return; }
+  if (t.dataset.gsort) { GV.sort = t.dataset.gsort; GV.sel = 0; drawGolfView(); return; }
+  if (t.dataset.gv != null) {
+    const i = +t.dataset.gv;
+    if (!gvWide() && i === GV.sel) GV.open = !GV.open; else { GV.sel = i; GV.open = true; }
+    drawGolfView();
+    if (!gvWide()) { const el = $("#golfView").querySelector(`[data-gv="${i}"]`); el && el.scrollIntoView({ block: "start", behavior: "smooth" }); }
+  }
+});
+matchMedia("(min-width:860px)").addEventListener("change", () => { if (S.view === "golf") drawGolfView(); });
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (!b) return; S.mode = b.dataset.mode; renderTabs(); renderFilters(); renderPartyBar(); render(); });
 $("#partyBar").addEventListener("input", e => {
   if (e.target.id !== "pnIn") return;
@@ -1645,6 +1802,8 @@ function introHtml() {
     <div class="eng g"><div class="no">ENGINE 02</div><h3><span class="l">골프</span> 플레이어 니즈 엔진</h3>
       <p>이용자 관점의 요구 사항을 지표화했습니다. 기종 세대, 무빙플레이트, 바닥스크린, 좌타석, 단체실, 심야 운영을 평가합니다. 공개 평점은 표본 수로 보정하고, 이후 식사 동선까지 연계합니다.</p>
       ${bar([["장비", 25], ["평판", 25], ["접근", 20], ["가격", 15], ["2차", 15]])}</div>
+    <div class="eng"><div class="no">CYCLE</div><h3><span class="l">월간</span> 재분석·갱신</h3>
+      <p>매월 1회 음식점 인허가 현황과 공개 정보를 다시 수집해 전 항목을 재산정합니다. 신규 개업·폐업 의심·등급 변동은 '이달의 변화'로 별도 공개하며, 라운딩 후 식사 추천도 같은 주기로 다시 선정합니다. 모든 항목 점수는 정수로 산출해 카드마다 근거와 함께 공개합니다.</p></div>
     <p class="ext"><b>외부 전문 평가를 교차 반영합니다.</b> 블루리본 서베이, 모범음식점, 위생등급, 착한가격업소, 백년가게, 방송 소개 이력을 가점 근거로 활용합니다. 골프 시설은 제조사 공식 매장 사양과 공개 평점을 대조합니다.</p>
     <div class="smartp"><div class="t">평가 원칙 <b>스마트</b></div>
       <p><i>스</i>스로 고를 수 있도록 근거를 공개합니다.</p>

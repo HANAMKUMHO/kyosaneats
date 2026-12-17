@@ -68,7 +68,7 @@ def assessment(c: dict, web: list[dict]) -> dict:
 
 ROAD_NO = re.compile(r"([가-힣0-9]+(?:로|길))\s*(\d+(?:-\d+)?)")
 # 조사 좌표의 정밀도별 짝짓기 허용 거리 (동 중심점·도로 위 임의 지점은 오차가 크다)
-RADIUS_BY_SRC = {"daangn": 1500, "osm-poi": 1500, "osm-addr": 1500, "osm-road": 3000, "dong": 4000}
+RADIUS_BY_SRC = {"daangn": 1500, "osm-poi": 1500, "osm-addr": 1500, "osm-road": 3000, "addr-near": 3000, "dong": 4000}
 
 
 def _road_no(addr: str) -> str | None:

@@ -177,3 +177,48 @@ class PublicRestaurants:
                     out.append(s)
         log.info("공공데이터 영업 중 일반음식점: %d곳 (좌표 있는 곳)", len(out))
         return out
+
+
+# ════════════════════════════════════════════════════════════
+#  행정안전부_생활_골프장 조회서비스 (골프장 인허가 · 좌표) — 같은 인증키, 활용신청 자동승인
+#  https://apis.data.go.kr/1741000/golf_courses/info
+# ════════════════════════════════════════════════════════════
+GOLF_URL = "https://apis.data.go.kr/1741000/golf_courses/info"
+
+
+def _golf_extra(item: dict) -> dict:
+    """항목 이름이 확정되지 않은 값(홀 수·회원제 구분)을 값 모양으로 찾는다."""
+    holes, typ = None, None
+    for k, v in item.items():
+        ku, sv = str(k).upper(), str(v or "")
+        if holes is None and ("HOLE" in ku or "홀" in str(k)):
+            m = re.search(r"\d+", sv)
+            if m and 9 <= int(m.group()) <= 99:
+                holes = int(m.group())
+        if typ is None:
+            for w in ("대중제", "회원제", "비회원제"):
+                if w in sv:
+                    typ = "대중제" if w == "비회원제" else w
+    return {"holes": holes, "type": typ}
+
+
+def public_golf_courses(service_key: str, http: Http, pages: int = 15) -> list[dict]:
+    """전국 영업 중 골프장 → [{name, road, lot, lat, lng, holes, type}]. 실패하면 빈 목록."""
+    key = urllib.parse.unquote(str(service_key))
+    out, page = [], 1
+    while page <= pages:
+        params = {"serviceKey": key, "pageNo": page, "numOfRows": 100, "returnType": "json", "cond[SALS_STTS_CD::EQ]": "01"}
+        r = http.get_json(GOLF_URL, "public_golf", params=params, timeout=180)
+        items = _find_items(r)
+        if not items:
+            if page == 1:
+                log.warning("골프장 인허가 응답에 목록이 없습니다(활용신청 확인): %s", str(r)[:200])
+            break
+        for it in items:
+            s = standardize(it)
+            if s:
+                out.append({**{k: s[k] for k in ("name", "road", "lot", "lat", "lng")}, **_golf_extra(it)})
+        if len(items) < 100:
+            break
+        page += 1
+    return out

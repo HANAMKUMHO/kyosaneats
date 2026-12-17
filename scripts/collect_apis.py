@@ -104,7 +104,7 @@ def from_curated(c: dict, anchor: tuple[float, float], cfg: dict) -> dict | None
     if p:
         p["id"] = c["id"]
         p["dong"] = p["dong"] or next((t for t in c["address"].split() if t.endswith("동")), "")
-        if (c.get("geo") or {}).get("src") in ("dong", "osm-road"):
+        if (c.get("geo") or {}).get("src") in ("dong", "osm-road", "addr-near"):
             p["geo"]["approx"] = True      # 동 중심점·도로 위 대략 위치 → 화면에 '위치 대략' 표시
     return p
 
@@ -135,20 +135,19 @@ def mention_count(corpus_compact: str, name: str) -> int:
     return corpus_compact.count(n)
 
 
-def select(places: dict[str, dict], prev_ids: set[str], ov: dict, cfg: dict) -> list[str]:
-    sel = cfg["selection"]
+def select(places: dict[str, dict], prev_ids: set[str], ov: dict, cfg: dict) -> tuple[list[str], list[str]]:
+    """(이번 달 반드시 다시 보는 식당, 새로 발굴할 후보 — 우선순위순)
+    한 번 채점한 식당은 계속 유지하고, 매달 새 후보를 정해진 수만큼 추가해 목록을 늘려 간다."""
     ids = [pid for pid in places
            if places[pid]["src_id"] not in ov["exclude_ids"]
            and not any(x and x in places[pid]["name"] for x in ov["exclude_names"])]
     chosen = [pid for pid in ids if places[pid]["src_id"] in ov["include_ids"]]
     chosen += [pid for pid in ids if pid in prev_ids and pid not in chosen]
-    z1 = sorted([p for p in ids if places[p]["access"]["zone"] == 1 and p not in chosen],
-                key=lambda p: places[p]["access"]["dist_m"])
-    chosen += z1[: sel["max_zone1"]]
-    rest = [p for p in ids if places[p]["access"]["zone"] in (2, 3) and p not in chosen and places[p]["mentions"] > 0]
-    rest.sort(key=lambda p: (-places[p]["mentions"], places[p]["access"]["dist_m"]))
-    chosen += rest[: max(0, sel["max_restaurants"] - len(chosen))]
-    return chosen
+    fresh = [p for p in ids if p not in chosen and places[p]["access"]["zone"] in (1, 2, 3)]
+    # 웹에서 이름이 자주 보인 집(발굴 검색) → 가까운 권역 → 가까운 거리 순
+    fresh.sort(key=lambda p: (0 if places[p]["mentions"] > 0 else 1, -places[p]["mentions"],
+                              places[p]["access"]["zone"], places[p]["access"]["dist_m"]))
+    return chosen, fresh
 
 
 def main() -> None:
@@ -227,18 +226,75 @@ def main() -> None:
         for p in places.values():
             p["mentions"] = mention_count(compact, p["name"])
         del corpus, compact                                        # 본문 즉시 폐기
-    chosen = list(places) if args.curated else [c for c in places if "curated" in places[c]] if args.public_only else select(places, prev_ids, ov, cfg)
+    near = []
+    if args.public_only:
+        cur_names = {core_name(c["name"]) for c in curated} | {core_name(p.get("reg_name") or "") for p in places.values() if "curated" in p}
+        # 키가 공공데이터뿐이어도 현장 반경(license_all_within_m) 안은 인허가 목록 전체를 싣는다 → 근거가 없으니 '미개척 로컬'(별점 없음)로 표시
+        lim_m = int(cfg["selection"].get("license_all_within_m") or 0)
+        near = sorted([pid for pid in places if "curated" not in places[pid]
+                       and (places[pid]["access"]["dist_m"] <= lim_m if lim_m else places[pid]["access"]["zone"] == 1)
+                       and places[pid]["src_id"] not in ov["exclude_ids"]
+                       and not any(x and x in places[pid]["name"] for x in ov["exclude_names"])
+                       and core_name(places[pid]["name"]) not in cur_names],
+                      key=lambda pid: places[pid]["access"]["dist_m"])[: int(cfg["selection"].get("license_all_max") or cfg["selection"]["max_zone1"])]
+        log.info("현장 인근 인허가 식당 %d곳 추가 (미개척 로컬로 표시)", len(near))
+    # 직접 조사로 이미 별점 근거(광고 제외 N건)가 있고 조사한 지 keep 개월이 안 지난 집은 다시 검색·AI 채점하지 않음
+    keep_m = int(cfg["selection"].get("curated_keep_months") or 0)
+    need_ev = int(cfg["weights"]["min_evidence_for_grade"])
+    def keep_curated(p: dict) -> bool:
+        if not keep_m or "curated" not in p:
+            return False
+        if len([w for w in p.get("curated_web") or [] if not w.get("ad")]) < need_ev:
+            return False
+        m_ = re.match(r"(\d{4})[-.](\d{1,2})", str(p["curated"].get("checked") or ""))
+        n_ = re.match(r"(\d{4})[-.](\d{1,2})", str(month))
+        if not (m_ and n_):
+            return False
+        age = (int(n_[1]) * 12 + int(n_[2])) - (int(m_[1]) * 12 + int(m_[2]))
+        return age < keep_m
+
+    fresh: list[str] = []
+    if args.curated:
+        chosen = list(places)
+    elif args.public_only:
+        chosen = [c for c in places if "curated" in places[c]] + near
+    else:
+        chosen, fresh = select(places, prev_ids, ov, cfg)
+        # 이미 평가한 집은 새 후보에서 제외 — 직접 조사 식당과 상호가 같은 인허가 행(주소가 달라 짝을 못 지은 경우 포함)도 중복으로 보고 뺀다
+        done_names = {core_name(c["name"]) for c in curated} | {core_name(places[c]["name"]) for c in chosen} \
+            | {core_name(places[c].get("reg_name") or "") for c in chosen}
+        done_names.discard("")
+        before = len(fresh)
+        fresh = [c for c in fresh if core_name(places[c]["name"]) not in done_names]
+        if before - len(fresh):
+            log.info("이미 평가된 식당과 이름이 같은 후보 %d곳 제외", before - len(fresh))
     chosen = [c for c in places if "curated" in places[c] and c not in chosen] + chosen   # 조사 식당은 항상 포함
+    n_new = 0
+    if fresh:
+        # 새 후보 수 = 설정값과 Tavily 남은 예산(식당당 평균 2크레딧 가정) 중 작은 쪽 → 기존 식당 근거가 예산 부족으로 끊기지 않게
+        budget = int(cfg["tavily"]["monthly_credit_budget"]) - len(cfg["selection"].get("discovery_queries") or [])
+        existing = len([c for c in chosen if args.mock or not keep_curated(places[c])])
+        first_ai = not (state.get("llm_cache") or {})          # AI 채점 기록이 없음 = 첫 실행
+        want = int(cfg["selection"].get("new_first_run" if first_ai else "new_per_month") or cfg["selection"].get("new_per_month") or 0)
+        n_new = min(len(fresh), max(0, min(want, (budget - 2 * existing) // 2)))
+        chosen += fresh[:n_new]
+        log.info("새로 발굴해 채점할 후보 %d곳 (%s 목표 %d곳, 후보 %d곳 중, 이번 달 검색 예산 기준)",
+                 n_new, "첫 실행" if first_ai else "월간", want, len(fresh))
     if args.limit:
         chosen = chosen[: args.limit]
     log.info("채점 대상: %d곳 (전월 유지 %d)", len(chosen), len([c for c in chosen if c in prev_ids]))
 
     # ── 3. 대상별 근거 수집 ─────────────────────────────────
+    kept = 0
     out = []
     for n, pid in enumerate(chosen, 1):
         p = places[pid]
         tokens = locality + ([p["dong"]] if p["dong"] else [])
-        p["web"] = mock_data.evidence(p["src_id"], month) if args.mock else (tav.evidence(p["name"], tokens) if tav else [])
+        if not args.mock and keep_curated(p):
+            p["web"] = []                                        # 조사 평가를 그대로 사용 (Tavily·AI 생략)
+            kept += 1
+        else:
+            p["web"] = mock_data.evidence(p["src_id"], month) if args.mock else (tav.evidence(p["name"], tokens) if tav else [])
         p.setdefault("mentions", 0)
         p["popularity"] = {"mentions": p.pop("mentions", 0)}
         p["license"] = "영업"                                     # 공공데이터 영업 중 목록에서 왔으므로
@@ -248,6 +304,8 @@ def main() -> None:
         out.append(p)
         if n % 25 == 0:
             log.info("  근거 수집 %d/%d", n, len(chosen))
+    if kept:
+        log.info("직접 조사 평가 유지 %d곳 (검색·AI 채점 생략, 조사 후 %d개월 지나면 다시 채점)", kept, keep_m)
 
     staff = fetch_staff(os.environ.get("GAS_URL", ""), os.environ.get("GAS_EXPORT_TOKEN", ""), http,
                         bool(cfg["sources"].get("staff_sheet")) and not args.mock)

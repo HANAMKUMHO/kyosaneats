@@ -104,7 +104,11 @@ class Claude:
         if not items:
             return {}
         out: dict[str, dict | None] = {}
-        if self.cfg.get("use_batch_api") and len(items) > 1:
+        mode = self.cfg.get("use_batch_api")
+        # after_first: 이 모델로 처음 채점하는 달(캐시 0건)은 즉시 결과를 받는 일반 호출, 이후 달부터 Batch(반값)
+        use_batch = mode is True or (mode == "after_first" and not getattr(self, "first_ai", False))
+        log.info("LLM 호출 방식: %s (%d곳)", "Batch" if use_batch and len(items) > 1 else "일반", len(items))
+        if use_batch and len(items) > 1:
             try:
                 out = self.run_batch(items)
             except Exception as e:
@@ -303,6 +307,30 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
     grade_of = lambda t, ok_s=True: 3 if t >= 85 and ok_s else 2 if t >= 75 else 1 if t >= 65 else 0
     clamp = lambda v, lo, hi: max(lo, min(hi, v))
 
+
+    def int_split(vals: list, total: int) -> list:
+        """소수 점수들을 합이 total 이 되는 정수로 (큰 나머지 순으로 1점씩)"""
+        base = [int(v) for v in vals]
+        rest = total - sum(base)
+        order = sorted(range(len(vals)), key=lambda i: -(vals[i] - int(vals[i])))
+        if rest < 0:
+            order = sorted(range(len(vals)), key=lambda i: (vals[i] - int(vals[i])))
+        for i in order[:abs(rest)]:
+            base[i] += 1 if rest > 0 else -1
+        return base
+
+    def why_table(groups: list) -> tuple:
+        """groups = [(이름, 만점, [(항목, 점수(소수), 만점, 근거), ...]), ...] → 정수 합계·정수 근거표"""
+        cat_f = [sum(it[1] for it in items) for _, _, items in groups]
+        total = round(sum(cat_f))
+        cat_i = int_split(cat_f, total)
+        out = []
+        for (name, mx, items), ci in zip(groups, cat_i):
+            sub = int_split([it[1] for it in items], ci)
+            out.append({"name": name, "pt": ci, "max": mx,
+                        "items": [{"label": it[0], "pt": si, "max": it[2], "ev": it[3]} for it, si in zip(items, sub)]})
+        return total, out
+
     # 식당 후보: 채점된 곳만, 점수·좌표 있는 곳
     pool = [r for r in (items or []) if r.get("geo") and r["score"].get("grade") is not None and r["status"] != "unexplored"]
 
@@ -355,43 +383,150 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
         rt = x.get("rating") or {}
         sc, n = float(rt.get("score") or 0), int(rt.get("n") or 0)
         f, full, no = set(x.get("feats") or []), bool(x.get("feats_full")), set(x.get("feats_no") or [])
-        if late_open(str(x.get("hours") or "")):
+        hours = str(x.get("hours") or "")
+        if late_open(hours):
             f.add("새벽")
         has = lambda k: 1.0 if k in f else 0.0 if (full or k in no) else 0.5
+        st = lambda k: "있음" if k in f else ("없음(공식 정보)" if k in no else "없음(시설 목록 전체 확인)") if (full or k in no) else "미확인 → 절반 인정"
         brand, system = str(x.get("brand") or ""), str(x.get("system") or "")
         gen = next((v for k, v in SYSTEM_PTS if k in system), None) if system else None
+        gen_ev = f"{system}" if gen is not None else ""
         if gen is None:
             gen = next((v for k, v in BRAND_PTS if k in brand), 5)
-        # 장비·플레이 25: 기종 10 · 무빙플레이트 6 · 바닥스크린 4 · 좌타석 2 · 퍼팅/샌드 연습 3
-        equip = round(gen + 6 * has("무빙") + 4 * has("바닥스크린") + 2 * has("왼손")
-                      + 3 * max(has("퍼팅연습"), has("샌드연습")), 1)
-        # 단체·2차 15: 단체실 7 · 새벽영업 4 · 빈손 이용(장비보관·의류대여) 2 · 룸 6개 이상 2
-        group = round(7 * has("단체실") + 4 * has("새벽") + 2 * max(has("장비보관"), has("의류대여"))
-                      + 2 * (1.0 if (x.get("rooms") or 0) >= 6 else 0.5 if not x.get("rooms") else 0.0), 1)
-        # 접근 20: 미사역 도보 14 · 주차 6
+            gen_ev = f"{brand or '브랜드 미상'} (기종 미공개 → 브랜드 기준)"
+        prac = max(has("퍼팅연습"), has("샌드연습"))
+        prac_ev = "있음" if prac == 1 else "없음" if prac == 0 else "미확인 → 절반 인정"
+        rooms = x.get("rooms") or 0
+        room_pt = 1.0 if rooms >= 6 else 0.5 if not rooms else 0.0
+        bare = max(has("장비보관"), has("의류대여"))
         walk_pt = clamp(14 - 0.7 * max(0, o["walk_min"] - 5), 2, 14)
-        access = round(walk_pt + 6 * has("주차"), 1)
-        # 가격 15: 1.4만원 만점 → 2.8만원 3점, 모름 7.5
         pr = o.get("price")
-        val = 7.5 if not pr else round(clamp(15 - (pr["amount"] - 14000) / 14000 * 12, 3, 15), 1)
-        # 평판 25: 후기 적으면 평균(9.3) 쪽으로 당겨서
+        val = 7.5 if not pr else clamp(15 - (pr["amount"] - 14000) / 14000 * 12, 3, 15)
         adj = (sc * n + 9.3 * 50) / (n + 50)
-        rep = round(clamp((adj - 9.0) / 0.9, 0, 1) * 25, 1)
-        t = round(equip + group + access + val + rep)
-        party = round(group / 15 * 40 + walk_pt / 14 * 30 + val / 15 * 15 + rep / 25 * 15)
+        rep = clamp((adj - 9.0) / 0.9, 0, 1) * 25
+        pk_n = x.get("parking_n")
+        groups = [
+            ("장비", 25, [("기종", gen, 10, gen_ev),
+                         ("무빙플레이트(경사 라이)", 6 * has("무빙"), 6, st("무빙")),
+                         ("바닥스크린(퍼팅 라인)", 4 * has("바닥스크린"), 4, st("바닥스크린")),
+                         ("좌타석", 2 * has("왼손"), 2, st("왼손")),
+                         ("퍼팅·샌드 연습", 3 * prac, 3, prac_ev)]),
+            ("단체·2차", 15, [("단체실", 7 * has("단체실"), 7, st("단체실")),
+                             ("새벽영업(01시 이후)", 4 * has("새벽"), 4, hours or "영업시간 미확인"),
+                             ("빈손 이용(장비보관·의류대여)", 2 * bare, 2, "있음" if bare == 1 else "없음" if bare == 0 else "미확인 → 절반 인정"),
+                             ("룸 6개 이상", 2 * room_pt, 2, f"룸 {rooms}개" if rooms else "룸 수 미확인 → 절반 인정")]),
+            ("접근", 20, [("미사역 도보", walk_pt, 14, f"도보 {o['walk_min']}분 (5분 안 만점, 1분마다 -0.7)"),
+                         ("주차", 6 * has("주차"), 6, (f"주차 {pk_n}대" if pk_n else st("주차")))]),
+            ("가격", 15, [("18홀 1인 요금", val, 15, (f"{pr['amount']:,}원 · {pr['src']} (1.4만원 만점 · 2.8만원 3점)" if pr else "요금 미공개 → 절반 인정"))]),
+            ("평판", 25, [("평점 × 후기 수 보정", rep, 25, (f"평점 {sc} · 후기 {n:,}건 → 보정 {adj:.1f} (9.0 이하 0점 · 9.9 이상 만점)" if n else "평점 정보 없음 → 0점, 등급 보류"))]),
+        ]
+        t, why = why_table(groups)
+        grp = sum(it[1] for it in groups[1][2])
+        p_f = [grp / 15 * 40, walk_pt / 14 * 30, val / 15 * 15, rep / 25 * 15]
+        party = round(sum(p_f))
+        party_i = int_split(p_f, party)
         known = sorted(f, key=lambda k: FEAT_ORDER.index(k) if k in FEAT_ORDER else 99)
-        return {"total": t, "grade": grade_of(t, n >= 300) if n else None,       # 평점 정보 없으면 평가 보류
-                "party": party, "parts": {"장비": equip, "단체·2차": group, "접근": access, "가격": val, "평판": rep},
+        g = grade_of(t, n >= 300) if n else None
+        rule = ("평점 정보가 없어 등급 보류" if not n else
+                f"S는 85점 이상이면서 후기 300건 이상 — 후기 {n:,}건이라 A까지" if t >= 85 and n < 300 else
+                "S 85점 이상(후기 300건 이상) · A 75 · B 65 · 그 아래 C")
+        return {"total": t, "grade": g, "party": party,
+                "party_why": [{"label": "단체·새벽", "pt": party_i[0], "max": 40}, {"label": "도보", "pt": party_i[1], "max": 30},
+                              {"label": "가격", "pt": party_i[2], "max": 15}, {"label": "평판", "pt": party_i[3], "max": 15}],
+                "parts": {w["name"]: w["pt"] for w in why}, "why": why, "rule": rule,
                 "rating": {"score": sc, "n": n} if n else None, "feats": known, "feats_full": full}
 
     def cc_score(o: dict, x: dict) -> dict:
-        acc = round(clamp(40 - 1.5 * max(0, o["drive_min"] - 15), 10, 40), 1)
-        use = {"대중제": 25, "반회원제": 20, "회원제": 8}.get(str(x.get("type") or ""), 12)
-        size = 15 if (x.get("holes") or 0) >= 18 else 8
+        typ = str(x.get("type") or "")
+        holes = x.get("holes") or 0
         eats = o.get("eats") or []
-        food = clamp(sum((6 if e["grade"] >= 2 else 3 if e["grade"] == 1 else 1) * (1 if e["from_cc_km"] <= 10 else 0.6) for e in eats), 0, 20)
-        t = round(acc + use + size + food)
-        return {"total": t, "grade": grade_of(t), "parts": {"접근": acc, "비회원 이용": use, "규모": size, "맛집 동선": food}}
+        GL = {3: "S", 2: "A", 1: "B", 0: "C"}
+        e_items = []
+        for e in eats:
+            v = (6 if e["grade"] >= 2 else 3 if e["grade"] == 1 else 1) * (1 if e["from_cc_km"] <= 10 else 0.6)
+            e_items.append([f"{e['name']} ({GL.get(e['grade'], '-')})", v, 6, f"골프장에서 {e['from_cc_km']}km · S·A 6 · B 3 · C 1" + (" · 10km 넘으면 60%" if e["from_cc_km"] > 10 else "")])
+        tot_e = sum(i[1] for i in e_items)
+        if tot_e > 20:
+            e_items = [[a, b * 20 / tot_e, c, d] for a, b, c, d in e_items]
+        groups = [
+            ("접근", 40, [("미사역에서 차로", clamp(40 - 1.5 * max(0, o["drive_min"] - 15), 10, 40), 40, f"약 {o['drive_min']}분 추정 (15분 안 만점, 1분마다 -1.5)")]),
+            ("비회원 이용", 25, [("운영 방식", {"대중제": 25, "반회원제": 20, "회원제": 8}.get(typ, 12), 25, f"{typ or '미확인'} (대중제 25 · 반회원제 20 · 회원제 8)")]),
+            ("규모", 15, [("홀 수", 15 if holes >= 18 else 8, 15, f"{holes}홀 (18홀 이상 만점)" if holes else "미확인")]),
+            ("맛집 동선", 20, [tuple(i) for i in e_items] or [("근처 맛집", 0, 20, "골프장 근처·돌아오는 길에 채점된 집 없음")]),
+        ]
+        t, why = why_table(groups)
+        return {"total": t, "grade": grade_of(t), "parts": {w["name"]: w["pt"] for w in why}, "why": why,
+                "rule": "S 85점 이상 · A 75 · B 65 · 그 아래 C · 그린피·코스 평판은 넣지 않음"}
+
+    # 라운딩 뒤 식사 — config/golf.yml after_round 기준(동선 추천 픽)
+    AR = g.get("after_round") or {}
+    AR_PREF = [(re.compile(str(p["kw"])), float(p["pt"]), str(p.get("why") or "")) for p in AR.get("prefer") or []]
+    AR_AVOID = re.compile(str(AR["avoid"])) if AR.get("avoid") else None
+    PARK_PT = {"전용무료": 10, "건물": 9, "전용유료": 8, "공영": 7, "노상": 4, "미확인": 5, "없음": 0}
+    LOC = AR.get("local") or {}
+    LOC_SIG = re.compile(str(LOC.get("signal_kw") or "노포|현지인|원조"))
+
+    def local_items(r: dict) -> list:
+        """여기서만 먹을 수 있는 집 — 상호의 'OO점'(체인 지점) 여부 + 후기 요약의 현지 근거"""
+        nm = r["name"].strip()
+        m = re.search(r"(\S*점)\s*$", nm)
+        if m and m.group(1).endswith("본점"):
+            st, pt = "본점(원조 매장)", float(LOC.get("flagship", 8))
+        elif m and not m.group(1).endswith("전문점"):
+            st, pt = f"체인 지점({m.group(1)})", float(LOC.get("branch", 0))
+        else:
+            st, pt = "단독 매장(지점 표기 없음)", float(LOC.get("single", 10))
+        f = r.get("facts") or {}
+        texts = (f.get("pros") or []) + (f.get("keywords") or []) + [t.get("text", "") if isinstance(t, dict) else str(t) for t in r.get("tips") or []]
+        sig = next((t for t in texts if LOC_SIG.search(t)), None)
+        return [("매장 형태", pt, int(LOC.get("single", 10)), st),
+                ("현지 근거", float(LOC.get("signal_pt", 5)) if sig else 0.0, int(LOC.get("signal_pt", 5)), f"후기 요약: {sig}" if sig else "노포·현지인 언급 없음")]
+
+    def boss_picks(geo: dict, n: int = int(AR.get("count") or 5)) -> list:
+        if not AR_PREF:
+            return []
+        base = km(geo, station)
+        out = []
+        for r in pool:
+            cat = " ".join(filter(None, [r["category"].get("main"), r["category"].get("sub")]))
+            blob = cat + " " + " ".join((r.get("facts") or {}).get("keywords") or [])     # 업종·대표 키워드로만 판정
+            if AR_AVOID and AR_AVOID.search(cat):
+                continue
+            hit = max(((pt, why, rx) for rx, pt, why in AR_PREF if rx.search(blob)), default=None,
+                      key=lambda h: (bool(h[2].search(cat)), h[0]))       # 업종으로 맞으면 우선
+            if not hit:
+                continue
+            near = km(geo, r["geo"])
+            d = near + km(r["geo"], station) - base
+            if not (near <= 8.0 or d <= 3.0):
+                continue
+            pt_menu, why_menu, rx = hit
+            mains = sorted([m for m in r.get("menu") or [] if m.get("kind") == "main" and m.get("price")
+                            and not re.search(r"냉면|국수|공기|라면|사리|추가|어린이", m["name"])],
+                           key=lambda m: ((m.get("serves") or 1) > 1, -m["price"]))
+            share = sorted([m for m in mains if (m.get("serves") or 1) >= 2], key=lambda m: (abs((m.get("serves") or 1) - 3), -m["price"]))
+            dish = (next((m for m in share if rx.search(m["name"])), None)          # 취향 맞는 나눠 먹는 메뉴
+                    or (share[0] if share else None)                                # 그 집 나눠 먹는 대표 메뉴
+                    or next((m for m in mains if rx.search(m["name"])), None))      # 1인 메뉴
+            team = (r.get("party") or {}).get("team") or {}
+            tp = (team.get("parts") or r["score"]["parts"])
+            taste = float((tp.get("taste") or {}).get("pt") or 0)
+            seat = float((tp.get("seat") or {}).get("pt", 10))
+            ptype = (r.get("parking") or {}).get("type") or "미확인"
+            route = clamp(15 - 1.5 * near - 2 * d, 0, 15)
+            groups = [("맛", 25, [("맛 점수", taste * 25 / 30, 25, f"밥슐랭 맛 {int(taste)}/30 → 25점 만점 환산")]),
+                      ("메뉴", 20, [("메뉴 취향", pt_menu, 20, why_menu + (f" · {dish['name']}" if dish else ""))]),
+                      ("여기서만", 15, local_items(r)),
+                      ("자리", 15, [("좌석·룸", seat * 15 / 20, 15, f"팀 회식 좌석 {int(seat)}/20 → 15점 만점 환산")]),
+                      ("주차", 10, [("주차", PARK_PT.get(ptype, 5), 10, ptype)]),
+                      ("동선", 15, [("골프장→미사역 길", route, 15, f"골프장 {near:.1f}km · 우회 {max(0, d):.1f}km")])]
+            t, why = why_table(groups)
+            out.append({"id": r["id"], "name": r["name"], "cat": r["category"].get("sub") or r["category"]["main"],
+                        "grade": r["score"]["grade"], "total": t, "why": why, "tag": why_menu,
+                        "dish": {"name": dish["name"], "price": dish.get("price"), "serves": dish.get("serves") or 1} if dish else None,
+                        "from_cc_km": round(near, 1), "detour_km": round(max(0, d), 1), "parking": ptype})
+        out.sort(key=lambda e: -e["total"])
+        return out[:n]
 
     def place(x: dict, kind: str) -> dict | None:
         geo = x.get("geo") or {}
@@ -405,9 +540,11 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
             if x.get(k) is not None:
                 o[k] = x[k]
         if kind == "cc":
-            o["drive_min"] = round(d * 1.4 / 40 * 60)   # 도로 1.4배 · 평균 40km/h 추정
+            road = d * 1.3                              # 도로 거리 ≈ 직선 1.3배
+            o["drive_min"] = round(min(road, 10) / 35 * 60 + max(0.0, road - 10) / 70 * 60)   # 시내 10km 35km/h · 그 뒤 고속도로 70km/h 추정
             o["eats"] = eats_route(geo)
             o["score"] = cc_score(o, x)
+            o["boss"] = boss_picks(geo)
         else:
             o["walk_min"] = round(d * 1000 * rf / speed)
             o["price"] = price(x.get("price"))
@@ -419,7 +556,30 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
     rank = lambda o: (o["score"]["grade"] is None, -o["score"]["total"], o.get("walk_min", 0))
     scr = sorted(filter(None, (place(x, "screen") for x in g.get("screens") or [])), key=rank)
     rng = sorted(filter(None, (place(x, "range") for x in g.get("ranges") or [])), key=lambda o: o["walk_min"])
-    ccs = sorted(filter(None, (place(x, "cc") for x in g.get("ccs") or [])), key=rank)
+    # 공공데이터 골프장 인허가로 반경 안 골프장 자동 추가 (DATA_GO_KR_KEY 있을 때, 실패해도 설정 목록은 유지)
+    cc_src = list(g.get("ccs") or [])
+    auto = g.get("auto_cc") or {}
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if auto.get("radius_km") and key:
+        try:
+            from sources.public_data import public_golf_courses
+            norm = lambda n: re.sub(r"\s|\(.*?\)|컨트리클럽|골프클럽|골프장|CC|GC|C\.C|G\.C|씨씨|㈜|\(주\)|주식회사", "", str(n)).lower()
+            have = {norm(x["name"]) for x in cc_src}
+            skip = re.compile(str(auto.get("exclude") or "파크골프|연습|퍼블릭9|스크린"))
+            added = 0
+            for c in public_golf_courses(key, Http(min_interval=0.2)):
+                d = km(station, {"lat": c["lat"], "lng": c["lng"]})
+                n = norm(c["name"])
+                if d > float(auto["radius_km"]) or not n or skip.search(c["name"]) or any(n in h or h in n for h in have):
+                    continue
+                have.add(n); added += 1
+                area = " ".join((c["road"] or c["lot"]).split()[1:3])
+                cc_src.append({"name": c["name"], "area": area, "geo": {"lat": c["lat"], "lng": c["lng"], "src": "공공데이터 골프장 인허가"},
+                               "holes": c.get("holes"), "type": c.get("type"), "auto": True})
+            log.info("골프장 인허가 자동 추가 %d곳 (반경 %skm)", added, auto["radius_km"])
+        except Exception as e:                                    # noqa: BLE001 — 골프는 부가 기능, 실패해도 갱신은 계속
+            log.warning("골프장 인허가 조회 실패 — 설정 목록만 사용: %s", e)
+    ccs = sorted(filter(None, (place(x, "cc") for x in cc_src)), key=rank)
     for i, o in enumerate(scr):
         o["rank"] = i + 1
     for i, o in enumerate(ccs):
@@ -428,7 +588,9 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
         return None
     return {"month": str(g.get("month") or ""), "price_note": g.get("price_note") or "",
             "station": {"label": hs.get("label") or "미사역", **station},
-            "screens": scr, "ranges": rng, "ccs": ccs}
+            "screens": scr, "ranges": rng, "ccs": ccs,
+            "after_round_label": str(AR.get("label") or "라운딩 후 추천"),
+            "after_round_rule": "맛 25 · 메뉴 20 · 여기서만 15 · 자리 15 · 주차 10 · 동선 15"}
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -475,7 +637,9 @@ def main() -> None:
             if _cid(p["id"]) in need:
                 results[_cid(p["id"])] = mock_data.assessment(p["src_id"], p.get("web") or [])
     elif need:
-        results = Claude(os.environ.get("ANTHROPIC_API_KEY", ""), http, cfg, system).run(need)
+        llm = Claude(os.environ.get("ANTHROPIC_API_KEY", ""), http, cfg, system)
+        llm.first_ai = not any(h in cache for h, _ in packets.values())   # 현재 모델·프롬프트로 채점된 결과가 하나도 없음 = 첫 실행
+        results = llm.run(need)
     else:
         results = {}
     failed = 0
@@ -583,7 +747,13 @@ def main() -> None:
 
     # 후기 부족(미개척)은 화면에서 뺀다 — state 에는 남아 있어 후기가 쌓이면 다음 달 자동 노출
     n_unexplored = sum(1 for x in items if x["status"] == "unexplored")
-    if (cfg.get("display") or {}).get("hide_unexplored"):
+    hide = (cfg.get("display") or {}).get("hide_unexplored")
+    near_m = int((cfg.get("selection") or {}).get("license_all_within_m") or 0)
+    curated_ids = {p["id"] for p in col["places"] if p.get("curated")}   # 직접 조사한 집은 근거가 적어도 남김(별점 없음)
+    if hide == "except_near":         # 현장 반경 안은 근거가 없어도 남김 → 전수 목록, 별점 없음
+        items = [x for x in items if x["status"] != "unexplored" or x["id"] in curated_ids
+                 or (x["access"]["dist_m"] <= near_m if near_m else x["access"]["zone"] == 1)]
+    elif hide:
         items = [x for x in items if x["status"] != "unexplored"]
         keep = {x["id"] for x in items}
         for k in ("new", "up", "down"):
