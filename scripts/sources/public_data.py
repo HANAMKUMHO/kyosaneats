@@ -145,7 +145,7 @@ class PublicRestaurants:
                       "cond[OPN_ATMY_GRP_CD::EQ]": region_code}
             if self.pd.get("only_open", True):
                 params["cond[SALS_STTS_CD::EQ]"] = "01"
-            r = self.http.get_json(URL, "public_data", params=params, timeout=180)
+            r = self.http.get_json(URL, "public_data", params=params, timeout=(20, 180))   # 연결 20초·응답 180초
             items = _find_items(r)
             if total is None:
                 total = _find_total(r)
