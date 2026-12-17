@@ -10,6 +10,7 @@ data/raw/ 는 실행 서버 임시 폴더. 저장소에 올리지 않고 워크�
 from __future__ import annotations
 
 import argparse
+import time
 import csv
 import os
 import re
@@ -150,15 +151,69 @@ def select(places: dict[str, dict], prev_ids: set[str], ov: dict, cfg: dict) -> 
     return chosen, fresh
 
 
+def web_search_on(cfg: dict) -> bool:
+    """Tavily 없이 Claude 웹 검색 도구로 근거를 직접 찾는 방식인지."""
+    llm = cfg.get("llm") or {}
+    return llm.get("enabled", True) is not False and bool((llm.get("web_search") or {}).get("enabled"))
+
+
+def web_search_tool(cfg: dict) -> dict:
+    from screen_with_llm import ws_tool
+    return ws_tool(cfg["llm"])
+
+
+def preflight_llm(cfg: dict, http: Http) -> None:
+    """Claude API에 짧은 요청 1건을 보내 키·모델·요청 형식을 확인. 실패하면 Tavily를 쓰기 전에 중단한다."""
+    key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not key or cfg["llm"].get("enabled", True) is False:
+        return
+    from screen_with_llm import API, Claude
+    c = Claude(key, http, cfg, "연결 점검입니다. 검색하지 말고 도구도 쓰지 말고 '확인'이라고만 답하세요.")
+    body = c.params("연결 점검")
+    if web_search_on(cfg):                   # 웹 검색 도구가 조직 설정에서 꺼져 있으면 여기서 400으로 걸러짐 (검색은 하지 않음)
+        body["tools"] = [web_search_tool(cfg)] + body["tools"]
+    body["max_tokens"] = 300
+    try:
+        http.post_json(f"{API}/messages", "anthropic", headers=c.h, json=body, timeout=120)
+        log.info("Claude API 사전 점검 통과 (%s)", cfg["llm"]["model"])
+    except Exception as e:
+        raise SystemExit(f"Claude API 사전 점검 실패 — 후기 검색 크레딧을 쓰기 전에 중단합니다: {str(e)[:300]}")
+
+
+def export_candidates(places: dict, chosen: list, fresh: list, n_new: int, keep, month: str) -> None:
+    """직접 조사(수작업 채점)용 후보 목록. 공공 인허가 정보만 담고, 후기·원문은 없음."""
+    def row(pid: str, kind: str, rank: int) -> dict:
+        p = places[pid]
+        return {"rank": rank, "kind": kind, "id": pid, "src_id": p["src_id"], "name": p["name"],
+                "reg_name": p.get("reg_name") or "", "category": p["category"]["full"], "address": p["address"],
+                "dong": p["dong"], "lat": p["geo"]["lat"], "lng": p["geo"]["lng"], "phone": p.get("phone"),
+                "permit": p.get("permit"), "dist_m": p["access"]["dist_m"], "zone": p["access"]["zone"],
+                "drive_min": p["access"]["drive_min"]}
+    batch = set(fresh[:n_new])
+    existing = [c for c in chosen if c not in batch and ("curated" not in places[c] or not keep(places[c]))]
+    rows = [row(c, "curated" if "curated" in places[c] else "existing", i) for i, c in enumerate(existing, 1)]
+    rows += [row(c, "new" if i <= n_new else "reserve", i) for i, c in enumerate(fresh, 1)]
+    write_json(RAW / "candidates.json", {"generated_at": now_kst().isoformat(timespec="seconds"), "month": month,
+                                         "counts": {"existing": len(existing), "curated": sum(1 for c in existing if "curated" in places[c]), "new": min(n_new, len(fresh)),
+                                                    "reserve": max(0, len(fresh) - n_new)},
+                                         "rows": rows})
+    log.info("후보 목록 저장 → data/raw/candidates.json (기존 미채점 %d · 이번 발굴 %d · 예비 %d) — Tavily·AI 호출 없음",
+             len(existing), min(n_new, len(fresh)), max(0, len(fresh) - n_new))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--mock", action="store_true", help="가상 데이터로 실행 (API 호출 없음)")
     ap.add_argument("--curated", action="store_true", help="직접 조사 데이터(config/curated.yml)만으로 실행 (API 없음)")
     ap.add_argument("--public-only", action="store_true", help="공공데이터 키만 있을 때: 조사 식당을 인허가 데이터와 짝지어 좌표만 바로잡음 (Tavily·AI 없음)")
+    ap.add_argument("--export-candidates", action="store_true",
+                    help="공공데이터 수집·중복 제외·후보 선정까지만 하고 후보 목록을 data/raw/candidates.json 으로 저장 (Tavily·AI 호출 없음, 저장소 변경 없음)")
     ap.add_argument("--limit", type=int, default=0, help="대상 식당 수 제한 (시험용)")
     ap.add_argument("--month", default="", help=argparse.SUPPRESS)
     args = ap.parse_args()
     setup_logging()
+    if args.export_candidates:
+        args.public_only = True                    # 검색·AI 없이 공공데이터와 조사 자료만 사용
 
     cfg = load_config(args.mock)
     code = passcode()
@@ -172,6 +227,7 @@ def main() -> None:
 
     # ── 1. 식당 목록 (공공데이터) · 기준점 ──────────────────
     curated = [] if args.mock else cur.load()
+    public_ok = False
     if args.mock:
         anchor = (cfg["anchor"]["lat"], cfg["anchor"]["lng"])
         rows = mock_data.places(*anchor)
@@ -181,14 +237,32 @@ def main() -> None:
         anchor = (float(cfg["anchor"]["lat"]), float(cfg["anchor"]["lng"]))
         rows = []
     else:
-        rows = PublicRestaurants(os.environ.get("DATA_GO_KR_KEY", ""), http, cfg).all()
+        rows, public_ok = [], False
+        for attempt in (1, 2):
+            try:
+                rows = PublicRestaurants(os.environ.get("DATA_GO_KR_KEY", ""), http, cfg).all()
+                public_ok = True
+                break
+            except RuntimeError as e:                      # 공공데이터포털 접속 장애(시간 초과 등)
+                log.warning("공공데이터 접속 실패(%d/2): %s", attempt, str(e)[:200])
+                if attempt == 1:
+                    time.sleep(60)
+        if not public_ok:
+            cache = state.get("public_cache") or {}
+            rows = cache.get("rows") or []
+            log.warning("공공데이터포털 접속이 안 되어 %s 인허가 목록(%d곳)으로 진행합니다. 새 식당 발굴은 %s",
+                        f"{cache.get('month')} 저장분" if rows else "저장된", len(rows),
+                        "저장분 기준으로 합니다." if rows else "다음 실행으로 미룹니다(직접 조사·기존 식당 평가는 진행).")
+        if args.export_candidates and not rows:
+            raise SystemExit("공공데이터를 받지 못해 후보 목록을 만들 수 없습니다. 잠시 뒤 다시 실행하세요.")
         anchor = resolve_anchor(cfg, rows)
 
-    places = {}
+    places, near_rows = {}, []
     for r in rows:
         p = normalize(r, anchor, cfg)
         if p:
             places[p["id"]] = p
+            near_rows.append(r)                    # 반경 안 인허가 행 — 공공데이터 장애 대비 저장용
     # 직접 조사 식당: 공공데이터와 짝지으면 id 를 조사 id 로 고정, 못 찾으면 조사 좌표로 추가
     by_cid = {c["id"]: c for c in curated}
     pairs = cur.match(places, curated) if curated and places else {}
@@ -214,6 +288,12 @@ def main() -> None:
 
     # ── 2. 인기도 (Tavily 탐색 검색) · 대상 선정 ──────────────
     tav = None if args.mock or args.curated or args.public_only or not cfg["sources"]["tavily"] else Tavily(os.environ.get("TAVILY_API_KEY", ""), http, cfg)
+    use_ws = not (args.mock or args.curated or args.public_only) and tav is None and web_search_on(cfg)
+    if use_ws:
+        log.info("근거 수집 방식: Claude 웹 검색 (Tavily 미사용, 식당당 검색 최대 %s회)",
+                 (cfg["llm"].get("web_search") or {}).get("max_uses", 3))
+    if tav or use_ws:
+        preflight_llm(cfg, http)                 # 유료 검색을 쓰기 전에 AI 호출이 되는지 먼저 확인
     if args.mock:
         for p in places.values():
             p["mentions"] = mock_data.mentions(p["src_id"])
@@ -256,7 +336,7 @@ def main() -> None:
     fresh: list[str] = []
     if args.curated:
         chosen = list(places)
-    elif args.public_only:
+    elif args.public_only and not args.export_candidates:
         chosen = [c for c in places if "curated" in places[c]] + near
     else:
         chosen, fresh = select(places, prev_ids, ov, cfg)
@@ -270,19 +350,32 @@ def main() -> None:
             log.info("이미 평가된 식당과 이름이 같은 후보 %d곳 제외", before - len(fresh))
     chosen = [c for c in places if "curated" in places[c] and c not in chosen] + chosen   # 조사 식당은 항상 포함
     n_new = 0
+    seeded = bool(state.get("discovery_seeded"))
     if fresh:
         # 새 후보 수 = 설정값과 Tavily 남은 예산(식당당 평균 2크레딧 가정) 중 작은 쪽 → 기존 식당 근거가 예산 부족으로 끊기지 않게
         budget = int(cfg["tavily"]["monthly_credit_budget"]) - len(cfg["selection"].get("discovery_queries") or [])
         existing = len([c for c in chosen if args.mock or not keep_curated(places[c])])
-        first_ai = not (state.get("llm_cache") or {})          # AI 채점 기록이 없음 = 첫 실행
+        first_ai = not state.get("discovery_seeded")          # 첫 대규모 발굴을 아직 안 함 = 첫 실행
         want = int(cfg["selection"].get("new_first_run" if first_ai else "new_per_month") or cfg["selection"].get("new_per_month") or 0)
-        n_new = min(len(fresh), max(0, min(want, (budget - 2 * existing) // 2)))
+        new_limit = int(os.environ.get("NEW_LIMIT") or 0)     # 시험 실행: 새 식당 몇 곳만
+        if new_limit:
+            want = min(want, new_limit)
+            log.info("시험 실행: 새 식당 %d곳까지만", new_limit)
+        if use_ws or args.export_candidates:
+            n_new = min(len(fresh), max(0, want))              # Tavily 예산과 무관 (Claude 웹 검색 또는 목록 내보내기)
+        else:
+            n_new = min(len(fresh), max(0, min(want, (budget - 2 * existing) // 2)))
+        # 무료 갱신(검색 없음)·시험 실행은 첫 발굴로 치지 않음
+        seeded = seeded or (first_ai and n_new > 0 and public_ok and (tav is not None or use_ws) and not new_limit)
         chosen += fresh[:n_new]
         log.info("새로 발굴해 채점할 후보 %d곳 (%s 목표 %d곳, 후보 %d곳 중, 이번 달 검색 예산 기준)",
                  n_new, "첫 실행" if first_ai else "월간", want, len(fresh))
     if args.limit:
         chosen = chosen[: args.limit]
     log.info("채점 대상: %d곳 (전월 유지 %d)", len(chosen), len([c for c in chosen if c in prev_ids]))
+    if args.export_candidates:
+        export_candidates(places, chosen, fresh, n_new, keep_curated, month)
+        return
 
     # ── 3. 대상별 근거 수집 ─────────────────────────────────
     kept = 0
@@ -293,6 +386,9 @@ def main() -> None:
         if not args.mock and keep_curated(p):
             p["web"] = []                                        # 조사 평가를 그대로 사용 (Tavily·AI 생략)
             kept += 1
+        elif use_ws:
+            p["web"] = []
+            p["search"] = True                                   # 채점 단계에서 Claude가 웹 검색으로 근거를 직접 찾음
         else:
             p["web"] = mock_data.evidence(p["src_id"], month) if args.mock else (tav.evidence(p["name"], tokens) if tav else [])
         p.setdefault("mentions", 0)
@@ -315,7 +411,10 @@ def main() -> None:
         "mode": "mock" if args.mock else ("curated" if args.curated else "public" if args.public_only else "real"),
         "anchor": {"label": cfg["anchor"]["label"], "lat": anchor[0], "lng": anchor[1]},
         "places": out, "staff": staff,
-        "stats": {"calls": http.calls, "tavily_credits": tav.credits if tav else 0, "candidates": len(places)},
+        "public_cache": {"month": month, "rows": near_rows} if public_ok else None,   # 다음 달 장애 대비
+        "discovery_seeded": seeded,
+        "stats": {"calls": http.calls, "tavily_credits": tav.credits if tav else 0, "candidates": len(places),
+                  "web_search_places": sum(1 for x in out if x.get("search"))},
     })
     log.info("수집 완료 → data/raw/collected.json  (API 호출: %s, Tavily 크레딧 %s)", http.calls, tav.credits if tav else 0)
 

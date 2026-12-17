@@ -67,7 +67,7 @@ selection:                   # 수집 대상 선정
   locality_tokens: ["하남", "미사", "감일", "교산", "천현", "덕풍", "신장", "창우", "풍산", "춘궁", "위례", "팔당", "망월", "선동", "감북", "초이"]
 
 sources:
-  tavily: true
+  tavily: false              # Tavily 미사용 — 근거는 Claude 웹 검색(llm.web_search)으로 직접 찾음. Tavily로 되돌리려면 true
   staff_sheet: false         # 직원 리뷰 백엔드 (나중에 추가 시 true + GAS_URL·GAS_EXPORT_TOKEN)
 
 tavily:
@@ -105,8 +105,16 @@ display:
   hide_unexplored: except_near    # 후기 2건 미만(미개척)은 화면에서 뺌. 단 현장 반경(license_all_within_m) 안은 인허가 식당 전체를 별점 없이 보여 줌
 
 llm:
+  enabled: false             # 꺼 둠 — 후보는 export로 받아 대화창에서 직접 조사해 curated.yml로 반영. true = Claude API 채점 사용
+  web_search:                # 공공데이터 식당 정보만 주고 Claude가 직접 검색해 바로 채점 (Tavily 대체)
+    enabled: true
+    tool: web_search_20260318  # 검색 결과를 코드로 걸러 필요한 부분만 읽음(입력 토큰 절약). 오류 나면 web_search_20250305
+    max_uses: 3              # 식당당 검색 상한 (검색 1회 $0.01 + 결과 토큰)
+    max_tokens: 6000
+    concurrency: 4           # 일반 호출 동시 처리 수 (첫 실행 250곳을 시간 안에 끝내려고)
+    refresh_months: 6        # 같은 식당은 6개월 동안 다시 검색하지 않음(캐시)
   model: "claude-sonnet-5-5"     # 요약 품질 우선 (Batch 기준 월 약 $4 이하). 비용 줄이려면 "claude-haiku-5-5"
-  max_tokens: 1400
+  max_tokens: 2500           # Sonnet 5.5가 도구 호출 전 생각(thinking)을 쓸 수 있어 여유
   use_batch_api: after_first # 첫 실행(이 모델로 채점 기록 없음)은 일반 호출로 바로 받고, 다음 달부터 Batch(요금 50% 할인). true = 항상 Batch, false = 항상 일반
   batch_timeout_min: 120     # 초과 시 남은 건 일반 호출로 처리
   prompt_version: "screen_v1"

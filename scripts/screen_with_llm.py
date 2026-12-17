@@ -78,6 +78,48 @@ TOOL = {
 }
 
 
+WS_MARK = "[[WEB_SEARCH]]\n"
+
+
+def ws_tool(llm_cfg: dict) -> dict:
+    """Claude 서버 측 웹 검색 도구 정의 (검색 1회당 과금, 결과는 입력 토큰으로 계산)."""
+    ws = llm_cfg.get("web_search") or {}
+    t = {"type": ws.get("tool") or "web_search_20250305", "name": "web_search", "max_uses": int(ws.get("max_uses") or 3),
+         "user_location": {"type": "approximate", "city": "Hanam", "region": "Gyeonggi-do", "country": "KR",
+                           "timezone": "Asia/Seoul"}}
+    if ws.get("blocked_domains"):
+        t["blocked_domains"] = list(ws["blocked_domains"])
+    return t
+
+
+def _norm_url(u: str) -> str:
+    u = str(u or "").strip()
+    u = u.split("#", 1)[0]
+    return u.rstrip("/")
+
+
+def _search_sources(content: list) -> list[dict]:
+    """응답 안의 웹 검색 결과·인용 URL 목록 (원문은 저장하지 않고 주소·날짜만)."""
+    seen, out = set(), []
+    def add(url, age):
+        n = _norm_url(url)
+        if n and n not in seen:
+            seen.add(n)
+            out.append({"url": n, "page_age": str(age or "")[:40]})
+    def walk(x):
+        if isinstance(x, dict):
+            if x.get("type") in ("web_search_result", "web_search_result_location") and x.get("url"):
+                add(x["url"], x.get("page_age"))
+            for v in x.values():
+                if isinstance(v, (dict, list)):
+                    walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(content)
+    return out
+
+
 # ════════════════════════════════════════════════════════════
 #  LLM 호출 (Message Batches 우선, 실패·지연 시 일반 호출)
 # ════════════════════════════════════════════════════════════
@@ -89,15 +131,43 @@ class Claude:
         self.http, self.cfg, self.system = http, cfg["llm"], system
 
     def params(self, packet: str) -> dict:
-        return {"model": self.cfg["model"], "max_tokens": self.cfg["max_tokens"], "system": self.system,
-                "tools": [TOOL], "tool_choice": {"type": "tool", "name": TOOL["name"]},
+        tools = [TOOL]
+        max_tokens = self.cfg["max_tokens"]
+        if packet.startswith(WS_MARK):                # 근거가 없는 식당: Claude가 웹 검색으로 직접 찾고 바로 채점
+            packet = packet[len(WS_MARK):]
+            tools = [ws_tool(self.cfg), TOOL]
+            max_tokens = int((self.cfg.get("web_search") or {}).get("max_tokens") or max(max_tokens, 4000))
+        return {"model": self.cfg["model"], "max_tokens": max_tokens, "system": self.system,
+                # Sonnet 5.5 등 최신 모델은 도구 강제 지정(tool_choice: tool/any)을 지원하지 않음 → auto + 지시문으로 도구 사용 유도
+                "tools": tools, "tool_choice": {"type": "auto"},
                 "messages": [{"role": "user", "content": packet}]}
 
     @staticmethod
-    def parse(message: dict) -> dict | None:
+    def parse(message: dict, extra_content: list | None = None) -> dict | None:
+        r = Claude._parse(message)
+        if isinstance(r, dict):
+            srcs = _search_sources((extra_content or []) + ((message or {}).get("content") or []))
+            if srcs:
+                r = dict(r, _sources=srcs)
+        return r
+
+    @staticmethod
+    def _parse(message: dict) -> dict | None:
+        texts = []
         for block in (message or {}).get("content") or []:
             if block.get("type") == "tool_use" and block.get("name") == TOOL["name"]:
                 return block.get("input")
+            if block.get("type") == "text":
+                texts.append(block.get("text") or "")
+        # 도구 대신 글로 JSON을 낸 경우 대비
+        raw = "\n".join(texts)
+        m = re.search(r"\{.*\}", raw, re.S)
+        if m:
+            try:
+                obj = json.loads(m.group(0))
+                return obj if isinstance(obj, dict) else None
+            except Exception:
+                return None
         return None
 
     def run(self, items: dict[str, str]) -> dict[str, dict | None]:
@@ -118,17 +188,58 @@ class Claude:
             out.update(self.run_sync(rest))
         return out
 
+    def _one(self, packet: str) -> dict | None:
+        body = self.params(packet)
+        msg = self.http.post_json(f"{API}/messages", "anthropic", headers=self.h, json=body, timeout=300)
+        prior: list = []
+        for _ in range(3):                    # 긴 검색은 pause_turn 으로 멈출 수 있음 → 받은 내용을 그대로 돌려보내 이어가기
+            if msg.get("stop_reason") != "pause_turn":
+                break
+            prior += msg.get("content") or []
+            body = dict(body, messages=body["messages"] + [{"role": "assistant", "content": msg.get("content") or []}])
+            msg = self.http.post_json(f"{API}/messages", "anthropic", headers=self.h, json=body, timeout=300)
+        u = (msg.get("usage") or {}).get("server_tool_use") or {}
+        self.searches = getattr(self, "searches", 0) + int(u.get("web_search_requests") or 0)
+        return self.parse(msg, prior)
+
     def run_sync(self, items: dict[str, str]) -> dict[str, dict | None]:
-        out = {}
-        for i, (cid, packet) in enumerate(items.items(), 1):
+        out: dict[str, dict | None] = {}
+        todo = list(items.items())
+        # 앞의 몇 건은 순서대로: 요청 형식·키·모델 오류(HTTP 400/401/403/404)가 처음부터 연속되면 즉시 중단
+        bad = 0
+        while todo and bad < 3:
+            cid, packet = todo[0]
             try:
-                msg = self.http.post_json(f"{API}/messages", "anthropic", headers=self.h, json=self.params(packet), timeout=120)
-                out[cid] = self.parse(msg)
+                out[cid] = self._one(packet)
+                todo.pop(0)
+                break
             except Exception as e:
+                todo.pop(0)
                 log.warning("LLM 실패(%s): %s", cid, e)
                 out[cid] = None
-            if i % 20 == 0:
-                log.info("  LLM 일반 호출 %d/%d", i, len(items))
+                if not re.search(r"HTTP (400|401|403|404)", str(e)):
+                    break
+                bad += 1
+        if bad >= 3:
+            raise SystemExit("Claude API 호출이 설정 오류로 계속 실패해 중단합니다(사이트는 변경하지 않음).")
+        workers = max(1, int((self.cfg.get("web_search") or {}).get("concurrency") or 1))
+        done = len(out)
+        def job(kv):
+            cid, packet = kv
+            try:
+                return cid, self._one(packet)
+            except Exception as e:
+                log.warning("LLM 실패(%s): %s", cid, e)
+                return cid, None
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            for cid, r in ex.map(job, todo):
+                out[cid] = r
+                done += 1
+                if done % 20 == 0:
+                    log.info("  LLM 일반 호출 %d/%d (웹 검색 누적 %d회)", done, len(items), getattr(self, "searches", 0))
+        if getattr(self, "searches", 0):
+            log.info("Claude 웹 검색 사용: %d회 (약 $%.2f, 토큰 요금 별도)", self.searches, self.searches * 0.01)
         return out
 
     def run_batch(self, items: dict[str, str]) -> dict[str, dict | None]:
@@ -168,8 +279,95 @@ def parse_batch_results(jsonl: str) -> dict[str, dict | None]:
 # ════════════════════════════════════════════════════════════
 #  근거 패킷 · 판정 검증
 # ════════════════════════════════════════════════════════════
-def build_packet(p: dict, staff_reviews: list[dict], today: str) -> str | None:
+def build_search_packet(p: dict, staff_reviews: list[dict], today: str, llm_cfg: dict) -> str:
+    """근거가 없는 식당: 공공 인허가 정보만 주고 Claude가 웹 검색으로 직접 찾아 채점."""
+    ws = llm_cfg.get("web_search") or {}
+    m = int(today[5:7])
+    period = f"{today[:4]}-{(m - 1) // int(ws.get('refresh_months') or 6) + 1}"   # 같은 기간 안에는 캐시 재사용(재검색 안 함)
+    lines = [f"기준일: {today}", f"재검색 구간: {period}", f"식당: {p['name']}"]
+    if p.get("reg_name") and p["reg_name"] != p["name"]:
+        lines.append(f"인허가 상호: {p['reg_name']}")
+    lines += [f"분류: {p['category']['full']}", f"주소: {p.get('address') or '-'}",
+              f"위치: {p.get('dong') or '하남'} (현장에서 차량 약 {round(p['access']['drive_min'])}분)"]
+    if p.get("phone"):
+        lines.append(f"전화: {p['phone']}")
+    lines += ["",
+              "[이번 패킷의 근거 규칙 — 위 '패킷 안의 근거만' 원칙의 예외]",
+              f"이 식당은 수집된 웹 근거가 없다. web_search 도구로 최대 {int(ws.get('max_uses') or 3)}번 직접 찾아본 결과를 근거로 쓴다.",
+              "- 검색어 예: '식당명 하남 동이름', '식당명 메뉴 가격', '식당명 주차'. 주소·상호가 맞는 같은 가게만 쓴다(다른 지점·동명 식당 제외).",
+              "- 근거 번호 대신 실제로 읽은 페이지의 URL을 src_ids·ad_sources에 그대로 적는다. 검색 결과에 없던 URL은 쓰지 않는다.",
+              "- 지도 앱 별점·리뷰 수만 있는 페이지는 맛 근거로 쓰지 않는다. 체험단·협찬 글은 ad_sources에 넣는다.",
+              "- 믿을 만한 근거를 못 찾으면 추측하지 말고 빈 배열·null·confidence low 로 기록한다.",
+              "- 마지막에 반드시 record_assessment 도구를 한 번 호출한다."]
+    if staff_reviews:
+        lines.append("[직원 근거 — 신뢰도 3배]")
+        for i, r in enumerate(staff_reviews[:10], 1):
+            lines.append(f"S{i}: ★{r.get('rating')} {r.get('tags') or ''} / {r.get('comment') or ''}")
+    return WS_MARK + "\n".join(lines)
+
+
+def search_web(raw: dict | None) -> tuple[list[dict], dict | None]:
+    """웹 검색 판정의 URL 근거 → W1.. 근거 목록으로 바꾸고 src_ids 를 번호로 치환.
+    판정이 실제로 인용한(검색 결과에 있던) 페이지만 근거로 센다."""
+    if not isinstance(raw, dict) or not raw.get("_sources"):
+        return [], raw
+    known = {x["url"]: x for x in raw["_sources"]}
+    def find(u: str) -> str | None:
+        n = _norm_url(u)
+        if n in known:
+            return n
+        for k in known:                                   # 쿼리스트링·끝부분만 다른 경우
+            if n and (k.startswith(n) or n.startswith(k)) and min(len(n), len(k)) > 12:
+                return k
+        return None
+    order: list[str] = []
+    def ids(lst):
+        res = []
+        for u in lst or []:
+            k = find(u) if isinstance(u, str) else None
+            if k:
+                if k not in order:
+                    order.append(k)
+                res.append(f"W{order.index(k) + 1}")
+        return res
+    a = json.loads(json.dumps({k: v for k, v in raw.items() if k != "_sources"}))
+    for x in a.get("prices") or []:
+        x["src_ids"] = ids(x.get("src_ids"))
+    for key in ("parking", "taste"):
+        if isinstance(a.get(key), dict):
+            a[key]["src_ids"] = ids(a[key].get("src_ids"))
+    for key in ("tips", "flags"):
+        for x in a.get(key) or []:
+            if isinstance(x, dict):
+                x["src_ids"] = ids(x.get("src_ids"))
+    a["ad_sources"] = ids(a.get("ad_sources"))
+    ads = set(a["ad_sources"])
+    web = []
+    for i, k in enumerate(order, 1):
+        dom = urllib.parse.urlparse(k).netloc.lower().removeprefix("www.").removeprefix("m.")
+        web.append({"sid": f"W{i}", "url": k, "domain": dom, "date": _age_month(known[k].get("page_age")),
+                    "ad": f"W{i}" in ads, "own": False, "excerpt": ""})
+    return web, a
+
+
+def _age_month(s: str) -> str:
+    s = str(s or "")
+    m = re.search(r"(20\d\d)[-./](\d{1,2})", s)
+    if m:
+        return f"{m[1]}-{int(m[2]):02d}"
+    months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+              "november", "december"]
+    m = re.search(r"([A-Za-z]+)\s+\d{1,2},\s*(20\d\d)", s)
+    if m and m[1].lower() in months:
+        return f"{m[2]}-{months.index(m[1].lower()) + 1:02d}"
+    m = re.search(r"(20\d\d)", s)
+    return m[1] if m else ""
+
+
+def build_packet(p: dict, staff_reviews: list[dict], today: str, llm_cfg: dict | None = None) -> str | None:
     web = p.get("web") or []
+    if not web and p.get("search") and llm_cfg and llm_cfg.get("enabled", True) is not False:
+        return build_search_packet(p, staff_reviews, today, llm_cfg)
     if not web and not staff_reviews:
         return None
     lines = [f"기준일: {today}", f"식당: {p['name']}", f"분류: {p['category']['full']}",
@@ -623,7 +821,7 @@ def main() -> None:
     cache: dict = state.get("llm_cache") or {}
     packets: dict[str, tuple[str, str]] = {}
     for p in col["places"]:
-        pk = build_packet(p, st_reviews.get(p["id"], []), today)
+        pk = build_packet(p, st_reviews.get(p["id"], []), today, cfg["llm"])
         if pk:
             h = sha1(cfg["llm"]["prompt_version"] + "|" + cfg["llm"]["model"] + "|" + pk)
             packets[p["id"]] = (h, pk)
@@ -636,6 +834,10 @@ def main() -> None:
         for p in col["places"]:
             if _cid(p["id"]) in need:
                 results[_cid(p["id"])] = mock_data.assessment(p["src_id"], p.get("web") or [])
+    elif need and cfg["llm"].get("enabled", True) is False:
+        log.info("AI 채점 일시 중지(site.yml llm.enabled: false) — %d곳은 직접 조사 평가·규칙 점수로 처리", len(need))
+        results = {}
+        need = {}
     elif need:
         llm = Claude(os.environ.get("ANTHROPIC_API_KEY", ""), http, cfg, system)
         llm.first_ai = not any(h in cache for h, _ in packets.values())   # 현재 모델·프롬프트로 채점된 결과가 하나도 없음 = 첫 실행
@@ -651,6 +853,8 @@ def main() -> None:
             failed += 1
     if failed:
         log.warning("LLM 판정 실패 %d곳 — 규칙 점수만으로 처리", failed)
+    if need and failed > len(need) * 0.5:
+        col["discovery_seeded"] = False                 # AI 판정이 대부분 실패한 달은 '첫 발굴 완료'로 치지 않음
 
     curated_month = next((str(p["curated"].get("checked") or "") for p in col["places"] if p.get("curated")), "")
     curated_month = curated_month.replace("-", ".")
@@ -661,9 +865,12 @@ def main() -> None:
         h = packets.get(p["id"], (None, None))[0]
         if h:
             used_hashes.add(h)
+        raw = cache.get(h) if h else None
+        if p.get("search") and not p.get("web"):
+            p["web"], raw = search_web(raw)                   # 웹 검색 판정: 인용 URL → W 근거
         web = p.get("web") or []
         valid = {w["sid"] for w in web} | {f"S{i}" for i in range(1, len(st_reviews.get(p["id"], [])) + 1)}
-        a = sanitize(cache.get(h), valid) if h else None
+        a = sanitize(raw, valid) if h else None
         # 직접 조사 기본값: 웹 근거가 부족하거나 판정이 없으면 조사 평가로 대신
         n_live = len([w for w in web if not w.get("ad")])
         if p.get("curated_assessment") and (a is None or n_live < cfg["weights"]["min_evidence_for_grade"]):
@@ -790,6 +997,10 @@ def main() -> None:
     write_json(DATA / "changes.enc.json", encrypt_json(changes, code, it), compact=True)
     state.update(prev_snapshot=snap_prev, snapshot=snapshot, month=month, mock=bool(mock),
                  llm_cache={h: cache[h] for h in used_hashes if h in cache})
+    if col.get("public_cache"):
+        state["public_cache"] = col["public_cache"]          # 공공데이터포털 장애 시 다음 실행이 이 목록으로 계속
+    if col.get("discovery_seeded"):
+        state["discovery_seeded"] = True
     save_state(state, code, it)
     write_json(DATA / "public_meta.json", {"schema_version": SCHEMA_VERSION, "updated_at": out["meta"]["generated_at"],
                                            "month": month, "count": len(items), "sample": bool(mock)})
