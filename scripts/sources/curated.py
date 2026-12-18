@@ -57,7 +57,8 @@ def assessment(c: dict, web: list[dict]) -> dict:
                   "no_decline": ev.get("no_decline", 5), "src_ids": good},
         "serving_speed": ev.get("serving_speed"), "workwear_friendly": ev.get("workwear_friendly"),
         "hygiene_service": ev.get("hygiene_service"), "group_seating": ev.get("group_seating"), "room": ev.get("room"),
-        "hours": {"lunch_open": h.get("lunch_open"), "break_time": h.get("break_time"), "closed": h.get("closed")},
+        "hours": {k: h.get(k) for k in ("lunch_open", "break_time", "closed", "close", "last_order", "dinner") if h.get(k) is not None},
+        "solo": c.get("solo") or {},                   # 저녁 혼밥 조사: order(1인 주문)·seat·drink·menu
         "pros": c.get("pros") or [], "cons": c.get("cons") or [], "keywords": c.get("keywords") or [],
         "tips": [{"text": t, "src_ids": good[:1]} for t in c.get("tips") or []],
         "flags": [{"code": f, "src_ids": good[:2]} for f in c.get("flags") or []],

@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#242A5C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>밥슐랭</title>
+<title>교산이츠</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -135,6 +135,9 @@ header.top h1{margin:0 0 10px;font-size:24px;letter-spacing:-.3px}
 .gvseg{display:flex;gap:0;border:1px solid var(--navy)}
 .gvseg button{padding:8px 12px;font-size:14px;color:var(--navy);background:#fff}
 .gvseg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
+.wxc{color:inherit;text-decoration:underline;font-size:11px}
+.gvseg.gmodes{overflow-x:auto;max-width:100%;flex-wrap:nowrap}.gvseg.gmodes button{white-space:nowrap;flex:0 0 auto}
+.gvbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .gvsort{display:flex;gap:4px}
 .gvsort button{padding:5px 9px;font-size:12px;border:1px solid var(--line);color:var(--navy);background:#fff}
 .gvsort button[aria-pressed=true]{border-color:var(--navy);font-weight:700}
@@ -426,6 +429,38 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
 .ok{font-weight:700}.over{font-weight:700;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:3px}
 .refs a{display:block;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .refs a span{font-weight:300;color:var(--mute);margin-left:6px}
+.conf{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;margin-left:2px;vertical-align:1px}
+.conf.high{background:var(--navy);color:#fff}.conf.mid{background:var(--sky);color:var(--navy)}.conf.low{background:#eef0f4;color:var(--mute)}
+.evid{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.evid summary{cursor:pointer;font-size:13px;color:var(--navy);font-weight:700;list-style:none}
+.evid summary::-webkit-details-marker{display:none}
+.evid summary::after{content:" ▾";font-weight:300}.evid[open] summary::after{content:" ▴"}
+.evid ul{list-style:none;padding:0;margin:8px 0 0;font-size:13px}
+.evid li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.evid li b{white-space:nowrap}.evid li.no{color:var(--mute)}.evid li.neg b{color:#C8352B}.evid li.tot{font-weight:700;border-bottom:0}
+.srcs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.srcs a,.srcs span{font-size:12px;padding:3px 8px;border:1px solid var(--line);color:var(--navy);text-decoration:none;background:#fff}
+.srcs .ad{color:var(--mute);text-decoration:line-through}
+.stf .sum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stf .avg{font-size:28px;font-weight:700;color:var(--navy);line-height:1}
+.stars{color:var(--orange);letter-spacing:1px}
+.rv{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rv .h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+.rv .t{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}.rv .t i{font-style:normal;font-size:11px;padding:1px 6px;background:var(--sky2)}
+.rv .del{font-size:12px;color:var(--mute);text-decoration:underline;background:none;border:0;padding:0}
+.rform{margin-top:12px;display:flex;flex-direction:column;gap:12px;position:relative}
+.rform .l{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;display:block}
+.rform .l small{font-weight:300;color:var(--mute)}
+.starpick{display:flex;gap:2px}
+.starpick button{font-size:32px;line-height:1;color:#d5d8e6;background:none;border:0;padding:0 2px}
+.starpick button.on{color:var(--orange)}
+.rform input,.rform select{width:100%;padding:10px;font-size:16px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:0}
+.rform .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tagpick{display:flex;flex-wrap:wrap;gap:5px}
+.tagpick button{font-size:13px;padding:6px 9px;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.tagpick button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rform .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.rform .err{color:#C8352B;font-size:13px;min-height:1em}
 .foot{padding:24px 18px 0;font-size:12px;font-weight:300;color:var(--mute);text-align:center}
 
 /* ── 모달 (룰렛 · 변화) ─────────────────────────────────── */
@@ -456,7 +491,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
   <div class="gate-body">
     <form class="panel sig" id="gateForm" autocomplete="off">
       <p class="sub" style="margin:0 0 4px">현장 식당 가이드</p>
-      <h1><span class="l">현장</span> <span class="b">밥슐랭</span></h1>
+      <h1><span class="l">교산</span> <span class="b">이츠</span></h1>
       <p class="sub">점심 · 회식 · 혼밥, 한 화면에서</p>
       <label class="f" for="code">현장 코드</label>
       <input id="code" type="password" autocapitalize="characters" spellcheck="false" inputmode="text" required>
@@ -476,7 +511,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
     <div class="wrap">
       <div class="brand">
         <div>
-          <div class="wm" id="wordmark">밥슐랭</div>
+          <div class="wm" id="wordmark">교산이츠</div>
           <div class="site" id="siteLabel"></div>
         </div>
         <div class="tools">
@@ -506,7 +541,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
       <div class="search">
         <input id="q" type="search" placeholder="식당·메뉴 검색" aria-label="검색">
         <select id="sort" aria-label="정렬">
-          <option value="rec">추천순</option><option value="dist">가까운순</option><option value="misa">미사역 가까운순</option>
+          <option value="rec">추천순</option><option value="me">내 위치 가까운순</option><option value="dist">현장 가까운순</option><option value="misa">숙소 가까운순</option>
           <option value="price">가격순</option><option value="score">점수순</option><option value="taste">맛순</option>
         </select>
       </div>
@@ -518,7 +553,7 @@ table.menu td.s{text-align:right;font-size:11px;font-weight:300;color:var(--mute
     <div class="partybar" id="partyBar" hidden></div>
     <div class="countrow"><div class="count" id="count" style="padding:0"></div><div class="legend" id="legend"></div></div>
     <div class="list" id="list"></div>
-    <div class="foot"><button id="footSmart" style="color:inherit;font:inherit">스스로 고르고 · 마지막 한 숟갈까지 · 트인 눈으로 찾는 밥슐랭</button><br>AI가 웹 후기를 요약해 매월 갱신 · 실제와 다를 수 있음 · 가격은 근거 월 기준
+    <div class="foot"><button id="footSmart" style="color:inherit;font:inherit">스스로 고르고 · 마지막 한 숟갈까지 · 트인 눈으로 찾는 교산이츠</button><br>AI가 웹 후기를 요약해 매월 갱신 · 실제와 다를 수 있음 · 가격은 근거 월 기준
       <div id="genAt" style="margin-top:4px"></div><button id="engineBtn" style="color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;margin-top:4px">평가 엔진 소개</button></div>
   </div>
   <div style="height:20px"></div>
@@ -601,13 +636,13 @@ function renderPartyBar() {
   el.innerHTML = `<label for="pnIn" class="pn">${k === "team" ? "팀 회식" : "전체 회식"} 예상 인원</label>
     <input id="pnIn" type="number" inputmode="numeric" min="2" max="80" value="${n}"> 명 <span id="pnInfo"></span>
     <div class="note">${k === "team" ? `팀 회식비 총 ${won(pc.total || 100000)} 안에서 1인 1.5인분 + 술 1병으로 계산합니다.`
-      : `전체 회식은 예산 상한이 없어 1인 ${won(pc.per_person || 40000)}을 눈치선으로 봅니다. 단체석과 홀이 확인된 곳만 나옵니다.`}</div>`;
+      : `전체 회식은 1인 ${won(pc.per_person || 40000)}을 상한선으로 계산합니다. 단체석과 홀이 확인된 곳만 나옵니다.`}</div>`;
   partyInfo();
 }
 function partyInfo() {
   const k = PM(); if (!k) return;
   const pc = PCFG(k), n = partyN(k), el = $("#pnInfo"); if (!el) return;
-  el.textContent = k === "team" ? `· 1인 한도 ${won(Math.round((pc.total || 100000) / n))}` : `· 눈치선 총 ${won((pc.per_person || 40000) * n)}`;
+  el.textContent = k === "team" ? `· 1인 한도 ${won(Math.round((pc.total || 100000) / n))}` : `· 상한선 총 ${won((pc.per_person || 40000) * n)}`;
 }
 const LIC_ONLY = r => r.status === "unexplored" && !(r.score.evidence || 0) && !(r.signals?.web_sources || 0);
 const txt = r => [r.category.main, r.category.sub, ...(r.facts.keywords || []), ...(r.facts.pros || []), ...r.menu.map(m => m.name)].join(" ");
@@ -640,9 +675,9 @@ const store = {
   set(k, v) { try { localStorage.setItem(CFG.store + k, JSON.stringify(v)); } catch (e) {} },
   del(k) { try { localStorage.removeItem(CFG.store + k); } catch (e) {} },
 };
-function toast(msg) {
+function toast(msg, ms) {
   const t = $("#toast"); t.textContent = msg; t.hidden = false;
-  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2200);
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), ms || (msg.length > 30 ? 4000 : 2200));
 }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
@@ -851,6 +886,7 @@ async function unlock(code, silent) {
   btn.disabled = true; btn.textContent = "확인 중"; msg.textContent = "";
   try {
     S.data = await decrypt(ENV, code);
+    S.code = normCode(code);
     try { S.changes = ENV_CHG ? await decrypt(ENV_CHG, code) : null; } catch (e) { S.changes = null; }
     if ($("#remember").checked) store.set("code", normCode(code)); else store.del("code");
     S.sample = false;
@@ -873,7 +909,7 @@ function start() {
   $("#gate").hidden = true; $("#app").hidden = false;
   const meta = S.data.meta;
   $("#siteLabel").textContent = meta.anchor?.label || "";
-  document.title = "밥슐랭 · " + (meta.anchor?.label || "");
+  document.title = "교산이츠 · " + (meta.anchor?.label || "");
   const n = S.data.restaurants.length, g3 = S.data.restaurants.filter(r => r.score.grade === 3).length, g2 = S.data.restaurants.filter(r => r.score.grade === 2).length;
   $("#stats").innerHTML =
     `<div class="stat"><span class="big">${n}</span><span class="u">곳</span></div>` +
@@ -884,7 +920,7 @@ function start() {
   $("#noticeBox").hidden = !notice; $("#notice").textContent = notice;
   $("#genAt").textContent = "갱신 " + String(meta.generated_at || "").slice(0, 10).replace(/-/g, ".");
   $("#legend").innerHTML = legendHtml();
-  renderChanges(); renderTabs(); renderFilters(); renderPartyBar(); render();
+  renderChanges(); renderTabs(); renderFilters(); renderPartyBar(); render(); staffInit();
   setView(store.get("view", "eat"));
   openIntro(false);
 }
@@ -901,8 +937,8 @@ function renderTabs() {
   $("#tabs").innerHTML = MODES.map(m => `<button class="tab" role="tab" data-mode="${m.id}" aria-selected="${S.mode === m.id}">${m.label}</button>`).join("");
 }
 
-// 직원 거주지 기준점 (미사역 5호선) — 도보 분 = 직선거리 × 1.25 ÷ 분당 70m
-const MISA = { lat: 37.5631, lng: 127.1929, label: "미사역", walkMax: 15 };
+// 직원 숙소(미사역 오피스텔들) — 도보 분은 갱신 데이터의 access.home_walk_min(가장 가까운 숙소 기준) 우선, 없으면 미사역에서 직선거리 × 1.25 ÷ 분당 70m
+const MISA = { lat: 37.5631, lng: 127.1929, label: "숙소", walkMax: 15 };
 function misaWalk(r) {
   if (r._mw != null) return r._mw;
   if (r.access.home_walk_min != null) return (r._mw = r.access.home_walk_min);
@@ -910,20 +946,55 @@ function misaWalk(r) {
   const h = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin((r.geo.lng - MISA.lng) * rad / 2) ** 2;
   return (r._mw = Math.round(2 * R * Math.asin(Math.sqrt(h)) * 1.25 / 70));
 }
-const showMisa = () => S.zones.has("misa") || S.sort === "misa";
+const showMisa = () => S.zones.has("misa") || S.sort === "misa" || S.mode === "dinner";
+
+// 내 위치(GPS) — 이 폰 안에서 거리 계산에만 쓰고 저장·전송하지 않음. 도보 분 = 직선거리 × 1.25 ÷ 분당 70m
+const ME = { pos: null, busy: false, walkMax: 15 };
+function geoKm(a, b) {
+  const R = 6371, rad = Math.PI / 180, x = a.lat * rad, y = b.lat * rad;
+  const h = Math.sin((y - x) / 2) ** 2 + Math.cos(x) * Math.cos(y) * Math.sin((b.lng - a.lng) * rad / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const meWalk = g => ME.pos && g && g.lat != null ? Math.max(1, Math.round(geoKm(ME.pos, g) * 1000 * 1.25 / 70)) : 1e9;
+const meKm = g => ME.pos && g && g.lat != null ? geoKm(ME.pos, g) : 1e9;
+const kmTxt = km => km < 10 ? km.toFixed(1) + "km" : Math.round(km) + "km";
+function meLabel(g, prefix = "내 위치에서 ") {
+  if (!ME.pos || !g) return "";
+  const w = meWalk(g);
+  return w <= 30 ? `${prefix}도보 ${w}분` : `${prefix}${kmTxt(meKm(g))}`;
+}
+const showMe = () => !!ME.pos && (S.zones.has("me") || S.sort === "me");
+// 위치가 없거나 5분 지났으면 새로 받고, 받은 뒤 done(true/false)
+function ensureMe(done) {
+  if (ME.pos && Date.now() - ME.pos.t < 300000) return done(true);
+  if (!navigator.geolocation) { toast("이 브라우저에서는 위치를 쓸 수 없습니다."); return done(false); }
+  if (ME.busy) return;
+  ME.busy = true; toast("내 위치 확인 중…", 10000);
+  navigator.geolocation.getCurrentPosition(p => {
+    ME.busy = false;
+    ME.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0), t: Date.now() };
+    toast(`내 위치 확인 · 오차 약 ${ME.pos.acc}m (위치는 이 폰에서 거리 계산에만 씁니다)`);
+    done(true);
+  }, err => {
+    ME.busy = false;
+    toast(err.code === 1 ? "위치 권한이 꺼져 있습니다. 브라우저 설정에서 이 사이트의 위치 사용을 허용해 주세요."
+      : "위치를 가져오지 못했습니다. 실외에서 잠시 뒤 다시 눌러 주세요.", 5000);
+    done(false);
+  }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+}
 
 function renderFilters() {
   const zones = S.data.meta.zones || [];
   const pp = B().per_person;
   const chip = (group, val, label, sub) => `<button class="chip cut-s${sub ? " two" : ""}" data-g="${group}" data-v="${esc(val)}" aria-pressed="${S[group].has(val)}">${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ""}</button>`;
   const site = S.data.meta.anchor?.label || "현장";
-  $("#basis").innerHTML = `<span><span class="k">기준</span><b>${esc(site)}</b> 출발 · 차량 편도 시간</span>${(() => { const k = PM(), pc = k ? PCFG(k) : null;
-      return k === "team" ? `<span>팀 회식비 <b>총 ${won(pc.total || 100000)}</b></span>` : k ? `<span>전체 회식 <b>1인 ${won(pc.per_person || 40000)}</b> 눈치선</span>` : `<span>점심 식대 <b>1인 ${won(pp)}</b></span>`; })()}`;
-  $("#zoneRow").innerHTML = '<span class="lab">거리</span>' + zones.map((z, i) => chip("zones", String(z.id), z.label,
+  $("#basis").innerHTML = `${showMe() ? `<span><span class="k">기준</span><b>내 위치</b> · 걸어서 걸리는 시간(직선거리로 추정)</span>` : `<span><span class="k">기준</span><b>${esc(site)}</b> 출발 · 차량 편도 시간</span>`}${(() => { const k = PM(), pc = k ? PCFG(k) : null;
+      return k === "team" ? `<span>팀 회식비 <b>총 ${won(pc.total || 100000)}</b></span>` : k ? `<span>전체 회식 1인 상한선 <b>${won(pc.per_person || 40000)}</b></span>` : `<span>점심 식대 <b>1인 ${won(pp)}</b></span>`; })()}`;
+  $("#zoneRow").innerHTML = '<span class="lab">거리</span>' + chip("zones", "me", "내 주변", ME.pos ? `내 위치에서 걸어서 ${ME.walkMax}분 이내` : "GPS로 내 위치 찾기") + zones.map((z, i) => chip("zones", String(z.id), z.label,
       i === 0 ? `현장에서 차 ${z.max_drive_min}분 이내` : `현장에서 차 ${zones[i - 1].max_drive_min + 1}~${z.max_drive_min}분`)).join("")
-    + chip("zones", "misa", MISA.label + " 근처", `역에서 걸어서 ${MISA.walkMax}분 이내`);
+    + chip("zones", "misa", "숙소 근처", `숙소에서 걸어서 ${MISA.walkMax}분 이내`);
   const pk = PM();
-  $("#budgetRow").innerHTML = pk ? '<span class="lab">회식비</span>' + chip("budgets", "PARTY_FIT", pk === "team" ? "팀 회식비 안만" : "1인 눈치선 안만")
+  $("#budgetRow").innerHTML = pk ? '<span class="lab">회식비</span>' + chip("budgets", "PARTY_FIT", pk === "team" ? "팀 회식비 안만" : "1인 상한선 안만")
     + `<span class="note" style="align-self:center">입력한 인원 기준 예상 주문으로 판단</span>` : '<span class="lab">식대</span>' +
     chip("budgets", "13K_PERFECT", `혼자 ${fmtK(pp)}원 이내`, "1인 메뉴 한 그릇") + chip("budgets", "13K_COMBO", "같이 시켜 정산하면 이내", `2~4명이 나눠 1인 ${fmtK(pp)}원 이내`) +
     chip("budgets", "13K_OVER_MINOR", `${fmtK(B().over_minor_margin || 2000)}원 초과까지`, "조금 넘어도 보기");
@@ -936,10 +1007,11 @@ function filtered() {
   const m = MODES.find(x => x.id === S.mode);
   const q = S.q.replace(/\s+/g, "").toLowerCase();   // 띄어쓰기 무시 ('몽촌토성보리밥' = '몽촌토성 보리밥')
   let list = S.data.restaurants.filter(r => {
-    if (m.key && (r.tpo[m.key] || 0) < 50 && !(S.budgets.has("13K_COMBO") && r.budget.combo?.fits)) return false;
+    if (m.key && (r.tpo[m.key] || 0) < 50 && !(m.id !== "dinner" && S.budgets.has("13K_COMBO") && r.budget.combo?.fits)) return false;   // 저녁 1인은 엄격 판정 통과한 집만
     if (m.party && (!r.party || /식사 위주|단체석·홀/.test(r.party[m.party].cut || ""))) return false;
     for (const t of S.themes) { const T = THEMES.find(x => x.id === t); if (T && !T.f(r)) return false; }
-    if (S.zones.size && !S.zones.has(String(r.access.zone)) && !(S.zones.has("misa") && misaWalk(r) <= MISA.walkMax)) return false;
+    if (S.zones.size && !S.zones.has(String(r.access.zone)) && !(S.zones.has("misa") && misaWalk(r) <= MISA.walkMax)
+      && !(S.zones.has("me") && meWalk(r.geo) <= ME.walkMax)) return false;
     if (m.party) { if (S.budgets.has("PARTY_FIT") && !partyCalc(r, m.party).plan?.fits) return false; }
     else if ([...S.budgets].some(v => v !== "PARTY_FIT")) {
       const okSet = new Set(S.budgets);
@@ -962,6 +1034,7 @@ function filtered() {
     rec: (a, b) => S.mode === "speed" ? a.est_lunch_min - b.est_lunch_min || rec(b) - rec(a) : rec(b) - rec(a),
     dist: (a, b) => a.access.drive_min - b.access.drive_min,
     misa: (a, b) => misaWalk(a) - misaWalk(b) || rec(b) - rec(a),
+    me: (a, b) => meKm(a.geo) - meKm(b.geo) || rec(b) - rec(a),
     price: (a, b) => minPrice(a) - minPrice(b),
     taste: (a, b) => b.score.parts.taste.pt - a.score.parts.taste.pt || (b.taste_src?.bonus || 0) - (a.taste_src?.bonus || 0) || rec(b) - rec(a),
     score: (a, b) => (eff(b).grade == null ? -1 : eff(b).total) - (eff(a).grade == null ? -1 : eff(a).total),
@@ -1003,7 +1076,7 @@ function moneyLine(r) {
 function partyLine(q) {
   const p = q.plan;
   if (!p) return `<span style="color:var(--mute)">회식 메뉴 가격 미확인</span>`;
-  const tag = q.soft ? (p.fits ? "적정선" : "1인 " + fmtK(q.per_person_cap) + "원선 +" + won(p.over)) : (p.fits ? "예산 내" : "예산 +" + won(p.over));
+  const tag = q.soft ? (p.fits ? "상한선 안" : "상한선 +" + won(p.over)) : (p.fits ? "예산 내" : "예산 +" + won(p.over));
   return `${q.n}명 기준 1인 약 <span class="v">${won(p.per_person)}</span><span class="tag">${tag}</span>`;
 }
 function seedPick(arr, salt) {
@@ -1023,7 +1096,7 @@ function renderToday() {
       r => `${gradeName(r)} · 차량 ${Math.round(r.access.drive_min)}분 · 1인 ${won(r.budget.solo_min ?? r.budget.combo.per_person)}`],
     ["만원 이하 한끼", seedPick(near.filter(r => (r.budget.solo_min ?? 1e9) <= 10000 && r.score.grade >= 1), "cheap"),
       r => `${esc(r.category.sub || r.category.main)} · 1인 ${won(r.budget.solo_min)}`],
-    ["퇴근 후 미사역 회식", seedPick(all.filter(r => r.party && partyCalc(r, "team").grade >= 2 && misaWalk(r) <= 10), "party"),
+    ["퇴근 후 숙소 근처 회식", seedPick(all.filter(r => r.party && partyCalc(r, "team").grade >= 2 && misaWalk(r) <= 10), "party"),
       r => `팀 회식 ${GRADE[partyCalc(r, "team").grade].L}등급 · ${MISA.label} 도보 ${misaWalk(r)}분`],
   ].filter(x => x[1]);
   el.hidden = !slots.length;
@@ -1046,7 +1119,14 @@ function render() {
   renderToday();
   const list = filtered();
   $("#count").textContent = `${list.length}곳`;
-  if (!list.length) { $("#list").innerHTML = '<div class="empty">조건에 맞는 식당이 없습니다. 필터를 줄여 보세요.</div>'; return; }
+  if (!list.length) {
+    let msg = "조건에 맞는 식당이 없습니다. 필터를 줄여 보세요.";
+    if (S.zones.has("me") && ME.pos) {
+      const nr = S.data.restaurants.reduce((m, r) => meKm(r.geo) < meKm(m.geo) ? r : m, S.data.restaurants[0]);
+      msg = `내 위치에서 걸어서 ${ME.walkMax}분 안에 등록된 식당이 없습니다.` + (nr ? ` 가장 가까운 곳은 ${nr.name} (${meLabel(nr.geo, "")})입니다. '내 주변'을 끄고 정렬을 '내 위치 가까운순'으로 보세요.` : "");
+    }
+    $("#list").innerHTML = `<div class="empty">${esc(msg)}</div>`; return;
+  }
   $("#list").innerHTML = list.map(r => {
     const e = eff(r), graded = e.grade != null, pq = PM() && r.party ? e : null;
     const tip = (r.tips || [])[0];
@@ -1056,8 +1136,10 @@ function render() {
         <div class="score">${plaque(r, false, e)}${graded ? `<div class="pts">${e.total}점</div>` : ""}</div>
       </div>
       <div class="facts">
-        ${showMisa() ? `<span class="fact">${ICON.clock}${MISA.label} 도보 ${misaWalk(r)}분</span>` : `<span class="fact">${ICON.car}현장에서 ${Math.round(r.access.drive_min)}분</span>`}
+        ${S.mode === "dinner" && r.dinner?.ok ? `<span class="fact">${ICON.clock}마감 ${esc(r.dinner.close || "-")}${r.dinner.last_order ? "(주문 " + esc(r.dinner.last_order) + ")" : ""}</span>${r.dinner.solo_menu ? `<span class="fact">1인 ${esc(r.dinner.solo_menu)}</span>` : ""}` : ""}
+        ${showMe() ? `<span class="fact">${ICON.clock}${meLabel(r.geo)}</span>` : showMisa() ? `<span class="fact">${ICON.clock}${MISA.label} 도보 ${misaWalk(r)}분</span>` : `<span class="fact">${ICON.car}현장에서 ${Math.round(r.access.drive_min)}분</span>`}
         <span class="fact">${ICON.park}${esc(parkLabel(r.parking.type))}</span>
+        ${(q => q ? `<span class="fact"><span class="stars">★</span>직원 ${q.avg ?? "-"} · ${q.count}명</span>` : "")(stf(r))}
         ${closedToday(r) ? `<span class="fact off">오늘(${TODAY}) 휴무</span>` : ""}
         ${S.mode === "speed" ? `<span class="fact">${ICON.clock}왕복+식사 약 ${r.est_lunch_min}분</span>` : ""}
       </div>
@@ -1098,7 +1180,7 @@ function drawDetail() {
   <header class="navy sig">
     <button class="close cut-s cutb" data-act="close">닫기</button>
     <h2>${esc(r.name)}</h2>
-    <div class="sub">${esc(r.category.main)}${r.category.sub ? " · " + esc(r.category.sub) : ""} · ${esc(zoneLabel(r.access.zone))} · 차량 ${Math.round(r.access.drive_min)}분${r.access.drive_src === "est" ? "(추정)" : ""}${misaWalk(r) <= 25 ? ` · ${MISA.label} 도보 ${misaWalk(r)}분` : ""}</div>
+    <div class="sub">${esc(r.category.main)}${r.category.sub ? " · " + esc(r.category.sub) : ""} · ${esc(zoneLabel(r.access.zone))} · 차량 ${Math.round(r.access.drive_min)}분${r.access.drive_src === "est" ? "(추정)" : ""}${misaWalk(r) <= 25 ? ` · ${MISA.label} 도보 ${misaWalk(r)}분` : ""}${ME.pos ? " · " + meLabel(r.geo) : ""}</div>
     <div class="sub">${esc(r.address)}${r.reg_name ? ` · 등록 상호 ${esc(r.reg_name)}` : ""}${r.geo && r.geo.approx ? ' <span class="tag">위치 대략 · 거리 오차 있음</span>' : ""}</div>
     ${badgeRow(r, true)}
     <div class="acts">
@@ -1114,8 +1196,9 @@ function drawDetail() {
     <div class="totline">
       ${plaque(r, true)}
       <div><div class="gdesc">${graded ? GRADE[sc.grade].L + "등급 · " + GRADE[sc.grade].desc : "아직 근거가 부족한 집"}</div>
-      <div class="meta" style="padding:2px 0 0">${graded ? sc.total + "점 · " : ""}근거 ${sc.evidence ?? "-"}건 · 신뢰도 ${({ high: "높음", mid: "보통", low: "낮음" })[sc.confidence]}</div></div>
+      <div class="meta" style="padding:2px 0 0">${graded ? sc.total + "점 · " : ""}근거 ${sc.evidence ?? "-"}건 · 신뢰도 <span class="conf ${esc(sc.confidence)}">${({ high: "높음", mid: "보통", low: "낮음" })[sc.confidence] || "-"}</span></div></div>
     </div>
+    ${LIC_ONLY(r) ? "" : evidHtml(r)}
     ${LIC_ONLY(r) ? `<div class="note" style="margin:-4px 0 8px">현장 인근에서 영업 중인 일반음식점(공공데이터 인허가 기준)이라 목록에 넣었습니다. 아직 후기·메뉴를 모으지 못해 점수와 등급을 매기지 않았습니다. 다녀오신 분이 리뷰를 남기면 다음 갱신 때 평가에 반영됩니다.</div>` : !graded ? `<div class="note" style="margin:-4px 0 8px">광고가 아닌 근거가 부족해 등급을 매기지 않았습니다. 아래 점수는 참고용입니다.</div>` : ""}
     ${LIC_ONLY(r) ? "" : parts.map(([k, lab]) => { const p = sc.parts[k]; const by = p.by.replace("rule+", "");
       const byTxt = p.by.startsWith("rule+") ? "규칙 계산 + " + (BY_LABEL[by] || by) : (BY_LABEL[p.by] || p.by);
@@ -1125,11 +1208,12 @@ function drawDetail() {
     <div class="legend legend-box">${legendHtml()}</div>
     ${r.flags.length ? `<div style="margin-top:10px">${r.flags.map(f => `<div class="warn">주의 · ${esc(f.label)} (근거 ${f.n})</div>`).join("")}</div>` : ""}
   </section>
+  <section class="sec stf" id="staffSec" hidden></section>
 
   ${r.party ? `<section class="sec">
     <h3><span class="l">회식</span> <span class="b">평가</span></h3>
     ${["team", "all"].map(k => { const q = partyCalc(r, k), P = { taste: "맛", menu: "회식 메뉴", budget: "예산", seat: "자리", location: "위치", mood: "분위기·서비스" };
-      return `<div class="totline" style="margin-top:8px">${plaque(r, false, q)}<div><div class="gdesc" style="font-size:15px">${esc(q.label)} · ${q.n}명 · ${q.soft ? "예산 제한 없음(1인 " + won(q.per_person_cap) + "선 참고)" : "총 " + won(PCFG(k).total || q.per_person_cap * q.n) + " (1인 " + won(q.per_person_cap) + ")"} 기준</div>
+      return `<div class="totline" style="margin-top:8px">${plaque(r, false, q)}<div><div class="gdesc" style="font-size:15px">${esc(q.label)} · ${q.n}명 · ${q.soft ? "1인 상한선 " + won(q.per_person_cap) + " (총 " + won(q.per_person_cap * q.n) + ")" : "총 " + won(PCFG(k).total || q.per_person_cap * q.n) + " (1인 " + won(q.per_person_cap) + ")"} 기준</div>
       <div class="meta" style="padding:2px 0 0">${q.grade == null && k === "all" ? "전체 회식 후보 아님 · " : ""}${q.total}점${q.plan ? " · 예상 1인 " + won(q.plan.per_person) : ""}${q.cut ? " · " + esc(q.cut) : ""}</div></div></div>
       ${Object.entries(q.parts).map(([pk, p]) => `<div class="bar"><span>${P[pk]}</span><span class="tr"><span class="fi" style="width:${Math.round(p.pt / p.max * 100)}%"></span></span><span style="text-align:right">${p.pt}/${p.max}</span><span class="by"></span></div>`).join("")}
       ${q.plan ? `<div class="note">예상 주문 ${q.plan.items.map(esc).join(" + ")} · 총 ${won(q.plan.total)}</div>` : ""}`; }).join("")}
@@ -1148,8 +1232,10 @@ function drawDetail() {
     <h3><span class="l">이용</span> <span class="b">정보</span></h3>
     <dl class="kv">
       <dt>주차</dt><dd>${esc(parkLabel(pk.type))}${pk.note ? " · " + esc(pk.note) : ""}${pk.peak ? ` · 점심 피크 난이도 ${pk.peak}/5` : ""}${pk.suv_ok === true ? " · 큰 차 가능" : pk.suv_ok === false ? " · 큰 차 불편" : ""}</dd>
-      <dt>영업</dt><dd>${h.lunch_open ? esc(h.lunch_open) + " 오픈" : "오픈 시간 미확인"}${h.break_time ? " · 브레이크 " + esc(h.break_time) : ""}${h.closed ? " · " + esc(h.closed) + "요일 휴무" : ""}</dd>
-      <dt>점심 소요</dt><dd>왕복 + 식사 약 ${r.est_lunch_min}분</dd>
+      <dt>영업</dt><dd>${h.lunch_open ? esc(h.lunch_open) + " 오픈" : "오픈 시간 미확인"}${h.break_time ? " · 브레이크 " + esc(h.break_time) : ""}${h.close ? " · 마감 " + esc(h.close) : ""}${h.last_order ? "(주문 " + esc(h.last_order) + ")" : ""}${h.closed ? " · " + esc(h.closed.split("").join("·")) + "요일 휴무" : ""}</dd>
+      <dt>점심 소요</dt><dd>${r.tpo.solo === 0 && r.tpo.speed50 === 0 && h.lunch_open ? "점심 장사 안 함 (" + esc(h.lunch_open) + " 오픈)" : `왕복 + 주차 + 식사 약 ${r.est_lunch_min}분`}</dd>
+      ${r.dinner && misaWalk(r) <= 20 ? `<dt>저녁 혼밥</dt><dd>${r.dinner.ok ? `<b>가능</b> · ${esc(r.dinner.why.join(" · "))}${r.dinner.seat ? " · 혼자 앉기 편함" : ""}${r.dinner.drink ? " · 혼술 가능" : ""}`
+        : `<span style="color:var(--mute)">해당 안 됨 · ${esc(r.dinner.fails.join(" · "))}</span>`}</dd>` : ""}
       ${S.data.golf && r.geo && misaWalk(r) <= MISA.walkMax ? (([w, g]) => g ? `<dt>2차 골프</dt><dd><button class="golf2" data-act="golf2">${esc(g.name)} · 도보 ${w}분</button></dd>` : "")(golfNearest(r.geo, 1)[0] || []) : ""}
       ${r.phone ? `<dt>전화</dt><dd><a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></dd>` : ""}
     </dl>
@@ -1165,10 +1251,283 @@ function drawDetail() {
   <section class="sec beige" id="nbSec"></section>
   <section class="sec sky" id="teamSec"></section>
 
-  ${r.refs.length ? `<section class="sec refs"><h3><span class="l">근거</span> <span class="b">원문 링크</span></h3>
-    ${r.refs.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.domain)}<span>${esc(x.date || "")}${x.ad ? " · 광고 표식" : ""}</span></a>`).join("")}</section>` : ""}
   <div class="foot">AI 요약 기반 · 실제와 다를 수 있음</div><div style="height:28px"></div>`;
-  drawNbbang(); drawTeam();
+  drawNbbang(); drawTeam(); drawStaff({ el: $("#staffSec"), r: CUR.r, kind: "eat" });
+}
+
+/* ── 근거 내역 ─────────────────────────────────────────── */
+const SRC_NAME = { "diningcode.com": "다이닝코드", "siksinhot.com": "식신", "polle.com": "폴레", "daangn.com": "당근", "town.daangn.com": "당근",
+  "tabling.co.kr": "테이블링", "mangoplate.com": "망고플레이트", "autoreserve.com": "오토리저브", "soonwidot.co.kr": "순위닷",
+  "tripadvisor.co.kr": "트립어드바이저", "tripadvisor.com": "트립어드바이저", "trip.com": "트립닷컴", "triple.guide": "트리플",
+  "app.catchtable.co.kr": "캐치테이블", "catchtable.co.kr": "캐치테이블", "korean.visitkorea.or.kr": "대한민국 구석구석", "visitkorea.or.kr": "대한민국 구석구석",
+  "hanam.go.kr": "하남시청", "ehanam.net": "하남신문", "blog.daum.net": "다음 블로그", "instagram.com": "인스타그램", "starfield.co.kr": "스타필드",
+  "kyeongin.com": "경인일보", "keyzard.cc": "블로그 모음", "fanmaum.com": "팬마음", "sample.invalid": "샘플" };
+const srcName = d => { d = String(d || "").replace(/^(www|m|kr)\./, ""); return SRC_NAME[d] || (/tistory\.com$/.test(d) ? "티스토리 블로그" : /imbc\.com$/.test(d) ? "MBC" : d); };
+function evidHtml(r) {
+  const sc = r.score, why = sc.conf_why;
+  const live = stf(r), batchN = r.staff?.count || 0, liveN = SF.sum[r.id]?.count || 0;
+  const srcs = (r.refs || []).length ? `<div class="srcs">${r.refs.map(x => { const nm = esc(srcName(x.domain)) + (x.date ? ` <small>${esc(String(x.date).slice(0, 7))}</small>` : "");
+      return x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener"${x.ad ? ' class="ad" title="광고 표식"' : ""}>${nm}</a>` : `<span${x.ad ? ' class="ad"' : ""}>${nm}</span>`; }).join("")}</div>` : "";
+  if (!why) return srcs ? `<details class="evid"><summary>근거 출처 보기</summary>${srcs}</details>` : "";
+  const W = S.data.meta.conf_levels || {}, hi = W.high || 6, mid = W.mid || 4;
+  const have = new Set(why.map(x => x.k));
+  const miss = [["rating", "평점·다코점수"], ["cert", "인증·방송·업력"], ["menu", "메뉴 가격 2개 이상"], ["hours", "영업시간"], ["staff", "직원 평가"]].filter(([k]) => !have.has(k));
+  return `<details class="evid"><summary>근거 내역 · 신뢰도 ${sc.conf_pt ?? "-"}점</summary>
+    <ul>${why.map(x => `<li class="${x.pt < 0 ? "neg" : ""}"><span>${esc(x.label)}</span><b>${x.pt > 0 ? "+" : ""}${x.pt}</b></li>`).join("")}
+      ${miss.map(([, l]) => `<li class="no"><span>${esc(l)} 없음</span><b>0</b></li>`).join("")}
+      <li class="tot"><span>합계 (${hi}점↑ 높음 · ${mid}점↑ 보통)</span><b>${sc.conf_pt}</b></li></ul>
+    ${srcs}
+    ${liveN > batchN ? `<div class="note">직원 평가 ${liveN}건이 새로 들어와 있습니다. 점수·신뢰도에는 다음 갱신 때 반영됩니다.</div>` : ""}
+    <div class="note">신뢰도는 점수가 맞을 확률이 아니라 근거가 얼마나 많고 다양한지입니다. 직원 평가가 가장 크게 올려 줍니다(1건 +2점).</div></details>`;
+}
+
+/* ── 직원 평가 — Firebase(기본) 또는 구글 시트(gas/Code.gs) ── */
+const SF_TEAMS = ["공사", "공무", "안전", "품질", "관리", "설계", "협력사", "기타"];
+const SF_TAGS = ["#재방문각", "#50분컷", "#양많음", "#법카넉넉", "#혼밥가능", "#회식강추", "#룸있음", "#주차편함", "#주차헬", "#웨이팅있음"];
+const SF_VISIT = ["점심", "저녁", "회식", "혼밥"];
+const SF_TAGS_G = ["#재방문각", "#혼자치기좋음", "#단체실좋음", "#기계최신", "#가격착함", "#늦게까지", "#주차편함", "#그린좋음", "#예약쉬움", "#직원친절"];
+const SF_VISIT_G = ["혼자", "2차", "라운딩", "연습"];
+const sfTags = () => SF.ctx?.kind === "golf" ? SF_TAGS_G : SF_TAGS;
+const sfVisits = () => SF.ctx?.kind === "golf" ? SF_VISIT_G : SF_VISIT;
+const SF_FIX = ["폐업", "휴업", "이전", "가격변동", "영업시간", "주차", "기타"];
+const SF = { kind: "", url: "", sum: {}, rv: {}, form: null, f: null, busy: false, ctx: null };
+const staffOn = () => !!SF.kind && !S.sample && (SF.kind === "fb" || !!S.code);
+// 직원 평점: 실시간 우선, 없으면 월간 갱신 데이터
+const stf = r => { const s = SF.sum[r.id]; return s && s.count ? s : (r.staff && r.staff.count ? r.staff : null); };
+const starTxt = v => "★★★★★".slice(0, Math.round(v || 0)) + "☆☆☆☆☆".slice(0, 5 - Math.round(v || 0));
+// 화면에서 먼저 막는 표현 (서버 규칙과 같은 기준)
+const SF_BAD = /씨발|씨바|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|개새|좆|존나|지랄|염병|닥쳐|꺼져|미친놈|미친년/;
+const SF_LINK = /https?:\/\/|www\.|[0-9]{2,4}-[0-9]{3,4}-[0-9]{4}|[a-z0-9._-]+@[a-z0-9-]+\./i;
+const sfTextErr = s => SF_BAD.test(s) ? "사용할 수 없는 표현이 있습니다." : SF_LINK.test(s) ? "링크·전화번호·이메일은 쓸 수 없습니다." : "";
+
+/* Firebase (Firestore REST + 익명 로그인) — 라이브러리 없이 fetch 로만 */
+const FB = { key: "", pid: "", space: "", auth: "", token: "", db: "", tok: "", exp: 0, uid: "" };
+function fbSetup(c) {
+  Object.assign(FB, { key: c.key, pid: c.pid, space: c.space, tok: "", exp: 0 });
+  FB.auth = c.emu ? `${c.emu.auth}/identitytoolkit.googleapis.com/v1` : "https://identitytoolkit.googleapis.com/v1";
+  FB.token = c.emu ? `${c.emu.auth}/securetoken.googleapis.com/v1` : "https://securetoken.googleapis.com/v1";
+  FB.db = c.emu ? `${c.emu.db}/v1` : "https://firestore.googleapis.com/v1";
+}
+async function fbAuth() {
+  if (FB.tok && Date.now() < FB.exp - 60000) return FB.tok;
+  const rt = store.get("fb_rt_" + FB.pid, "");
+  if (rt) {   // 같은 폰이면 같은 익명 사용자 유지 (본인 글 수정·삭제용)
+    try {
+      const r = await fetch(`${FB.token}/token?key=${FB.key}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(rt) });
+      const j = await r.json();
+      if (j.id_token) { FB.tok = j.id_token; FB.uid = j.user_id; FB.exp = Date.now() + (+j.expires_in) * 1000; store.set("fb_rt_" + FB.pid, j.refresh_token); return FB.tok; }
+    } catch (e) { /* 새로 로그인 */ }
+  }
+  const r = await fetch(`${FB.auth}/accounts:signUp?key=${FB.key}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
+  const j = await r.json();
+  if (!j.idToken) throw new Error(j.error?.message || "AUTH");
+  FB.tok = j.idToken; FB.uid = j.localId; FB.exp = Date.now() + (+j.expiresIn) * 1000; store.set("fb_rt_" + FB.pid, j.refreshToken);
+  return FB.tok;
+}
+const fbRoot = () => `projects/${FB.pid}/databases/(default)/documents`;
+const fbVal = v => "stringValue" in v ? v.stringValue : "integerValue" in v ? +v.integerValue : "doubleValue" in v ? +v.doubleValue
+  : "timestampValue" in v ? v.timestampValue : "arrayValue" in v ? (v.arrayValue.values || []).map(fbVal) : null;
+const fbEnc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v == null ? { nullValue: null } : Array.isArray(v)
+  ? { arrayValue: { values: v.map(x => ({ stringValue: String(x) })) } } : Number.isInteger(v) ? { integerValue: String(v) } : { stringValue: String(v) }]));
+async function fbList(coll) {
+  const tok = await fbAuth(), out = [];
+  let page = "";
+  for (let i = 0; i < 20; i++) {
+    const r = await fetch(`${FB.db}/${fbRoot()}/sites/${FB.space}/${coll}?pageSize=300${page ? "&pageToken=" + encodeURIComponent(page) : ""}`, { headers: { Authorization: "Bearer " + tok } });
+    const j = await r.json(); if (j.error) throw new Error(j.error.status || "READ");
+    for (const d of j.documents || []) out.push({ _id: d.name.split("/").pop(), ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, fbVal(v)])) });
+    page = j.nextPageToken || ""; if (!page) break;
+  }
+  return out;
+}
+async function fbWrite(coll, id, data) {   // 작성 시각은 서버 시각으로 (규칙에서 확인)
+  const tok = await fbAuth();
+  const w = { update: { name: `${fbRoot()}/sites/${FB.space}/${coll}/${id}`, fields: fbEnc(data) },
+    updateTransforms: [{ fieldPath: "updated_at", setToServerValue: "REQUEST_TIME" }] };
+  const r = await fetch(`${FB.db}/${fbRoot()}:commit`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: JSON.stringify({ writes: [w] }) });
+  const j = await r.json(); if (j.error) throw new Error(j.error.status || "WRITE");
+}
+async function fbDelete(coll, id) {
+  const r = await fetch(`${FB.db}/${fbRoot()}/sites/${FB.space}/${coll}/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: "Bearer " + await fbAuth() } });
+  if (!r.ok) throw new Error("DELETE");
+}
+// 전체 평가를 한 번에 받아 식당별로 묶음 (10분 캐시 — 무료 한도 절약)
+async function fbLoad(force) {
+  const ck = "fb_cache_" + FB.space.slice(0, 8);
+  let rows = store.get(ck, null);
+  if (force || !rows || Date.now() - rows.t > 600000) { rows = { t: Date.now(), rows: await fbList("reviews") }; store.set(ck, rows); }
+  else await fbAuth().catch(() => {});
+  const sum = {}, rv = {};
+  for (const d of rows.rows) {
+    if (!d.place_id || !d.rating) continue;
+    const v = { id: d._id, uid: d.uid, at: d.updated_at ? new Date(d.updated_at).toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }) : "",
+      nickname: d.nickname, team: d.team, rating: d.rating, tags: d.tags || [], comment: d.comment, visit_type: d.visit_type,
+      menu_eaten: d.menu_eaten || "", spent_pp: d.spent_pp || null, wait_min: null, _t: d.updated_at || "" };
+    (rv[d.place_id] = rv[d.place_id] || []).push(v);
+  }
+  for (const [pid, L] of Object.entries(rv)) {
+    L.sort((a, b) => b._t.localeCompare(a._t));
+    const tags = {}; L.forEach(v => v.tags.forEach(x => (tags[x] = (tags[x] || 0) + 1)));
+    sum[pid] = { count: L.length, avg: Math.round(L.reduce((a, v) => a + v.rating, 0) / L.length * 10) / 10, last: L[0].at,
+      top_tags: Object.entries(tags).sort((a, b) => b[1] - a[1]).slice(0, 3) };
+  }
+  SF.sum = sum; SF.rv = rv;
+}
+
+/* 구글 시트 (Apps Script) — 예비 */
+function authorId() {
+  let a = store.get("author", "");
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(a)) {
+    const b = new Uint8Array(18); crypto.getRandomValues(b);
+    a = btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    store.set("author", a);
+  }
+  return a;
+}
+async function sfGet(params) { return (await fetch(SF.url + "?" + new URLSearchParams({ ...params, code: S.code }))).json(); }
+async function sfPost(body) {   // text/plain 로 보내 사전 확인 요청 없이 Apps Script 로 전달
+  return (await fetch(SF.url, { method: "POST", body: JSON.stringify({ ...body, code: S.code, author: authorId() }) })).json();
+}
+
+async function staffInit(force) {
+  const m = S.data?.meta || {};
+  if (m.staff_fb && m.staff_fb.key && m.staff_fb.space) { SF.kind = "fb"; fbSetup(m.staff_fb); }
+  else if (CFG.staffApi || m.staff_api) { SF.kind = "gas"; SF.url = String(CFG.staffApi || m.staff_api).trim(); }
+  else SF.kind = "";
+  if (!staffOn()) return;
+  try {
+    if (SF.kind === "fb") await fbLoad(force);
+    else { const j = await sfGet({ action: "summary" }); if (!j.ok) return; SF.sum = j.summary || {}; if (j.notice) toast(j.notice, 5000); }
+    render(); if (SF.ctx && SF.ctx.el && SF.ctx.el.isConnected) drawStaff();
+  } catch (e) { /* 연결 실패 — 평가 기능만 쉼 */ }
+}
+const sfMine = v => SF.kind === "fb" ? v.uid === FB.uid : new Set(store.get("my_reviews", [])).has(v.id);
+function drawStaff(ctx) {
+  if (ctx) { if (!SF.ctx || SF.ctx.r.id !== ctx.r.id) SF.form = null; SF.ctx = ctx; }
+  if (!SF.ctx) return;
+  const { el, r, kind } = SF.ctx;
+  if (!el || !el.isConnected) return;
+  if (!staffOn() || (kind === "golf" && SF.kind !== "fb")) { el.hidden = true; el.innerHTML = ""; return; }
+  const s = stf(r);
+  let list = SF.rv[r.id];
+  if (SF.kind === "fb") list = list || [];
+  else if (list === undefined) {
+    SF.rv[r.id] = null;
+    sfGet({ action: "reviews", place_id: r.id }).then(j => { SF.rv[r.id] = j.ok ? j.reviews : []; }).catch(() => { SF.rv[r.id] = []; })
+      .finally(() => { if (SF.ctx && SF.ctx.r.id === r.id) drawStaff(); });
+  }
+  const mine = (list || []).find(sfMine);
+  el.hidden = false;
+  el.innerHTML = `${kind === "golf" ? `<div class="gvsec">직원 평가<small>다녀온 직원의 별점·한 줄 평</small></div>` : `<h3><span class="l">직원</span> <span class="b">평가</span></h3>`}
+    ${s ? `<div class="sum"><span class="avg">${s.avg ?? "-"}</span><span class="stars">${starTxt(s.avg)}</span><span class="note" style="margin:0">${s.count}명 평가${(s.top_tags || []).length ? " · " + s.top_tags.map(t => esc(t[0])).join(" ") : ""}</span></div>`
+      : `<div class="note" style="margin-top:0">아직 직원 평가가 없습니다. 다녀오셨다면 첫 평가를 남겨 주세요.</div>`}
+    ${SF.form === "review" ? sfReviewForm(!!mine) : SF.form === "fix" ? sfFixForm() :
+      `<div class="hbtns"><button class="pri" data-sf="review">${mine && SF.kind === "fb" ? "내 평가 수정" : "평가 남기기"}</button><button data-sf="fix">정보가 달라요</button></div>`}
+    ${list == null ? `<div class="note">평가 불러오는 중…</div>` : list.slice(0, 20).map(v => `<div class="rv">
+      <div class="h"><span><span class="stars">${starTxt(v.rating)}</span> ${esc(v.nickname)} · ${esc(v.team)} · ${esc(v.visit_type)}</span><span>${esc(v.at)}${sfMine(v) ? ` · <button class="del" data-sfdel="${esc(v.id)}">삭제</button>` : ""}</span></div>
+      <div>${esc(v.comment)}</div>
+      ${(v.tags || []).length || v.menu_eaten || v.spent_pp ? `<div class="t">${(v.tags || []).map(x => `<i>${esc(x)}</i>`).join("")}${v.menu_eaten ? `<i>${esc(v.menu_eaten)}</i>` : ""}${v.spent_pp ? `<i>1인 ${won(v.spent_pp)}</i>` : ""}${v.wait_min ? `<i>대기 ${v.wait_min}분</i>` : ""}</div>` : ""}
+    </div>`).join("")}
+    <div class="note">${SF.kind === "fb" ? "한 사람이 식당마다 1건씩 남기고, 다시 쓰면 내 평가가 수정됩니다. " : ""}평가 1건은 웹 출처 3건만큼 점수에 반영되고, 점수·등급은 다음 정기 갱신 때 바뀝니다. 실명·기기 정보는 저장하지 않습니다.</div>`;
+}
+function sfReviewForm(edit) {
+  const f = SF.f;
+  return `<div class="rform">
+    <div><span class="l">별점</span><div class="starpick">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-sfr="${n}" class="${n <= f.rating ? "on" : ""}" aria-label="${n}점">★</button>`).join("")}</div></div>
+    <div><span class="l">언제 갔나요</span><div class="seg">${sfVisits().map(v => `<button type="button" data-sfv="${v}" aria-pressed="${f.visit === v}">${v}</button>`).join("")}</div></div>
+    <div><span class="l">해당하는 것 <small>(최대 4개, 선택)</small></span><div class="tagpick">${sfTags().map(v => `<button type="button" data-sft="${esc(v)}" aria-pressed="${f.tags.has(v)}">${esc(v.slice(1))}</button>`).join("")}</div></div>
+    <div><span class="l">한 줄 평 <small>(2~60자)</small></span><input id="sfC" type="text" maxlength="60" placeholder="${SF.ctx?.kind === "golf" ? "예: 평일 밤 9시에도 바로 침, 기계 최신" : "예: 국물 진하고 12시 전엔 바로 앉음"}" value="${esc(f.comment)}"></div>
+    <div class="row2"><div><span class="l">${SF.ctx?.kind === "golf" ? "이용 내용" : "먹은 메뉴"} <small>(선택)</small></span><input id="sfM" type="text" maxlength="20" value="${esc(f.menu)}"></div>
+      <div><span class="l">1인 쓴 돈 <small>(선택)</small></span><input id="sfS" type="number" inputmode="numeric" min="0" max="500000" step="500" placeholder="원" value="${esc(f.spent)}"></div></div>
+    <div class="row2"><div><span class="l">닉네임</span><input id="sfN" type="text" maxlength="10" value="${esc(f.nickname)}"></div>
+      <div><span class="l">소속</span><select id="sfT"><option value="">선택</option>${SF_TEAMS.map(v => `<option${f.team === v ? " selected" : ""}>${v}</option>`).join("")}</select></div></div>
+    <input id="sfHp" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="err" id="sfErr"></div>
+    <div class="hbtns" style="margin-top:0"><button type="button" data-sf="cancel">취소</button><button type="button" class="pri" data-sf="send">${edit ? "수정" : "등록"}</button></div></div>`;
+}
+function sfFixForm() {
+  const f = SF.f;
+  return `<div class="rform">
+    <div><span class="l">무엇이 다른가요</span><div class="tagpick">${SF_FIX.map(v => `<button type="button" data-sfx="${v}" aria-pressed="${f.type === v}">${v}</button>`).join("")}</div></div>
+    <div><span class="l">내용 <small>(선택, 100자)</small></span><input id="sfD" type="text" maxlength="100" placeholder="예: 12월부터 일요일 휴무로 바뀜"></div>
+    <input id="sfHp" class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="err" id="sfErr"></div>
+    <div class="hbtns" style="margin-top:0"><button type="button" data-sf="cancel">취소</button><button type="button" class="pri" data-sf="sendfix">보내기</button></div></div>`;
+}
+function sfKeep() {     // 다시 그리기 전에 입력값 보관
+  const f = SF.f; if (!f) return;
+  const v = id => ($(id) ? $(id).value : undefined);
+  if (v("#sfC") !== undefined) { f.comment = v("#sfC"); f.menu = v("#sfM"); f.spent = v("#sfS"); f.nickname = v("#sfN"); f.team = v("#sfT"); }
+}
+async function sfClick(t) {
+  if (!SF.ctx) return;
+  const r = SF.ctx.r, d = t.dataset, f = SF.f;
+  if (d.sf === "review" || d.sf === "fix") {
+    const mine = SF.kind === "fb" ? (SF.rv[r.id] || []).find(sfMine) : null;
+    SF.form = d.sf;
+    SF.f = { rating: mine?.rating || 0, visit: mine?.visit_type || (SF.ctx.kind === "golf" ? "혼자" : new Date().getHours() < 15 ? "점심" : "저녁"), tags: new Set(mine?.tags || []),
+      comment: mine?.comment || "", menu: mine?.menu_eaten || "", spent: mine?.spent_pp || "",
+      nickname: mine?.nickname || store.get("nick", ""), team: mine?.team || store.get("team", ""), type: "" };
+    drawStaff(); return;
+  }
+  if (d.sf === "cancel") { SF.form = null; drawStaff(); return; }
+  if (d.sfr) { f.rating = +d.sfr; t.parentNode.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.sfr <= f.rating)); return; }
+  if (d.sfv) { f.visit = d.sfv; t.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sfv === f.visit)); return; }
+  if (d.sft) {
+    if (f.tags.has(d.sft)) f.tags.delete(d.sft); else if (f.tags.size < 4) f.tags.add(d.sft); else return toast("태그는 4개까지 고를 수 있습니다.");
+    t.setAttribute("aria-pressed", f.tags.has(d.sft)); return;
+  }
+  if (d.sfx) { f.type = d.sfx; t.parentNode.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sfx === f.type)); return; }
+  if (d.sfdel) {
+    if (SF.busy) return; SF.busy = true;
+    try {
+      if (SF.kind === "fb") await fbDelete("reviews", d.sfdel);
+      else { const j = await sfPost({ action: "delete_review", review_id: d.sfdel }); if (!j.ok) throw new Error(j.msg || "지우지 못했습니다."); delete SF.rv[r.id]; }
+      toast("평가를 지웠습니다."); await staffInit(true); drawStaff();
+    } catch (e) { toast(/^[A-Z_]+$/.test(e.message) ? "지우지 못했습니다. 잠시 뒤 다시 시도하세요." : e.message); }
+    finally { SF.busy = false; }
+    return;
+  }
+  if (d.sf !== "send" && d.sf !== "sendfix") return;
+  if (SF.busy) return;
+  const err = m => { $("#sfErr").textContent = m; };
+  if ($("#sfHp").value) { SF.form = null; drawStaff(); return; }          // 봇
+  let write;
+  if (d.sf === "send") {
+    sfKeep();
+    const c = f.comment.trim(), nick = f.nickname.trim(), menu = f.menu.trim();
+    const spent = String(f.spent || "").trim() === "" ? null : Math.round(+f.spent);
+    if (!f.rating) return err("별점을 골라 주세요.");
+    if (c.length < 2) return err("한 줄 평을 2자 이상 적어 주세요.");
+    if (nick.length < 2) return err("닉네임을 2자 이상 적어 주세요.");
+    if (!f.team) return err("소속을 골라 주세요.");
+    if (spent != null && !(spent >= 0 && spent <= 500000)) return err("1인 쓴 돈은 0~500,000원으로 적어 주세요.");
+    const bad = sfTextErr(c) || sfTextErr(nick) || sfTextErr(menu); if (bad) return err(bad);
+    store.set("nick", nick); store.set("team", f.team);
+    const data = { place_id: r.id, place_name: r.name.slice(0, 40), nickname: nick, team: f.team, rating: f.rating, tags: [...f.tags],
+      comment: c, visit_type: f.visit, menu_eaten: menu, spent_pp: spent };
+    write = SF.kind === "fb" ? async () => { await fbAuth(); await fbWrite("reviews", `${r.id}_${FB.uid}`, { ...data, uid: FB.uid }); }
+      : async () => { const j = await sfPost({ action: "review", ...data, spent_pp: spent ?? "", party: "", wait_min: "", drive_min: "", hp: "" });
+          if (!j.ok) throw new Error(j.msg || "보내지 못했습니다."); store.set("my_reviews", [...store.get("my_reviews", []), j.id].slice(-100)); delete SF.rv[r.id]; };
+  } else {
+    if (!f.type) return err("무엇이 다른지 골라 주세요.");
+    const detail = $("#sfD").value.trim(), bad = sfTextErr(detail); if (bad) return err(bad);
+    const data = { place_id: r.id, place_name: r.name.slice(0, 40), type: f.type, detail };
+    write = SF.kind === "fb" ? async () => { await fbAuth(); await fbWrite("fixes", `${r.id}_${FB.uid}_${Date.now()}`, { ...data, uid: FB.uid }); }
+      : async () => { const j = await sfPost({ action: "correction", ...data, hp: "" }); if (!j.ok) throw new Error(j.msg || "보내지 못했습니다."); };
+  }
+  SF.busy = true; t.disabled = true; t.textContent = "보내는 중";
+  try {
+    await write();
+    SF.form = null;
+    toast(d.sf === "send" ? "평가를 남겼습니다. 고맙습니다!" : "정정 내용을 보냈습니다. 확인 후 반영합니다.");
+    if (d.sf === "send") await staffInit(true);
+    drawStaff();
+  } catch (e) {
+    err(e.message === "PERMISSION_DENIED" ? "저장하지 못했습니다. 입력 내용을 확인해 주세요(링크·전화번호·욕설 불가)."
+      : /^[A-Z_]+$/.test(e.message) || e instanceof TypeError ? "연결이 끊겼습니다. 잠시 뒤 다시 시도하세요." : e.message);
+  } finally { SF.busy = false; if (t.isConnected) { t.disabled = false; t.textContent = d.sf === "send" ? "등록" : "보내기"; } }
 }
 
 function drawNbbang() {
@@ -1248,11 +1607,12 @@ function openRoulette() {
   $("#modal").hidden = false;
   if (CFG.weather && !RL.wxDone && S.data.meta.anchor?.lat) loadWeather();
 }
+const WX_CREDIT = `<a class="wxc" href="https://open-meteo.com/" target="_blank" rel="noopener">날씨 정보: Open-Meteo.com</a>`;   // CC BY 4.0 출처 표기
 async function loadWeather() {
   RL.wxDone = true;
   try {
     const a = S.data.meta.anchor;
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${a.lat}&longitude=${a.lng}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`).then(x => x.json());
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${(+a.lat).toFixed(2)}&longitude=${(+a.lng).toFixed(2)}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`).then(x => x.json());
     const t = r.current.temperature_2m, c = r.current.weather_code;
     const wet = (c >= 51 && c <= 67) || (c >= 71 && c <= 86) || c >= 95;
     const mode = wet ? "rain" : t <= -5 ? "cold" : null;
@@ -1272,7 +1632,7 @@ function drawRoulette() {
   const pool = rlPool(), p = RL.pick;
   $("#modalBox").innerHTML = `<button class="closex cut-s cutb" data-act="mclose">닫기</button>
     <h3><span class="l">점심</span> <span class="b">룰렛</span></h3>
-    <div class="wx">${esc(RL.wx)}</div>
+    <div class="wx">${esc(RL.wx)}${RL.wx ? " · " + WX_CREDIT : ""}</div>
     <div class="frow">${RMODES.map(m => `<button class="chip cut-s cutb" data-rm="${m.id}" aria-pressed="${RL.mode === m.id}">${m.label}</button>`).join("")}</div>
     <div class="reel" id="reel">${p ? `<div class="nm">${esc(p.name)}</div><div class="ds">${gradeName(p) ? '<span class="hl">' + gradeName(p) + "</span> · " : ""}${esc(p.category.sub || p.category.main)} · 차량 ${Math.round(p.access.drive_min)}분 · ${p.budget.solo_min ? "1인 " + won(p.budget.solo_min) + "부터" : "가격 미확인"}</div>`
       : `<div class="ds">후보 ${pool.length}곳 · 최근 3번 나온 곳 제외</div>`}</div>
@@ -1413,12 +1773,16 @@ function golfBody() {
   const G = S.data.golf;
   if (!G) return `<h3><span class="l">FUN</span> <span class="b">골프</span></h3><div class="note">골프 정보가 아직 없습니다. 다음 업데이트 후 다시 확인하세요.</div>`;
   const misaRs = S.data.restaurants.filter(r => misaWalk(r) <= MISA.walkMax).sort((a, b) => a.name.localeCompare(b.name, "ko"));
-  const from = H.gfrom && S.data.restaurants.find(r => r.id === H.gfrom);
-  const baseName = from ? from.name : G.station.label;
-  const sortNear = !!from || H.gsort === "near", sortParty = !from && H.gsort === "party";
-  const scr = G.screens.map(g => [from ? walkBetween(from.geo, g.geo) : g.walk_min, g]);
+  const meFrom = H.gfrom === "__me" && !!ME.pos;
+  const from = !meFrom && H.gfrom && S.data.restaurants.find(r => r.id === H.gfrom);
+  const baseName = meFrom ? "내 위치" : from ? from.name : G.station.label;
+  const sortNear = meFrom || !!from || H.gsort === "near", sortParty = !meFrom && !from && H.gsort === "party";
+  const scr = G.screens.map(g => [meFrom ? meWalk(g.geo) : from ? walkBetween(from.geo, g.geo) : g.walk_min, g]);
   if (sortNear) scr.sort((a, b) => a[0] - b[0]);
   else if (sortParty) scr.sort((a, b) => (b[1].score.party ?? 0) - (a[1].score.party ?? 0));
+  const wtxt = (w, g) => meFrom ? meLabel(g.geo) : `${esc(baseName)}에서 도보 ${w}분`;
+  const ranges = meFrom ? [...(G.ranges || [])].sort((a, b) => meKm(a.geo) - meKm(b.geo)) : G.ranges;
+  const ccs = meFrom ? [...(G.ccs || [])].sort((a, b) => meKm(a.geo) - meKm(b.geo)) : G.ccs;
   const FEAT_L = { 무빙: "무빙플레이트", 바닥스크린: "바닥스크린", 왼손: "좌타석", 퍼팅연습: "퍼팅연습", 샌드연습: "샌드연습", 단체실: "단체실", 새벽: "새벽영업", 주차: "주차", 장비보관: "장비보관", 의류대여: "의류대여", 프로레슨: "프로레슨" };
   const KEY_F = ["무빙", "바닥스크린", "단체실", "새벽"];
   const featRow = sc => sc?.feats ? `<span class="gfeat">${sc.feats.map(k => `<i${KEY_F.includes(k) ? ' class="k"' : ""}>${esc(FEAT_L[k] || k)}</i>`).join("")}${sc.feats_full ? "" : `<i class="u">시설 일부 미확인</i>`}</span>` : "";
@@ -1426,27 +1790,27 @@ function golfBody() {
   const srow = ([w, g]) => `<div class="grow gcard">
       <div class="gtop">${gchip(g.score)}<div class="gmain"><span class="nm">${sortNear || sortParty ? "" : g.rank + ". "}${esc(g.name)}</span>
         <span class="sm">${[g.brand, g.score?.rating ? `평점 ${g.score.rating.score} (${g.score.rating.n.toLocaleString("ko-KR")})` : "평점 정보 없음", g.hours].filter(Boolean).map(esc).join(" · ")}</span>
-        <span class="sm">${esc(baseName)}에서 도보 ${w}분${g.system ? " · " + esc(g.system) : ""}${g.rooms ? " · 룸 " + g.rooms + "개" : ""}${g.parking_n ? " · 주차 " + g.parking_n + "대" : ""}</span>${featRow(g.score)}${partsRow(g.score)}${g.spec_src ? `<span class="gparts">사양 출처: ${esc(g.spec_src.split("(")[0])}</span>` : ""}</div>
+        <span class="sm">${wtxt(w, g)}${g.system ? " · " + esc(g.system) : ""}${g.rooms ? " · 룸 " + g.rooms + "개" : ""}${g.parking_n ? " · 주차 " + g.parking_n + "대" : ""}</span>${featRow(g.score)}${partsRow(g.score)}${g.spec_src ? `<span class="gparts">사양 출처: ${esc(g.spec_src.split("(")[0])}</span>` : ""}</div>
       <div class="pr">${gPrice(g.price, G.month)}</div></div>
       ${gMaps(g)}${from ? "" : gEats(g.eats, "screen")}</div>`;
   const rrow = g => `<div class="grow gcard"><div class="gtop"><span class="gchip nx">연습</span><div class="gmain"><span class="nm">${esc(g.name)}</span>
-      <span class="sm">${[g.bays ? g.bays + "타석" : "", g.hours, "미사역 도보 " + g.walk_min + "분"].filter(Boolean).map(esc).join(" · ")}</span></div>
+      <span class="sm">${[g.bays ? g.bays + "타석" : "", g.hours, meFrom ? meLabel(g.geo) : "미사역 도보 " + g.walk_min + "분"].filter(Boolean).map(esc).join(" · ")}</span></div>
       <div class="pr">${gPrice(g.price, G.month)}</div></div>${gMaps(g)}${gEats(g.eats, "range")}</div>`;
-  const crow = g => `<div class="grow gcard"><div class="gtop">${gchip(g.score)}<div class="gmain"><span class="nm">${g.rank}. ${esc(g.name)}</span>
-      <span class="sm">${[g.area, g.holes ? g.holes + "홀" : "", g.type, "미사역에서 차로 약 " + g.drive_min + "분(추정)"].filter(Boolean).map(esc).join(" · ")}</span>
+  const crow = g => `<div class="grow gcard"><div class="gtop">${gchip(g.score)}<div class="gmain"><span class="nm">${meFrom ? "" : g.rank + ". "}${esc(g.name)}</span>
+      <span class="sm">${[g.area, g.holes ? g.holes + "홀" : "", g.type, meFrom ? "내 위치에서 " + kmTxt(meKm(g.geo)) : "미사역에서 차로 약 " + g.drive_min + "분(추정)"].filter(Boolean).map(esc).join(" · ")}</span>
       <span class="sm">${Object.entries(g.score.parts).map(([k, v]) => `${k} ${Math.round(v)}`).join(" · ")}</span></div>
       <div class="pr"><b style="color:var(--mute);font-weight:300">그린피</b><small>공식 요금표 확인</small></div></div>
       ${gMaps(g)}${gEats(g.eats, "cc")}</div>`;
   return `<h3><span class="l">FUN</span> <span class="b">골프</span></h3>
     <div class="note" style="margin:-6px 0 0">미사역 근처 스크린골프 ${G.screens.length}곳 · 연습장 · 가까운 골프장을 점수로 줄 세웠습니다. 카드마다 치고 나서 먹기 좋은 집을 같이 붙였습니다.</div>
     <div class="gsec">회식 2차 — 식당에서 바로 가려면</div>
-    <select class="gfrom" id="gFrom" aria-label="출발 식당"><option value="">출발 식당 고르기 (미사역 기준)</option>
+    <select class="gfrom" id="gFrom" aria-label="출발 위치"><option value="">출발 식당 고르기 (미사역 기준)</option><option value="__me"${meFrom ? " selected" : ""}>내 위치에서 출발 (GPS)</option>
       ${misaRs.map(r => `<option value="${esc(r.id)}"${r.id === H.gfrom ? " selected" : ""}>${esc(r.name)}</option>`).join("")}</select>
-    <div class="gsec">스크린골프 <small>${from ? esc(baseName) + "에서 가까운 순" : ""}</small></div>
-    ${from ? "" : `<div class="gsort"><button data-gs="rank" aria-pressed="${!sortNear && !sortParty}">종합 추천순</button><button data-gs="party" aria-pressed="${sortParty}">2차·단체순</button><button data-gs="near" aria-pressed="${sortNear}">가까운 순</button></div>`}
+    <div class="gsec">스크린골프 <small>${meFrom || from ? esc(baseName) + "에서 가까운 순" : ""}</small></div>
+    ${meFrom || from ? "" : `<div class="gsort"><button data-gs="rank" aria-pressed="${!sortNear && !sortParty}">종합 추천순</button><button data-gs="party" aria-pressed="${sortParty}">2차·단체순</button><button data-gs="near" aria-pressed="${sortNear}">가까운 순</button></div>`}
     ${scr.map(srow).join("")}
-    ${G.ranges?.length ? `<div class="gsec">연습장</div>${G.ranges.map(rrow).join("")}` : ""}
-    ${G.ccs?.length ? `<div class="gsec">가까운 골프장 <small>추천순</small></div>${G.ccs.map(crow).join("")}` : ""}
+    ${ranges?.length ? `<div class="gsec">연습장${meFrom ? " <small>내 위치에서 가까운 순</small>" : ""}</div>${ranges.map(rrow).join("")}` : ""}
+    ${ccs?.length ? `<div class="gsec">가까운 골프장 <small>${meFrom ? "내 위치에서 가까운 순 · 직선거리" : "추천순"}</small></div>${ccs.map(crow).join("")}` : ""}
     <details class="ginfo"><summary>점수 기준 보기</summary>
       <p><b>스크린골프 100점</b></p>
       <p>· 장비 25 — 기종 10(골프존 NX·프렌즈스크린 T/Q·SG골프 현행 주력 10, 골프존파크 8, 일반 골프존 6) · 무빙플레이트 6(경사 라이 재현) · 바닥스크린 4(퍼팅 라인) · 좌타석 2 · 퍼팅/샌드 연습 3<br>
@@ -1456,13 +1820,13 @@ function golfBody() {
       · 평판 25 — 김캐디 평점을 후기 수로 보정(후기 적으면 평균 쪽으로)</p>
       <p>시설은 김캐디 매장 정보의 시설 목록, 기종·룸 수·주차 대수는 SG골프 공식 매장정보와 teetime 매장정보 기준입니다. 목록을 다 못 본 곳은 확인 안 된 항목을 반만 인정하고, 공식 정보로 '없음'이 확인된 항목은 0점입니다. 기종은 투비전NX·SG P3+·프렌즈 T/Q 10, SG P3 9, 투비전플러스 8입니다. 새벽 1시 이후까지 열면 새벽영업으로 봅니다. 평점이 없으면 '보류', S는 85점 이상이면서 후기 300건 이상. '2차·단체' 점수는 단체실·새벽영업 40 · 도보 30 · 가격 15 · 평판 15로 따로 냅니다.</p>
       <p><b>골프장 100점</b> — 접근 40(차 15분 안 만점) · 비회원 이용 25(대중제 25 · 반회원제 20 · 회원제 8) · 규모 15(18홀) · 맛집 동선 20(골프장 근처나 미사역으로 돌아오는 길의 A·S 집). 그린피·코스 평판은 넣지 않았습니다.</p>
-      <p><b>식사 추천</b> — 밥슐랭 점수에서 거리만큼 뺀 값으로 고릅니다. 스크린은 걸어서 12분 안, 골프장은 근처 5km 안이거나 돌아오는 길에서 3km 안쪽.</p>
+      <p><b>식사 추천</b> — 맛집 점수에서 거리만큼 뺀 값으로 고릅니다. 스크린은 걸어서 12분 안, 골프장은 근처 5km 안이거나 돌아오는 길에서 3km 안쪽.</p>
       <p>요금은 ${esc(G.month)} 업체 게시가(18홀 1인)이고 요일·시간대·회원가에 따라 다릅니다. 예약 사이트 실시간 요금은 가져오지 않습니다.</p></details>`;
 }
 
 /* ── 골프 메인 화면(투화면) ───────────────────────────── */
 const GV = { kind: "screen", sel: 0, sort: "rank", open: true };
-const VIEWS = [["eat", "밥슐랭", "점심 · 회식"], ["golf", "골프", "스크린 · 라운딩"]];
+const VIEWS = [["eat", "맛집", "점심 · 회식"], ["golf", "골프", "스크린 · 라운딩"]];
 function renderViews() {
   $("#views").innerHTML = VIEWS.map(([id, b, s]) => `<button class="vbtn" data-view="${id}" aria-pressed="${(S.view || "eat") === id}"><b>${b}</b><small>${s}</small></button>`).join("");
   $("header.top .hero h1").innerHTML = S.view === "golf" ? '<span class="l">스크린 · 라운딩</span> <span class="b">골프</span>' : '<span class="l">점심 · 회식</span> <span class="b">가이드</span>';
@@ -1474,16 +1838,45 @@ function setView(v) {
   renderViews(); if (v === "golf") drawGolfView();
 }
 const gvWide = () => matchMedia("(min-width:860px)").matches;
+/* 상황별 보기 — 퇴근 후 혼자 · 회식 2차 · 주말 필드 · 연습장 (점수는 scripts/golf_modes.py) */
+const GMODES = [["solo", "퇴근 후 혼자", "스크린·연습장"], ["party", "회식 2차", "단체 스크린"], ["field", "주말 필드", "골프장"], ["range", "연습장", "정기 이용"], ["all", "전체 목록", ""]];
+const GKIND = { screens: "스크린", ranges: "연습장", ccs: "골프장" };
+function gvDefaultMode() {
+  const d = new Date(), wd = d.getDay(), h = d.getHours();
+  return wd === 0 || wd === 6 || (wd === 5 && h >= 15) ? "field" : "solo";
+}
+if (!GV.mode) GV.mode = gvDefaultMode();
 function gvItems() {
   const G = S.data.golf; if (!G) return [];
-  if (GV.kind === "cc") return G.ccs || [];
-  if (GV.kind === "range") return G.ranges || [];
-  const l = [...(G.screens || [])];
-  if (GV.sort === "party") l.sort((a, b) => (b.score.party ?? 0) - (a.score.party ?? 0));
-  else if (GV.sort === "near") l.sort((a, b) => a.walk_min - b.walk_min);
-  return l;
+  if (GV.mode === "all") {
+    const l = [...((GV.kind === "cc" ? G.ccs : GV.kind === "range" ? G.ranges : G.screens) || [])].map(g => ({ ...g, _kind: GV.kind === "cc" ? "ccs" : GV.kind === "range" ? "ranges" : "screens" }));
+    if (GV.sort === "me" && ME.pos) return l.sort((a, b) => meKm(a.geo) - meKm(b.geo));
+    if (GV.kind !== "screen") return l;
+    if (GV.sort === "party") l.sort((a, b) => (b.score.party ?? 0) - (a.score.party ?? 0));
+    else if (GV.sort === "near") l.sort((a, b) => a.walk_min - b.walk_min);
+    return l;
+  }
+  const l = [];
+  for (const k of ["screens", "ranges", "ccs"]) for (const g of G[k] || []) if (g.modes && g.modes[GV.mode]) l.push({ ...g, _kind: k });
+  if (GV.sort === "me" && ME.pos) return l.sort((a, b) => meKm(a.geo) - meKm(b.geo));
+  return l.sort((a, b) => (b.modes[GV.mode].grade != null) - (a.modes[GV.mode].grade != null) || b.modes[GV.mode].total - a.modes[GV.mode].total);
 }
 const gradeLetter = sc => sc?.grade == null ? "등급 보류" : GOLF_G[sc.grade] + "등급";
+const gClose = h => { const m = /(\d{1,2}):(\d{2})\s*[~\-]\s*(\d{1,2}):(\d{2})/.exec(h || ""); return /24시간/.test(h || "") ? "24시간" : m ? `~${m[3].padStart(2, "0")}:${m[4]}` : ""; };
+const gUnit = g => g._kind === "ranges" ? (g.rprice?.per_hour ? `1시간 ${won(g.rprice.per_hour)}` : g.rprice?.per_session ? `1회 ${won(g.rprice.per_session)}` : "요금 확인")
+  : (g.price_table?.weekday_night || g.price?.amount) ? `1인 ${won(g.price_table?.weekday_night || g.price.amount)}` : g.staff?.spent_median ? `직원 실지출 ${won(g.staff.spent_median)}` : "요금 확인";
+const VISIT_L = { yes: "비회원 주말 예약 가능", limited: "비회원 주말 제한적", no: "비회원 주말 어려움" };
+function gvLine(g, meS) {
+  const where = meS ? meLabel(g.geo, "내 위치 ") : g._kind === "ccs" ? `숙소에서 차 ${g.drive_home ?? g.drive_min}분` : (g.walk_home ?? g.walk_min) <= 20 ? `숙소 도보 ${g.walk_home ?? g.walk_min}분` : `숙소에서 차 ${g.drive_home}분`;
+  const st = g.staff?.count ? `직원 ★${g.staff.avg}·${g.staff.count}` : "";
+  if (GV.mode === "solo") return [GKIND[g._kind], where, gClose(g.hours), gUnit(g), g.solo ? "혼자 OK" : "", st];
+  if (GV.mode === "party") return [where, (g.feats || []).includes("단체실") ? "단체실" : "", g.rooms ? `룸 ${g.rooms}` : "", gClose(g.hours), (g.price_table?.weekday_night || g.price?.amount) ? `4인 ${won((g.price_table?.weekday_night || g.price.amount) * 4)}` : "", st];
+  if (GV.mode === "field") return [VISIT_L[g.visit?.weekend] || "비회원 예약 미확인", g.fees?.per_weekend ? `주말 1인 약 ${won(g.fees.per_weekend)}` : "주말 요금 확인", where, st];
+  if (GV.mode === "range") return [g.kind_detail || "연습장", g.bays ? g.bays + "타석" : "", where, gClose(g.hours), gUnit(g), st];
+  return g._kind === "ccs" ? [meS ? "내 위치 " + kmTxt(meKm(g.geo)) : `차 약 ${g.drive_min}분`, g.type, g.holes ? g.holes + "홀" : ""]
+    : g._kind === "ranges" ? [g.bays ? g.bays + "타석" : "", where] : [where, g.price ? won(g.price.amount) : "요금 확인", g.score?.rating ? `평점 ${g.score.rating.score}` : "평점 없음"];
+}
+const gvChip = g => GV.mode === "all" ? (g._kind === "ranges" ? '<span class="gchip nx">연습</span>' : gchip(g.score)) : gchip(g.modes[GV.mode]);
 function whyTable(sc) {
   if (!sc?.why) return `<div class="note">항목별 근거는 다음 갱신 때 표시됩니다.</div>`;
   return `<div class="why">${sc.why.map(c => `<div class="wcat"><div class="wh"><b>${esc(c.name)}</b><span class="bar"><i style="width:${Math.round(c.pt / c.max * 100)}%"></i></span><span class="n">${c.pt}<small>/${c.max}</small></span></div>
@@ -1495,7 +1888,7 @@ function gvEats(list, label, sub) {
   return `<div class="gvsec">${label}<small>${sub}</small></div>${list.map(e => {
     const r = S.data.restaurants.find(x => x.id === e.id); if (!r) return "";
     const how = e.walk_min != null ? `도보 ${e.walk_min}분` : e.from_cc_km <= 5 ? `골프장 ${e.from_cc_km}km` : `돌아오는 길 · 우회 ${e.detour_km}km`;
-    return `<button class="geat" data-open="${esc(e.id)}"><b>${esc(e.name)}</b> ${gradeName(r) ? `<i class="g${r.score.grade}">${GOLF_G[r.score.grade]}</i>` : ""} <span>밥슐랭 ${r.score.total}점</span><span style="display:block;font-size:12px;color:var(--mute)">${esc(e.cat)} · ${how}${e.solo ? " · 1인 " + won(e.solo) : ""}</span></button>`;
+    return `<button class="geat" data-open="${esc(e.id)}"><b>${esc(e.name)}</b> ${gradeName(r) ? `<i class="g${r.score.grade}">${GOLF_G[r.score.grade]}</i>` : ""} <span>맛집 ${r.score.total}점</span><span style="display:block;font-size:12px;color:var(--mute)">${esc(e.cat)} · ${how}${e.solo ? " · 1인 " + won(e.solo) : ""}</span></button>`;
   }).join("")}`;
 }
 function gvBoss(list) {
@@ -1508,36 +1901,90 @@ function gvBoss(list) {
       <span class="bw">${b.why.map(w => `${esc(w.name)} ${w.pt}`).join(" + ")} = ${b.total} · ${esc(b.cat)} · ${b.from_cc_km <= 8 ? `골프장 ${b.from_cc_km}km` : `미사역 가는 길 · 우회 ${b.detour_km}km`} · ${esc(parkLabel(b.parking))}</span></button>`;
   }).join("")}`;
 }
+function gvPrice(g) {
+  const G = S.data.golf;
+  if (g._kind === "ccs") {
+    const f = g.fees || {};
+    if (!f.green_weekend && !f.green_weekday) return `<div class="note">그린피는 공식 요금표 확인</div>`;
+    return `<table class="menu">${[["주중 그린피", f.green_weekday, f.weekday_range], ["주말 그린피", f.green_weekend, f.weekend_range], ["카트(팀)", f.cart], ["캐디(팀)", f.caddie]]
+      .filter(r => r[1]).map(([a, v, rg]) => `<tr><td>${a}</td><td class="p">${won(v)}</td><td class="s">${esc(rg || "")}</td></tr>`).join("")}
+      ${f.per_weekend ? `<tr><td><b>주말 1인 실비용</b></td><td class="p"><b>${won(f.per_weekend)}</b></td><td class="s">카트·캐디 4인 나눔</td></tr>` : ""}</table>
+      <div class="note">${esc(f.basis || "")} · 시즌·시간대에 따라 다릅니다.</div>`;
+  }
+  if (g._kind === "ranges") {
+    const p = g.rprice || {};
+    const rows = [["1시간", p.per_hour], ["1회", p.per_session], ["월", p.monthly]].filter(r => r[1]);
+    return rows.length || p.note ? `${rows.length ? `<table class="menu">${rows.map(([a, v]) => `<tr><td>${a}</td><td class="p">${won(v)}</td><td class="s"></td></tr>`).join("")}</table>` : ""}
+      <div class="note">${esc([p.session_note, p.monthly_note, p.note].filter(Boolean).join(" · "))}</div>` : `<div class="note">요금 미확인 — 다녀오셨다면 직원 평가에 '1인 쓴 돈'을 남겨 주세요.</div>`;
+  }
+  const t = g.price_table || {};
+  const rows = [["평일 주간", t.weekday_day], ["평일 야간", t.weekday_night], ["주말", t.weekend], ["새벽", t.dawn], ["9홀", t.nine]].filter(r => r[1]);
+  return rows.length ? `<table class="menu">${rows.map(([a, v]) => `<tr><td>${a}</td><td class="p">${won(v)}</td><td class="s">18홀 1인</td></tr>`).join("")}</table>`
+    : `<div class="note">${g.price ? `18홀 1인 게시가 ${won(g.price.amount)} (${esc(g.price.src)}, ${esc(G.month)}) · 시간대별 요금은 미공개` : "요금 미공개"}${g.staff?.spent_median ? ` · 직원 실지출 중간값 ${won(g.staff.spent_median)}` : ""}</div>`;
+}
 function gvDetail(g) {
-  const G = S.data.golf, k = GV.kind, sc = g.score;
-  const facts = k === "cc"
-    ? [g.area, g.holes ? g.holes + "홀" : "", g.type, `미사역에서 차 약 ${g.drive_min}분(추정)`]
-    : k === "range" ? [g.bays ? g.bays + "타석" : "", g.hours, `미사역 도보 ${g.walk_min}분`]
-    : [g.brand, g.system, g.rooms ? `룸 ${g.rooms}개` : "", g.parking_n ? `주차 ${g.parking_n}대` : "", g.hours, `미사역 도보 ${g.walk_min}분`];
-  const price = k === "cc" ? `<b style="color:var(--mute);font-weight:300">그린피</b><small>공식 요금표 확인</small>` : gPrice(g.price, G.month);
-  const party = sc?.party_why ? `<div class="gvsec">2차·단체 점수 ${sc.party}점<small>회식 뒤 2차로 갈 때</small></div><div style="font-size:13px">${sc.party_why.map(p => `${esc(p.label)} ${p.pt}<small style="color:var(--mute)">/${p.max}</small>`).join(" + ")} = <b>${sc.party}</b></div>` : "";
-  return `<div class="gvh">${k === "range" ? '<span class="gchip nx">연습</span>' : gchip(sc)}<div><h3>${esc(g.name)}</h3><span class="sm">${facts.filter(Boolean).map(esc).join(" · ")}</span>${sc?.rating ? `<span class="sm">평점 ${sc.rating.score} · 후기 ${sc.rating.n.toLocaleString("ko-KR")}건 (김캐디)</span>` : ""}</div><div class="pr">${price}</div></div>
+  const G = S.data.golf, k = g._kind, m = GV.mode, sc = m === "all" ? g.score : g.modes?.[m];
+  const facts = k === "ccs"
+    ? [g.area, g.holes ? g.holes + "홀" : "", g.type, `숙소에서 차 약 ${g.drive_home ?? g.drive_min}분(추정)`]
+    : k === "ranges" ? [g.kind_detail, g.bays ? g.bays + "타석" : "", g.hours, (g.walk_home ?? 99) <= 20 ? `숙소 도보 ${g.walk_home}분` : `숙소에서 차 약 ${g.drive_home}분`]
+    : [g.brand, g.system, g.rooms ? `룸 ${g.rooms}개` : "", g.parking_n ? `주차 ${g.parking_n}대` : "", g.hours, `숙소 도보 ${g.walk_home ?? g.walk_min}분`];
+  if (ME.pos) facts.push(k === "ccs" ? "내 위치에서 " + kmTxt(meKm(g.geo)) : meLabel(g.geo));
+  const visit = k === "ccs" && g.visit ? `<div class="gvsec">예약<small>주말에 비회원이 실제로 잡을 수 있는지</small></div>
+    <div style="font-size:14px"><b>${esc(VISIT_L[g.visit.weekend] || "비회원 주말 예약 미확인")}</b>${g.visit.note ? " · " + esc(g.visit.note) : ""}</div>
+    <div class="chips" style="margin-top:6px">${(g.visit.booking || []).map(b => `<span>${esc(b)}</span>`).join("")}${g.visit.night ? "<span>야간 라운드</span>" : ""}${g.visit.no_caddie ? "<span>노캐디 가능</span>" : ""}</div>` : "";
+  const wx = k === "ccs" ? `<div class="gwx" data-wx="${g.geo.lat.toFixed(3)},${g.geo.lng.toFixed(3)}">${gWxHtml(g.geo)}</div>` : "";
+  return `<div class="gvh">${m === "all" && k === "ranges" ? '<span class="gchip nx">연습</span>' : gchip(sc)}<div><h3>${esc(g.name)}</h3><span class="sm">${facts.filter(Boolean).map(esc).join(" · ")}</span>${g.score?.rating ? `<span class="sm">평점 ${g.score.rating.score} · 후기 ${g.score.rating.n.toLocaleString("ko-KR")}건 (김캐디)</span>` : ""}</div></div>
+    ${g.closed_hint ? `<div class="warn" style="border-left-color:#C8352B;margin:8px 0">폐업·이전 흔적: ${esc(g.closed_hint)} — 가기 전에 전화로 확인하세요.</div>` : ""}
     ${gMaps(g)}
-    ${k === "range" ? "" : `<div class="gvsec">왜 ${sc?.total ?? "-"}점인가<small>항목 점수는 모두 정수 · 합계와 일치</small></div>${whyTable(sc)}`}
-    ${party}
-    ${k === "cc" ? gvBoss(g.boss) + gvEats(g.eats, "가는 길 · 오는 길 맛집", "밥슐랭 점수 − 거리") : gvEats(g.eats, k === "range" ? "연습 뒤 식사" : "치고 나서 식사", "도보 12분 안 · 밥슐랭 점수 − 도보")}`;
+    ${wx}
+    ${visit}
+    <div class="gvsec">요금<small>${k === "ccs" ? "비회원 18홀" : k === "ranges" ? "타석 이용" : "18홀 1인"}</small></div>${gvPrice(g)}
+    ${sc ? `<div class="gvsec">${m === "all" ? "종합" : esc((GMODES.find(x => x[0] === m) || [])[1] || "")} ${sc.total ?? "-"}점인가<small>항목 점수는 모두 정수 · 합계와 일치</small></div>${whyTable(sc)}` : ""}
+    <div class="gstaff" data-gid="${esc(g.id || "")}" data-gname="${esc(g.name)}"></div>
+    ${k === "ccs" ? gvBoss(g.boss) + gvEats(g.eats, "가는 길 · 오는 길 맛집", "맛집 점수 − 거리") : gvEats(g.eats, k === "ranges" ? "연습 뒤 식사" : "치고 나서 식사", "도보 12분 안 · 맛집 점수 − 도보")}`;
+}
+/* 주말 라운딩 날씨 — 무료 Open-Meteo, 골프장 좌표별 1회 */
+const GWX = {};
+function gWxHtml(geo) {
+  const key = geo.lat.toFixed(3) + "," + geo.lng.toFixed(3), w = GWX[key];
+  if (!CFG.weather) return "";
+  if (w === undefined) {
+    GWX[key] = null;
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${geo.lat}&longitude=${geo.lng}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FSeoul&forecast_days=8`)
+      .then(r => r.json()).then(j => { GWX[key] = j.daily || false; document.querySelectorAll(`[data-wx="${key}"]`).forEach(el => (el.innerHTML = gWxHtml(geo))); })
+      .catch(() => { GWX[key] = false; });
+    return `<div class="note">이번 주말 날씨 불러오는 중…</div>`;
+  }
+  if (!w) return "";
+  const days = w.time.map((d, i) => ({ d, i, wd: new Date(d + "T12:00:00+09:00").getDay() })).filter(x => x.wd === 6 || x.wd === 0).slice(0, 2);
+  if (!days.length) return "";
+  return `<div class="gvsec">이번 주말 날씨<small>골프장 위치 예보 · ${WX_CREDIT}</small></div><div class="chips">${days.map(({ d, i, wd }) => {
+    const pp = w.precipitation_probability_max[i], wind = w.wind_speed_10m_max[i];
+    return `<span>${wd === 6 ? "토" : "일"} ${d.slice(5).replace("-", "/")} · ${Math.round(w.temperature_2m_min[i])}~${Math.round(w.temperature_2m_max[i])}℃ · 비 ${pp ?? "-"}% · 바람 ${Math.round(wind / 3.6)}m/s${pp >= 60 ? " · 우천 주의" : wind / 3.6 >= 8 ? " · 강풍 주의" : ""}</span>`; }).join("")}</div>`;
 }
 function drawGolfView() {
   const G = S.data.golf, root = $("#golfView");
   if (!G) { root.innerHTML = `<div class="note">골프 정보가 아직 없습니다.</div>`; return; }
+  const hasModes = ["screens", "ranges", "ccs"].some(k => (G[k] || []).some(g => g.modes));   // 갱신 전 데이터엔 상황 점수가 없음
+  if (!hasModes) GV.mode = "all";
   const items = gvItems(), wide = gvWide();
   if (GV.sel >= items.length) GV.sel = 0;
-  const line = g => GV.kind === "cc" ? [`차 약 ${g.drive_min}분`, g.type, g.holes ? g.holes + "홀" : ""]
-    : GV.kind === "range" ? [g.bays ? g.bays + "타석" : "", `도보 ${g.walk_min}분`]
-    : [`도보 ${g.walk_min}분`, g.price ? won(g.price.amount) : "요금 확인", g.score?.rating ? `평점 ${g.score.rating.score}` : "평점 없음", GV.sort === "party" ? `2차 ${g.score.party}점` : ""];
+  const meS = GV.sort === "me" && !!ME.pos;
   const open = i => i === GV.sel && (wide || GV.open);
-  const list = items.map((g, i) => `<button class="gvi" data-gv="${i}" aria-pressed="${open(i)}">${GV.kind === "range" ? '<span class="gchip nx">연습</span>' : gchip(g.score)}<span><b>${GV.kind !== "range" && GV.sort === "rank" ? g.rank + ". " : ""}${esc(g.name)}</b><small>${line(g).filter(Boolean).map(esc).join(" · ")}</small></span><span class="ar"></span></button>`
+  const list = items.map((g, i) => `<button class="gvi" data-gv="${i}" aria-pressed="${open(i)}">${gvChip(g)}<span><b>${GV.mode === "all" && g._kind !== "ranges" && GV.sort === "rank" ? g.rank + ". " : ""}${esc(g.name)}</b><small>${gvLine(g, meS).filter(Boolean).map(esc).join(" · ")}</small></span><span class="ar"></span></button>`
     + (!wide && open(i) ? `<div class="gvd inl">${gvDetail(g)}</div>` : "")).join("");
   const seg = [["screen", "스크린골프", G.screens.length], ["cc", "골프장", (G.ccs || []).length], ["range", "연습장", (G.ranges || []).length]].filter(x => x[2]);
-  root.innerHTML = `<div class="gvbar"><div class="gvseg">${seg.map(([k, l, n]) => `<button data-gk="${k}" aria-pressed="${GV.kind === k}">${l} ${n}</button>`).join("")}</div>
-      ${GV.kind === "screen" ? `<div class="gvsort">${[["rank", "종합순"], ["party", "2차·단체순"], ["near", "가까운 순"]].map(([k, l]) => `<button data-gsort="${k}" aria-pressed="${GV.sort === k}">${l}</button>`).join("")}</div>` : ""}</div>
-    <div class="gsplit"><div class="gvl">${list}</div>${wide && items[GV.sel] ? `<div class="gvdp"><div class="gvd">${gvDetail(items[GV.sel])}</div></div>` : ""}</div>
-    <div class="gvnote">점수는 공개된 사실(기종·시설·영업시간·요금·평점·거리)만 넣어 계산합니다. 확인 못 한 시설은 절반, 공식 정보로 없다고 확인된 시설은 0점. 평점은 후기가 적을수록 평균(9.3) 쪽으로 당겨 셉니다. 요금은 ${esc(G.month)} 업체 게시가(18홀 1인)이고 실시간 요금은 가져오지 않습니다.</div>`;
+  const MODE_NOTE = { solo: "숙소에서 걸어가 혼자 치기 좋은 순 — 야간 영업·1인 요금·혼자 이용 가능 여부", party: "회식 뒤 단체로 — 단체실·룸·늦게까지·4인 요금",
+    field: "주말 라운딩 — 비회원이 주말에 실제로 예약할 수 있는지를 가장 크게 봄 · 그린피+카트·캐디 1인 실비용", range: "정기 연습 — 요금·숙소 거리·시설·이른 오픈/늦은 마감" };
+  root.innerHTML = `<div class="gvbar"><div class="gvseg gmodes"${hasModes ? "" : " hidden"}>${GMODES.map(([k, l]) => `<button data-gm="${k}" aria-pressed="${GV.mode === k}">${l}</button>`).join("")}</div>
+      ${GV.mode === "all" ? `<div class="gvseg">${seg.map(([k, l, n]) => `<button data-gk="${k}" aria-pressed="${GV.kind === k}">${l} ${n}</button>`).join("")}</div>` : ""}
+      <div class="gvsort">${(GV.mode === "all" && GV.kind === "screen" ? [["rank", "종합순"], ["party", "2차·단체순"], ["near", "숙소 가까운 순"], ["me", "내 위치 가까운 순"]] : [["rank", "추천순"], ["me", "내 위치 가까운 순"]])
+        .map(([k, l]) => `<button data-gsort="${k}" aria-pressed="${k === "rank" ? !(GV.sort === "me" && ME.pos) && (GV.mode !== "all" || GV.kind !== "screen" || GV.sort === "rank") : k === "me" ? meS : GV.sort === k}">${l}</button>`).join("")}</div></div>
+    ${GV.mode !== "all" ? `<div class="note" style="margin:0 0 8px">${esc(MODE_NOTE[GV.mode])}</div>` : ""}
+    <div class="gsplit"><div class="gvl">${list || '<div class="note">해당하는 곳이 없습니다.</div>'}</div>${wide && items[GV.sel] ? `<div class="gvdp"><div class="gvd">${gvDetail(items[GV.sel])}</div></div>` : ""}</div>
+    <div class="gvnote">점수는 공개된 사실(기종·시설·영업시간·요금·평점·거리·예약 방식)과 직원 평가만 넣어 계산합니다. 모르는 값은 절반 또는 낮은 기본값이고, 요금을 모르면 A등급까지입니다. 요금은 ${esc(G.month)} 조사 기준이며 실시간 요금은 가져오지 않습니다.</div>`;
+  const sl = root.querySelector(".gstaff");
+  if (sl && sl.dataset.gid) drawStaff({ el: sl, r: { id: sl.dataset.gid, name: sl.dataset.gname }, kind: "golf" });
 }
 function drawHub() {
   const tab = H.tab;
@@ -1564,7 +2011,7 @@ function drawHub() {
   } else if (tab === "price") {
     const rows = priceTable();
     body = `<h3><span class="l">하남</span> <span class="b">메뉴 시세표</span></h3>
-      <div class="note" style="margin:-6px 0 8px">밥슐랭에 등록된 ${S.data.restaurants.length}곳 메뉴판 기준 1인분 가격입니다.</div>
+      <div class="note" style="margin:-6px 0 8px">교산이츠에 등록된 ${S.data.restaurants.length}곳 메뉴판 기준 1인분 가격입니다.</div>
       <table class="price"><tr><th>메뉴</th><th style="text-align:right">평균</th><th>가장 싼 집</th></tr>
       ${rows.map(x => `<tr><td><b>${x.label}</b><div class="note" style="margin:2px 0 0">${x.n}곳 · 최고 ${won(x.hi.price)}</div></td><td class="n">${won(x.avg)}</td>
         <td><button data-open="${esc(x.lo.r.id)}">${esc(x.lo.r.name)}</button><div class="note" style="margin:2px 0 0">${won(x.lo.price)}</div></td></tr>`).join("")}</table>`;
@@ -1599,10 +2046,10 @@ function drawHub() {
       ["국밥 감별사", cnt(GROUPS[0].re), 5], ["면식 수행자", cnt(GROUPS[2].re), 5], ["짬뽕 원정대", cnt(GROUPS[3].re), 3],
       ["고기 회식러", cnt(GROUPS[5].re), 3], ["솥밥 애호가", v.filter(r => /솥밥|가마솥|돌솥/.test(txt(r))).length, 3],
       ["만원의 행복", v.filter(r => (r.budget.solo_min ?? 1e9) <= 10000).length, 5],
-      ["미사역 단골", v.filter(r => misaWalk(r) <= 10).length, 5], ["밥슐랭 컬렉터", saV.length, 10],
+      ["숙소 근처 단골", v.filter(r => misaWalk(r) <= 10).length, 5], ["맛집 컬렉터", saV.length, 10],
       store.get("egg_smart", false) ? ["스마트 안전왕", v.length, 3] : ["??? (히든)", 0, 1],
     ];
-    body = `<h3><span class="l">나의</span> <span class="b">밥슐랭 도장판</span></h3>
+    body = `<h3><span class="l">나의</span> <span class="b">맛집 도장판</span></h3>
       <div class="note" style="margin:-6px 0 8px">상세 화면의 '방문 체크'로 도장이 찍힙니다. 이 기기에만 저장됩니다.</div>
       <div style="font-size:14px">전체 <b>${v.length}</b>/${all.length}곳 · S·A 정복 <b>${saV.length}</b>/${sa.length}곳</div>
       <div class="prog" style="margin-bottom:12px"><i style="width:${Math.round(saV.length / Math.max(1, sa.length) * 100)}%"></i></div>
@@ -1610,13 +2057,13 @@ function drawHub() {
       ${sa.length - saV.length ? `<div style="margin-top:16px;font-weight:700;color:var(--navy)">아직 안 가본 S·A 집 (가까운 순)</div>
         ${sa.filter(r => !S.visited.has(r.id)).sort((a, b) => a.access.drive_min - b.access.drive_min).slice(0, 5).map((r, i) => hrow("", r, `1인 ${r.budget.solo_min ? won(r.budget.solo_min) : "-"}`)).join("")}` : ""}`;
   }
-  $("#hubInner").innerHTML = `<header class="navy sig"><button class="close cut-s cutb" data-h="close">닫기</button><h2>밥슐랭 콘텐츠</h2>
+  $("#hubInner").innerHTML = `<header class="navy sig"><button class="close cut-s cutb" data-h="close">닫기</button><h2>교산이츠 콘텐츠</h2>
       <div class="sub">점심 고르기부터 도장 깨기까지</div></header>
     <div class="hubtabs">${HUB_TABS.map(([id, l]) => `<button data-ht="${id}" aria-pressed="${tab === id}">${l}</button>`).join("")}</div>
     <section class="sec">${body}</section><div style="height:28px"></div>`;
 }
 function planText() {
-  return [`${H.pk === "week" ? "이번 주" : "이번 달"} 점심 (밥슐랭)`, ...lunchPlan().map(([d, r]) => `${md(d)}(${DAYS[d.getDay()]}) ${r.name} · ${r.category.sub || r.category.main} · 1인 ${won(pp1(r))}`)].join("\n");
+  return [`${H.pk === "week" ? "이번 주" : "이번 달"} 점심 (교산이츠)`, ...lunchPlan().map(([d, r]) => `${md(d)}(${DAYS[d.getDay()]}) ${r.name} · ${r.category.sub || r.category.main} · 1인 ${won(pp1(r))}`)].join("\n");
 }
 function voteText() {
   return ["오늘 점심 어디로 갈까요. 번호로 답 주세요.", ...votePicks().map((r, i) => `${i + 1}. ${r.name} (${r.category.sub || r.category.main}, 차량 ${Math.round(r.access.drive_min)}분, 1인 ${won(pp1(r))})`)].join("\n");
@@ -1700,7 +2147,11 @@ $("#footSmart").addEventListener("click", () => smartEgg("foot"));
 { let buf = ""; document.addEventListener("keydown", e => {
     if (e.target.matches("input,select,textarea")) return;
     buf = (buf + (e.key || "").toLowerCase()).slice(-5); if (buf === "smart" && !$("#app").hidden) smartEgg("keys"); }); }
-$("#hub").addEventListener("change", e => { if (e.target.id === "gFrom") { H.gfrom = e.target.value; drawHub(); } });
+$("#hub").addEventListener("change", e => {
+  if (e.target.id !== "gFrom") return;
+  if (e.target.value === "__me") { ensureMe(ok => { H.gfrom = ok ? "__me" : ""; drawHub(); }); return; }
+  H.gfrom = e.target.value; drawHub();
+});
 $("#hub").addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.ht) { H.tab = t.dataset.ht; drawHub(); $("#hub").scrollTop = 0; return; }
@@ -1724,7 +2175,10 @@ $("#views").addEventListener("click", e => { const b = e.target.closest("[data-v
 $("#golfView").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.open) { openDetail(t.dataset.open); return; }
+  if (t.dataset.sf || t.dataset.sfr || t.dataset.sfv || t.dataset.sft || t.dataset.sfx || t.dataset.sfdel) return sfClick(t);
+  if (t.dataset.gm) { GV.mode = t.dataset.gm; GV.sel = 0; GV.open = true; if (GV.sort !== "me") GV.sort = "rank"; drawGolfView(); return; }
   if (t.dataset.gk) { GV.kind = t.dataset.gk; GV.sel = 0; GV.open = true; drawGolfView(); return; }
+  if (t.dataset.gsort === "me") { ensureMe(ok => { if (ok) { GV.sort = "me"; GV.sel = 0; } drawGolfView(); }); return; }
   if (t.dataset.gsort) { GV.sort = t.dataset.gsort; GV.sel = 0; drawGolfView(); return; }
   if (t.dataset.gv != null) {
     const i = +t.dataset.gv;
@@ -1744,15 +2198,24 @@ $("#partyBar").addEventListener("input", e => {
 document.querySelector(".filters").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
   const set = S[b.dataset.g], v = b.dataset.v;
+  if (b.dataset.g === "zones" && v === "me" && !set.has(v)) {
+    ensureMe(ok => { if (!ok) return; set.add("me"); S.sort = "me"; $("#sort").value = "me"; renderFilters(); render(); });
+    return;
+  }
   set.has(v) ? set.delete(v) : set.add(v);
   b.setAttribute("aria-pressed", set.has(v)); render();
 });
 $("#q").addEventListener("input", e => { if (/^(스마트|smart)$/i.test(e.target.value.trim())) smartEgg("search"); S.q = e.target.value; clearTimeout(render._t); render._t = setTimeout(render, 120); });
-$("#sort").addEventListener("change", e => { S.sort = e.target.value; render(); });
+$("#sort").addEventListener("change", e => {
+  const v = e.target.value;
+  if (v === "me") { ensureMe(ok => { if (ok) S.sort = "me"; $("#sort").value = S.sort; renderFilters(); render(); }); return; }
+  S.sort = v; renderFilters(); render();
+});
 $("#list").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
 $("#today").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
 $("#sheet").addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.sf || t.dataset.sfr || t.dataset.sfv || t.dataset.sft || t.dataset.sfx || t.dataset.sfdel) return sfClick(t);
   if (t.dataset.act === "close") return closeDetail();
   if (t.dataset.act === "golf2") {
     H.tab = "golf"; H.gfrom = CUR.r.id;

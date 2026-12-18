@@ -15,20 +15,20 @@
 
 ## 1. 시트 만들기 (1분)
 1. [sheets.new](https://sheets.new) 접속 → 새 스프레드시트
-2. 왼쪽 위 제목을 `밥슐랭 리뷰 DB`로 변경
+2. 왼쪽 위 제목을 `교산이츠 리뷰 DB`로 변경
 3. 상단 메뉴 **확장 프로그램 → Apps Script** 클릭 → 새 탭에 편집기 열림
 
 ## 2. 코드 붙여넣기 (1분)
 1. 편집기 왼쪽 `Code.gs` 선택 → 기존 내용 전체 삭제 → 이 폴더의 `Code.gs` 전체 붙여넣기
 2. 왼쪽 톱니바퀴 **프로젝트 설정** → **"편집기에서 'appsscript.json' 매니페스트 파일 표시"** 체크
 3. 편집기로 돌아와 `appsscript.json` 선택 → 내용 전체를 이 폴더의 `appsscript.json`으로 교체
-4. **Ctrl + S** 저장 (프로젝트 이름은 `밥슐랭 백엔드`로 지정)
+4. **Ctrl + S** 저장 (프로젝트 이름은 `교산이츠 백엔드`로 지정)
 
 ## 3. 초기 설정 (1분)
-1. 시트 탭으로 돌아가 **새로고침(F5)** → 10초 정도 뒤 상단에 **`밥슐랭 관리`** 메뉴 표시
-2. **밥슐랭 관리 → ① 초기 설정**
+1. 시트 탭으로 돌아가 **새로고침(F5)** → 10초 정도 뒤 상단에 **`교산이츠 관리`** 메뉴 표시
+2. **교산이츠 관리 → ① 초기 설정**
 3. 권한 승인 창
-   - 계정 선택 → "Google에서 확인하지 않은 앱" 화면 → **고급** → **밥슐랭 백엔드(으)로 이동(안전하지 않음)** → **허용**
+   - 계정 선택 → "Google에서 확인하지 않은 앱" 화면 → **고급** → **교산이츠 백엔드(으)로 이동(안전하지 않음)** → **허용**
    - 본인이 만든 스크립트라 구글 검수를 거치지 않아 표시되는 정상 절차
 4. 승인 후 다시 **① 초기 설정** 실행
 5. **현장 코드** 입력 → 확인
@@ -55,7 +55,7 @@
 | `웹앱URL?action=verify&code=현장코드` | `{"ok":true}` |
 | `웹앱URL?action=verify&code=0000` | `{"ok":false,"error":"CODE",…}` |
 
-시트에서 **밥슐랭 관리 → 자가 점검** → 전 항목 ✔ 확인.
+시트에서 **교산이츠 관리 → 자가 점검** → 전 항목 ✔ 확인.
 
 ---
 
@@ -63,11 +63,17 @@
 
 | 값 | 사용처 |
 |---|---|
-| 웹앱 URL | `index.html` 설정 상수 `GAS_URL` (4단계) · GitHub Secret `GAS_URL` (3단계) |
+| 웹앱 URL | GitHub Secret `GAS_URL` |
 | 배치용 토큰 | GitHub Secret `GAS_EXPORT_TOKEN` |
-| 현장 코드 | GitHub Secret `SITE_PASSCODE` (시트에 입력한 값과 동일) |
+| 현장 코드 | GitHub Secret `SITE_PASSCODE` (시트에 입력한 값과 반드시 같아야 함) |
 
 GitHub Secret 등록 위치: 저장소 → **Settings → Secrets and variables → Actions → New repository secret**
+
+등록 후 **Actions → update-guide → Run workflow (mode: free)** 를 한 번 실행하면 끝입니다.
+- 웹앱 URL 은 암호화된 가이드 데이터 안에 실려 앱으로 전달됩니다 (`index.html` 수정 필요 없음, 현장 코드를 아는 사람만 주소를 봄)
+- `config/site.yml` 의 `sources.staff_sheet: true` 는 이미 켜져 있음 (Secret 이 없으면 자동으로 건너뜀)
+- 앱 식당 상세에 **직원 평가** 칸이 생기고, 평가는 바로 화면에 보입니다
+- 점수·등급·신뢰도 반영은 다음 Actions 실행 때 (직원 평가 1건 = 웹 출처 3건, 신뢰도 +2점)
 
 ---
 
@@ -75,8 +81,8 @@ GitHub Secret 등록 위치: 저장소 → **Settings → Secrets and variables 
 
 ### 리뷰 숨기기
 - `reviews` 탭 `status` 열 드롭다운에서 **숨김** 또는 **스팸** 선택
-- 여러 행: 행 선택 후 **밥슐랭 관리 → 선택한 행 숨김**
-- 앱 반영: 최대 10분. 즉시 반영은 **밥슐랭 관리 → 앱 화면 즉시 갱신**
+- 여러 행: 행 선택 후 **교산이츠 관리 → 선택한 행 숨김**
+- 앱 반영: 최대 10분. 즉시 반영은 **교산이츠 관리 → 앱 화면 즉시 갱신**
 
 ### 설정 바꾸기 (`config` 탭)
 | key | 기본값 | 내용 |
@@ -87,7 +93,7 @@ GitHub Secret 등록 위치: 저장소 → **Settings → Secrets and variables 
 | `notice` | (빈칸) | 앱 상단 공지 문구 |
 
 ### 현장 코드 변경 (분기 1회 권장)
-1. 시트: **밥슐랭 관리 → 현장 코드 변경**
+1. 시트: **교산이츠 관리 → 현장 코드 변경**
 2. GitHub: Secret `SITE_PASSCODE` 같은 값으로 수정
 3. GitHub: Actions → `update-guide` → **Run workflow** (데이터 재암호화)
 4. 직원 공지: 새 코드
@@ -119,7 +125,7 @@ GitHub Secret 등록 위치: 저장소 → **Settings → Secrets and variables 
 
 | 증상 | 원인 · 조치 |
 |---|---|
-| `밥슐랭 관리` 메뉴가 안 보임 | 시트 새로고침 후 10~20초 대기. 그래도 없으면 편집기에서 `onOpen` 선택 → 실행 |
+| `교산이츠 관리` 메뉴가 안 보임 | 시트 새로고침 후 10~20초 대기. 그래도 없으면 편집기에서 `onOpen` 선택 → 실행 |
 | `NO_SHEET` 오류 | ① 초기 설정 미실행 → 실행 |
 | `CODE` 오류 | 현장 코드 불일치 (대소문자·하이픈·공백은 무시됨). 코드 재설정 후 재시도 |
 | `LOCKED` | 코드 오류 다수 발생 → 10분 후 자동 해제 |
@@ -130,7 +136,7 @@ GitHub Secret 등록 위치: 저장소 → **Settings → Secrets and variables 
 
 ---
 
-## 10. 브라우저 연동 예시 (4단계 `index.html`에 내장 예정)
+## 10. 브라우저 연동 방식 (`index.html` 에 내장됨 — 참고용)
 
 ```js
 const GAS_URL = 'https://script.google.com/macros/s/…/exec';

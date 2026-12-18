@@ -24,6 +24,7 @@ import urllib.parse
 import jsonschema
 
 import budget
+from sources import staff_firebase
 import mock_data
 import scoring
 from common import (place_query, CONFIG, DATA, RAW, SCHEMA_VERSION, SCRIPTS, Http, load_config, log, month_str, now_kst, passcode,
@@ -37,6 +38,35 @@ UNITS = ["1인", "2인", "3인", "4인", "소", "중", "대", "병", "기타"]
 KINDS = ["main", "side", "rice", "drink", "alcohol"]
 FLAG_CODES = list(scoring.FLAG_LABELS.keys())
 HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+
+
+def _hhmm(v) -> str | None:
+    m = re.match(r"^\s*(\d{1,2}):(\d{2})", str(v or ""))
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2))
+    if h == 24 and mi == 0:
+        return "24:00"                                   # 자정 마감
+    return f"{h:02d}:{mi:02d}" if h < 24 and mi < 60 else None
+
+
+def clean_hours(h: dict) -> dict:
+    """영업시간 정리 — '15:00~17:00'·'일요일'·'일요일·공휴일' 같은 표기도 살린다.
+    closed 는 매주 쉬는 요일 글자만(예: '일', '월화'), '1·3주'처럼 격주·공휴일·명절만 쉬는 경우는 비움."""
+    bt = re.match(r"^\s*(\d{1,2}:\d{2})\s*[-~]\s*(\d{1,2}:\d{2})", str(h.get("break_time") or ""))
+    cl = str(h.get("closed") or "")
+    days = "" if (not cl or "무휴" in cl or re.search(r"\d\s*[·,.]?\s*\d?\s*주", cl)) else \
+        "".join(dict.fromkeys(re.findall(r"([월화수목금토일])(?=요일|$|[·,/\s])", cl)))
+    out = {"lunch_open": _hhmm(h.get("lunch_open")) if _hhmm(h.get("lunch_open")) != "24:00" else None,
+           "break_time": f"{_hhmm(bt.group(1))}-{_hhmm(bt.group(2))}" if bt and _hhmm(bt.group(1)) and _hhmm(bt.group(2)) else None,
+           "closed": days or None}
+    for k in ("close", "last_order"):                     # 저녁 혼밥 판정용 (평일 기준)
+        v = _hhmm(h.get(k))
+        if v:
+            out[k] = v
+    if isinstance(h.get("dinner"), bool):
+        out["dinner"] = h["dinner"]
+    return out
 
 SRC = {"type": "array", "items": {"type": "string"}}
 NUM = lambda lo, hi: {"type": ["integer", "null"], "minimum": lo, "maximum": hi}
@@ -279,6 +309,18 @@ def parse_batch_results(jsonl: str) -> dict[str, dict | None]:
 # ════════════════════════════════════════════════════════════
 #  근거 패킷 · 판정 검증
 # ════════════════════════════════════════════════════════════
+def _refs(web: list[dict], ads: set) -> list[dict]:
+    """근거 출처 — 같은 사이트는 한 번만, 최대 8곳 (화면 '근거 내역')."""
+    out, seen = [], set()
+    for w in web:
+        d = w.get("domain") or ""
+        if not d or d in seen:
+            continue
+        seen.add(d)
+        out.append({"domain": d, "url": w.get("url") or "", "date": w.get("date"), "ad": w["sid"] in ads})
+    return out[:8]
+
+
 def build_search_packet(p: dict, staff_reviews: list[dict], today: str, llm_cfg: dict) -> str:
     """근거가 없는 식당: 공공 인허가 정보만 주고 Claude가 웹 검색으로 직접 찾아 채점."""
     ws = llm_cfg.get("web_search") or {}
@@ -430,11 +472,7 @@ def sanitize(a: dict | None, valid: set[str]) -> dict | None:
     out["hygiene_service"] = num(a.get("hygiene_service"), 0, 10)
     out["group_seating"] = a.get("group_seating") if isinstance(a.get("group_seating"), bool) else None
     out["room"] = a.get("room") if isinstance(a.get("room"), bool) else None
-    h = a.get("hours") or {}
-    bt = str(h.get("break_time") or "")
-    out["hours"] = {"lunch_open": h.get("lunch_open") if HHMM.match(str(h.get("lunch_open") or "")) else None,
-                    "break_time": bt if re.match(r"^\d{2}:\d{2}-\d{2}:\d{2}$", bt) else None,
-                    "closed": h.get("closed") if str(h.get("closed") or "") in list("월화수목금토일") else None}
+    out["hours"] = clean_hours(a.get("hours") or {})
     out["pros"] = [_short(x, 15) for x in (a.get("pros") or [])[:3] if _short(x, 15)]
     out["cons"] = [_short(x, 15) for x in (a.get("cons") or [])[:3] if _short(x, 15)]
     out["keywords"] = [_short(x, 12) for x in (a.get("keywords") or [])[:5] if _short(x, 12)]
@@ -476,7 +514,7 @@ def merge_menu(p: dict, a: dict | None, staff_prices: list[dict], month: str) ->
 #  메인
 # ════════════════════════════════════════════════════════════
 
-def build_golf(cfg: dict, items: list | None = None) -> dict | None:
+def build_golf(cfg: dict, items: list | None = None, staff_reviews: dict | None = None) -> dict | None:
     """config/golf.yml → 화면용 골프 목록.
 
     - 미사역 도보 분·골프장 거리 계산
@@ -502,6 +540,15 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
         return 2 * r * math.asin(math.sqrt(h))
 
     walk = lambda a, b: max(1, round(km(a, b) * 1000 * rf / speed))
+    from common import home_points
+    homes = [{"lat": a, "lng": b} for a, b in home_points(cfg)] or [station]
+    home_walk = lambda geo: min(walk(h, geo) for h in homes)          # 가장 가까운 숙소에서 도보 분
+    hc = {"lat": sum(h["lat"] for h in homes) / len(homes), "lng": sum(h["lng"] for h in homes) / len(homes)}
+
+    def home_drive(geo: dict) -> int:
+        """숙소 → 목적지 차량 분 추정: 도로 = 직선 1.3배, 시내 10km 35km/h · 그 뒤 70km/h, 주차 3분."""
+        road = km(hc, geo) * 1.3
+        return round(min(road, 10) / 35 * 60 + max(0.0, road - 10) / 70 * 60 + 3)
     grade_of = lambda t, ok_s=True: 3 if t >= 85 and ok_s else 2 if t >= 75 else 1 if t >= 65 else 0
     clamp = lambda v, lo, hi: max(lo, min(hi, v))
 
@@ -712,7 +759,7 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
             seat = float((tp.get("seat") or {}).get("pt", 10))
             ptype = (r.get("parking") or {}).get("type") or "미확인"
             route = clamp(15 - 1.5 * near - 2 * d, 0, 15)
-            groups = [("맛", 25, [("맛 점수", taste * 25 / 30, 25, f"밥슐랭 맛 {int(taste)}/30 → 25점 만점 환산")]),
+            groups = [("맛", 25, [("맛 점수", taste * 25 / 30, 25, f"맛 {int(taste)}/30 → 25점 만점 환산")]),
                       ("메뉴", 20, [("메뉴 취향", pt_menu, 20, why_menu + (f" · {dish['name']}" if dish else ""))]),
                       ("여기서만", 15, local_items(r)),
                       ("자리", 15, [("좌석·룸", seat * 15 / 20, 15, f"팀 회식 좌석 {int(seat)}/20 → 15점 만점 환산")]),
@@ -734,10 +781,12 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
         d = km(station, geo)
         o = {"name": x["name"], "kind": kind, "q": x.get("q") or None, "address": x.get("address") or x.get("area"),
              "geo": geo, "km": round(d, 1)}
-        for k in ("brand", "hours", "rooms", "bays", "holes", "area", "type", "feats", "system", "parking_n", "spec_src"):
+        for k in ("brand", "hours", "rooms", "bays", "holes", "area", "type", "feats", "system", "parking_n", "spec_src",
+                  "price_table", "solo", "group_max", "closed_hint", "kind_detail", "facility", "practice", "parking"):
             if x.get(k) is not None:
                 o[k] = x[k]
         if kind == "cc":
+            o["_src"] = x                               # 상황별 점수(그린피·예약)용 원본 — golf_modes 에서 지움
             road = d * 1.3                              # 도로 거리 ≈ 직선 1.3배
             o["drive_min"] = round(min(road, 10) / 35 * 60 + max(0.0, road - 10) / 70 * 60)   # 시내 10km 35km/h · 그 뒤 고속도로 70km/h 추정
             o["eats"] = eats_route(geo)
@@ -746,6 +795,8 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
         else:
             o["walk_min"] = round(d * 1000 * rf / speed)
             o["price"] = price(x.get("price"))
+            if kind == "range" and isinstance(x.get("price"), dict):
+                o["rprice"] = {k: v for k, v in x["price"].items() if v}      # 연습장 요금(1시간·1회·월)
             o["eats"] = eats_walk(geo)
             if kind == "screen":
                 o["score"] = screen_score(o, x)
@@ -784,6 +835,9 @@ def build_golf(cfg: dict, items: list | None = None) -> dict | None:
         o["rank"] = i + 1
     if not (scr or rng or ccs):
         return None
+    out = {"screens": scr, "ranges": rng, "ccs": ccs}
+    import golf_modes
+    golf_modes.add_modes(out, why_table, staff_reviews or {}, home_walk, home_drive)
     return {"month": str(g.get("month") or ""), "price_note": g.get("price_note") or "",
             "station": {"label": hs.get("label") or "미사역", **station},
             "screens": scr, "ranges": rng, "ccs": ccs,
@@ -816,6 +870,12 @@ def main() -> None:
     staff = col.get("staff") or {}
     by_place = lambda rows: _group(rows or [], "place_id")
     st_reviews, st_prices, st_corr = by_place(staff.get("reviews")), by_place(staff.get("prices")), by_place(staff.get("corrections"))
+    for p in col["places"]:                      # 공공데이터 id(p:…)로 남긴 직원 글을 조사 id(c:…) 식당으로 옮김
+        alias = f"p:{p.get('src_id')}" if p.get("src_id") else None
+        if alias and alias != p["id"]:
+            for d in (st_reviews, st_prices, st_corr):
+                if alias in d:
+                    d[p["id"]] = d.get(p["id"], []) + d.pop(alias)
 
     # ── 1. 패킷 · 캐시 확인 ─────────────────────────────────
     cache: dict = state.get("llm_cache") or {}
@@ -884,6 +944,7 @@ def main() -> None:
         p["_web_total"] = len(web)
         p["_ad_ratio"] = (len(ads) / len(web)) if web else 0
         n_web = len([w for w in web if w["sid"] not in ads])
+        p["_n_domains"] = len({w.get("domain") or w["sid"] for w in web if w["sid"] not in ads})
         menu = merge_menu(p, a, st_prices.get(p["id"], []), month)
         p["_menu"] = menu
         bud = budget.evaluate(menu, cfg["budget"])
@@ -928,8 +989,9 @@ def main() -> None:
                         "last_seen": max([w.get("date") or "" for w in web], default="") or None,
                         "mentions": (p.get("popularity") or {}).get("mentions", 0),
                         "license": p.get("license") or "미확인"},
-            "refs": [{"domain": w["domain"], "url": w["url"], "date": w.get("date"), "ad": w["sid"] in ads} for w in web[:3]],
+            "refs": _refs(web, ads),
             "status": ev["status"], "trend": trend, "est_lunch_min": ev["est_lunch_min"], "first_seen": p.get("first_seen"),
+            "dinner": ev.get("dinner"),
         })
 
     items.sort(key=lambda x: (x["access"]["zone"], x["status"] != "active", -x["score"]["total"]))
@@ -973,7 +1035,10 @@ def main() -> None:
             "schema_version": SCHEMA_VERSION, "generated_at": now_kst().isoformat(timespec="seconds"), "month": month,
             "anchor": col["anchor"], "budget": cfg["budget"],
             "zones": [{"id": z["id"], "label": z["label"], "max_drive_min": z["max_drive_min"]} for z in cfg["zones"]],
-            "grades": cfg["grades"], "party": cfg.get("party") or {}, "policy": {k: v for k, v in (cfg.get("policy") or {}).items() if k != "signer"} or None,   # 서명자 이름은 싣지 않음 "flag_labels": scoring.FLAG_LABELS,
+            "grades": cfg["grades"], "party": cfg.get("party") or {},
+            "staff_api": (os.environ.get("GAS_URL", "").strip() or None) if (cfg["sources"].get("staff_sheet") and not mock) else None,
+            "staff_fb": staff_firebase.meta_for_app(cfg, code, bool(mock)),
+            "conf_levels": {"high": int(cfg["weights"].get("confidence_high", 6)), "mid": int(cfg["weights"].get("confidence_mid", 4))}, "policy": {k: v for k, v in (cfg.get("policy") or {}).items() if k != "signer"} or None,   # 서명자 이름은 싣지 않음 "flag_labels": scoring.FLAG_LABELS,
             "stats": {"total": len(items), "graded": sum(1 for x in items if x["score"]["grade"] is not None),
                       "unexplored": n_unexplored,
                       "new_this_month": changes["counts"]["new"],
@@ -986,7 +1051,7 @@ def main() -> None:
         },
         "restaurants": items,
     }
-    golf = build_golf(cfg, items)
+    golf = build_golf(cfg, items, st_reviews)
     if golf:
         out["golf"] = golf
     schema = read_json(SCRIPTS / "schema" / "restaurants.schema.json")

@@ -1,4 +1,4 @@
-# 교산 A-3 밥슐랭 — 설계서 v1.2
+# 교산이츠 — 설계서 v1.2
 
 > 무서버·무과금 현장 맛집 가이드 & 임직원 리뷰 플랫폼
 > 구성: GitHub Pages(화면) + GitHub Actions(월 1회 자동 갱신) + Google Sheets·Apps Script(직원 리뷰 백엔드)
@@ -126,7 +126,7 @@ kyosan-eats/                       ← 저장소명은 중립 이름
 ```yaml
 # SITE_PRIVATE_YML 예시
 anchor:
-  label: "하남교산 A-3BL"
+  label: "OO 현장"
   address: "경기도 하남시 천현동 121"
 budget:
   per_person: 13000

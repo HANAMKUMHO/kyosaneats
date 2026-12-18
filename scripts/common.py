@@ -85,11 +85,21 @@ def estimate_drive_min(dist_m: float, cfg: dict) -> float:
     return round(d["overhead_min"] + road_km / d["speed_kmh"] * 60, 1)
 
 
-def walk_min_to_home(lat: float, lng: float, cfg: dict) -> int | None:
+def home_points(cfg: dict) -> list[tuple[float, float]]:
+    """숙소 기준점 — points(여러 오피스텔)가 있으면 그 목록, 없으면 역 한 점."""
     h = cfg.get("home_station") or {}
-    if not h.get("lat"):
+    pts = [(float(p[0]), float(p[1])) for p in h.get("points") or [] if len(p) >= 2]
+    return pts or ([(float(h["lat"]), float(h["lng"]))] if h.get("lat") else [])
+
+
+def walk_min_to_home(lat: float, lng: float, cfg: dict) -> int | None:
+    """가장 가까운 숙소에서 걸어서 몇 분 (직선거리 × 보정 ÷ 걷는 속도)."""
+    h = cfg.get("home_station") or {}
+    pts = home_points(cfg)
+    if not pts:
         return None
-    return round(haversine_m(h["lat"], h["lng"], lat, lng) * h.get("road_factor", 1.25) / h.get("m_per_min", 70))
+    d = min(haversine_m(a, b, lat, lng) for a, b in pts)
+    return round(d * h.get("road_factor", 1.25) / h.get("m_per_min", 70))
 
 
 def zone_for(drive_min: float, zones: list[dict]) -> int | None:

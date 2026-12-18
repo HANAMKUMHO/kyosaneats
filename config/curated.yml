@@ -1,4 +1,4 @@
-# 교산 A-3 밥슐랭 — 직접 조사 데이터 (사람이 고쳐도 됨, 자동 실행 시 기본값으로 유지)
+# 교산이츠 — 직접 조사 데이터 (사람이 고쳐도 됨, 자동 실행 시 기본값으로 유지)
 version: 1
 checked: 2026-12
 note: 직접 조사 1차판. 공개 웹 페이지(지역 커뮤니티 업체 정보·관광공사 소개·하남시 모범음식점·맛집 앱)를 읽고 요약한 사실만 기록. 원문·후기 문장은 저장하지 않음.
@@ -1312,6 +1312,14 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: mangoplate.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 한채당 떡갈비정식(평일 점심)
     price: 32000
@@ -1341,6 +1349,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:30'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 9
@@ -3709,6 +3720,10 @@ places:
     date: '2025'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 한식뷔페(성인)
     price: 9000
@@ -3721,7 +3736,9 @@ places:
   hours:
     lunch_open: '11:00'
     break_time: null
-    closed: null
+    closed: 토요일, 일요일
+    close: '14:00'
+    dinner: false
   eval:
     revisit: 10
     side_soup: 7
@@ -3741,6 +3758,9 @@ places:
   - 라면·커피 무료
   flags: []
   confidence: mid
+  solo:
+    menu:
+    - 한식뷔페(성인) 9000
 - id: c:58c13d88ec
   name: 우동쯔요시
   address: 경기도 하남시 미사강변중앙로111번길 55
@@ -3826,6 +3846,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 가지튀김고기덮밥
     price: 13900
@@ -3854,7 +3878,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 월요일
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 5
@@ -3874,6 +3901,11 @@ places:
   tips: []
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 가지튀김고기덮밥 13900
+    - 옹기유자연어장 14900
 - id: c:500a874d98
   name: 미사생고기
   address: 경기도 하남시 미사강변북로30번안길 34
@@ -4132,6 +4164,14 @@ places:
     date: '2025'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 수제등심돈까스
     price: 15000
@@ -4139,8 +4179,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 없음
     peak: null
+    note: 전용주차장 없음, 시장 공영주차장 도보 3분
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -4162,6 +4203,7 @@ places:
   - 돈까스
   tips:
   - 19:30 마감
+  - '방문 전 확인: 골목 협소, 하루 40장 한정 판매 언급'
   flags: []
   confidence: mid
 - id: c:33fb3b781a
@@ -4391,6 +4433,14 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 모둠초밥
     price: 12000
@@ -4435,6 +4485,8 @@ places:
     lunch_open: '11:30'
     break_time: '15:00'
     closed: null
+    close: '21:30'
+    dinner: true
   eval:
     revisit: 9
     side_soup: 5
@@ -4454,6 +4506,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 모둠초밥 12000
+    - 연어초밥 14000
 - id: c:e32c438a16
   name: 일호점미역 하남미사점
   address: 경기도 하남시 미사강변한강로 155
@@ -4608,6 +4665,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 갈비로운(돼지양념) 250g
     price: 23500
@@ -4636,7 +4697,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 매월 첫째 화요일
+    close: '23:00'
+    last_order: '22:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -4678,6 +4742,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 회전초밥 균일가
     price: 2200
@@ -4691,6 +4759,9 @@ places:
     lunch_open: '11:30'
     break_time: null
     closed: null
+    close: '22:00'
+    last_order: '21:30'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 5
@@ -4710,6 +4781,9 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
 - id: c:9547e0c4e8
   name: 순대고집 미사역점
   address: 경기도 하남시 미사강변중앙로 218
@@ -4729,6 +4803,10 @@ places:
     ad: false
   - domain: daangn.com
     date: '2025'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
     weight: 1
     ad: false
   menu:
@@ -4765,6 +4843,8 @@ places:
     lunch_open: 00:00
     break_time: null
     closed: null
+    close: '24:00'
+    dinner: true
   eval:
     revisit: 13
     side_soup: 9
@@ -4788,6 +4868,12 @@ places:
   - 점심 피크 피해서 방문
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 순대국밥 11000
+    - 얼큰순대국밥 11000
+    - 뼈해장국 12000
 - id: c:fef51ffa3d
   name: 전주할매집 하남미사점
   address: 경기도 하남시 미사강변한강로 319
@@ -4804,6 +4890,10 @@ places:
   - domain: daangn.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 콩나물국밥
@@ -4838,6 +4928,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 7
@@ -4856,6 +4948,13 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 콩나물국밥 6500
+    - 김치콩나물국밥 7500
+    - 제육비빔밥 9500
 - id: c:a5218f8acb
   name: 본대가 하남미사점
   address: 경기도 하남시 미사강변한강로 270-1
@@ -4880,6 +4979,10 @@ places:
   - domain: daangn.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 미나리뼈해장국
@@ -4925,6 +5028,8 @@ places:
     lunch_open: '10:30'
     break_time: null
     closed: null
+    close: '23:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 8
@@ -4946,6 +5051,11 @@ places:
   - 브레이크 15~17시
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 미나리 뼈해장국 11500
+    - 보쌈정식 12000
 - id: c:b71362dcb5
   name: 파주닭국수 하남미사점
   address: 경기도 하남시 미사강변중앙로 226
@@ -4962,6 +5072,10 @@ places:
   - domain: daangn.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 불고기국수
@@ -5006,6 +5120,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -5026,6 +5143,11 @@ places:
   - 닭죽·탕수육 조합 추천
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 닭국수 8500
+    - 불고기국수 8000
 - id: c:e8f18a2a88
   name: 이은각칼국수 하남미사점
   address: 하남시 망월동 미사역 인근
@@ -5088,7 +5210,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 월요일
+    close: '21:00'
+    last_order: '20:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -5109,6 +5234,13 @@ places:
   - 반찬 셀프
   flags: []
   confidence: mid
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 칼국수 6500
+    - 수제비 6500
+    - 들깨칼국수 7700
 - id: c:5e2ddbea95
   name: 등촌샤브칼국수 하남미사점
   address: 경기도 하남시 미사강변남로 91
@@ -5158,6 +5290,8 @@ places:
     lunch_open: '11:00'
     break_time: null
     closed: null
+    close: '22:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -5179,6 +5313,9 @@ places:
   tips: []
   flags: []
   confidence: mid
+  solo:
+    menu:
+    - 버섯칼국수 11000
 - id: c:33ed546f9c
   name: 수정이네한상
   address: 경기도 하남시 미사강변동로 73
@@ -5196,6 +5333,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 고등어구이12첩한상
     price: 13000
@@ -5210,6 +5351,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 9
@@ -5230,6 +5374,11 @@ places:
   - 반찬 매일 바뀜
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 고등어구이 한상 13000
+    - 가자미구이 한상 13000
 - id: c:52d36d9610
   name: 9504 양평칼국수 하남미사직영점
   address: 경기도 하남시 미사강변중앙로 164
@@ -5271,6 +5420,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '22:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 7
@@ -5290,6 +5441,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 양평칼국수 만두세트 14000
+    - 멸치칼국수 만두세트 14000
 - id: c:75f1443e0e
   name: 미사돈숯불구이
   address: 경기도 하남시 미사강변한강로 270-1
@@ -5349,6 +5505,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '23:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 6
@@ -5406,6 +5564,8 @@ places:
     lunch_open: '11:00'
     break_time: null
     closed: null
+    close: '23:00'
+    dinner: true
   eval:
     revisit: 8
     side_soup: 5
@@ -5445,6 +5605,10 @@ places:
     date: '2025'
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 170시간 숙성 생삼겹 150g
     price: 17000
@@ -5479,6 +5643,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '24:00'
+    last_order: '23:00'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 6
@@ -5559,6 +5726,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '23:00'
+    last_order: '22:10'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 6
@@ -5623,6 +5793,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 01:00
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -5811,7 +5983,9 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 월요일
+    close: 01:30
+    dinner: true
   eval:
     revisit: 11
     side_soup: 5
@@ -5847,6 +6021,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 점심특선 냉모밀 코스(평일)
     price: 29000
@@ -5875,6 +6053,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '22:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -5952,7 +6133,9 @@ places:
   hours:
     lunch_open: '11:30'
     break_time: null
-    closed: null
+    closed: 월요일
+    close: '21:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -5973,6 +6156,12 @@ places:
   - 12시 전 도착
   flags: []
   confidence: mid
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 미텐동 9900
+    - 미토리텐동 10900
 - id: c:42a3ab07c6
   name: 우동키노야 하남미사점
   address: 하남시 망월동
@@ -6041,7 +6230,10 @@ places:
   hours:
     lunch_open: '11:00'
     break_time: '15:00'
-    closed: null
+    closed: 월요일
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 5
@@ -6060,6 +6252,12 @@ places:
   - 명란버터우동 추천
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 붓카케우동 8000
+    - 규동 10000
 - id: c:0e639a765d
   name: 위니드밥 하남미사점
   address: 하남시 망월동 미사강변스카이폴리스
@@ -6179,6 +6377,9 @@ places:
     lunch_open: '11:30'
     break_time: '15:30'
     closed: null
+    close: '21:30'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 4
@@ -6251,6 +6452,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '23:00'
+    dinner: true
   eval:
     revisit: 9
     side_soup: 7
@@ -6272,6 +6475,11 @@ places:
   - 점심엔 솥밥 제공
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 등심돈까스 10000
+    - 시래기뼈해장국 11000
 - id: c:03cbdf1151
   name: 조이감자탕 미사점
   address: 하남시 망월동
@@ -6365,6 +6573,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 뼈해장국
     price: 10000
@@ -6403,7 +6615,10 @@ places:
   hours:
     lunch_open: '11:00'
     break_time: '15:00'
-    closed: null
+    closed: 월요일
+    close: 01:00
+    last_order: 00:10
+    dinner: true
   eval:
     revisit: 11
     side_soup: 8
@@ -6423,6 +6638,13 @@ places:
   tips: []
   flags: []
   confidence: mid
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 뼈해장국 11000
+    - 맑은뼈해장국 10000
+    - 소내장탕 10000
 - id: c:38626b2ba1
   name: 전주감자탕 미사점
   address: 경기도 하남시 미사강변동로 79
@@ -6441,6 +6663,14 @@ places:
     weight: 2
     ad: false
   - domain: polle.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: instagram.com
     date: '2026'
     weight: 1
     ad: false
@@ -6472,7 +6702,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 화요일
+    close: '23:00'
+    last_order: '22:30'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 8
@@ -6492,8 +6725,13 @@ places:
   - 돈가스
   tips:
   - 깍두기 맛집
+  - '방문 전 확인: 화요일 휴무는 당근·인스타 기재, 다이닝'
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 뼈해장국 10000
 - id: c:1223256e67
   name: 두물머리 양평해장국 미사점
   address: 경기도 하남시 미사강변중앙로 164
@@ -6543,6 +6781,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '24:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 7
@@ -6560,6 +6800,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 양선지해장국 10000
+    - 얼큰양선지해장국 11000
 - id: c:163e195d83
   name: 미사정육왕시즌2
   address: 하남시 망월동
@@ -6594,6 +6840,7 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -6695,6 +6942,14 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 마시쏘부대찌개
     price: 10000
@@ -6724,6 +6979,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:30'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 6
@@ -6745,6 +7003,12 @@ places:
   - 라면사리 추천
   flags: []
   confidence: mid
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 부대찌개 1인분 9000
+    - 순두부부대찌개 10000
 - id: c:1894facb47
   name: 족발예찬 하남미사점
   address: 경기도 하남시 미사강변한강로158번길 41
@@ -6885,7 +7149,10 @@ places:
   hours:
     lunch_open: '11:30'
     break_time: '15:00'
-    closed: null
+    closed: 월요일
+    close: '22:20'
+    last_order: '21:20'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -6906,6 +7173,9 @@ places:
   tips: []
   flags: []
   confidence: mid
+  solo:
+    menu:
+    - 보쌈정식(점심특선 1인) 12000
 - id: c:c296b976f4
   name: 별미양곱창
   address: 경기도 하남시 미사강변북로30번길 28
@@ -6992,6 +7262,10 @@ places:
     date: 2026-04
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 소고기쌀국수
     price: 8400
@@ -7030,6 +7304,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:30'
+    last_order: '21:15'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 5
@@ -7050,6 +7327,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 소고기쌀국수 8400
+    - 사이공볶음밥 9900
 - id: c:8c177c5cd5
   name: 도야족발보쌈 미사하남점
   address: 하남시 망월동
@@ -7085,6 +7368,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 02:00
+    dinner: true
   eval:
     revisit: 10
     side_soup: 6
@@ -7323,6 +7608,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 살마니아구찜
     price: 38000
@@ -7346,7 +7635,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 월요일
+    close: '24:00'
+    last_order: '23:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -7383,6 +7675,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 오리지널쭈꾸미(다른 지점 기준)
     price: 16000
@@ -7402,6 +7698,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '23:50'
+    last_order: '23:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -7441,6 +7740,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 바지락칼국수
     price: 9000
@@ -7474,7 +7777,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 수요일
+    close: '20:30'
+    last_order: '20:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 6
@@ -7493,6 +7799,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 바지락칼국수 9000
+    - 얼큰칼국수 9000
 - id: c:3c0655a408
   name: 황산참치
   address: 하남시 망월동
@@ -7509,6 +7821,10 @@ places:
   - domain: daangn.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 참치회덮밥
@@ -7539,6 +7855,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 01:00
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -7557,6 +7875,13 @@ places:
   - 1인 세트 포장 가능
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    drink: true
+    menu:
+    - 눈다랑어 1인 혼술 25000
+    - 혼마구로 1인 혼술 40000
 - id: c:d4480deedc
   name: 정성고등어
   address: 경기도 하남시 월호로 70
@@ -7698,6 +8023,9 @@ places:
     lunch_open: '12:00'
     break_time: null
     closed: null
+    close: '22:30'
+    last_order: '21:30'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 7
@@ -7717,6 +8045,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 시골청국장 9000
+    - 얼큰비지짜글이 9000
 - id: c:ef3691a21e
   name: 지호삼계탕 미사점
   address: 하남시 망월동
@@ -7859,6 +8192,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 초밥뷔페 평일런치
     price: 27900
@@ -7878,6 +8215,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:30'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 6
@@ -7898,6 +8237,10 @@ places:
   - 원격 줄서기 후 방문
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 초밥뷔페 평일디너 31900
 - id: c:55573e6d0d
   name: 짬뽕관 미사
   address: 경기도 하남시 미사강변중앙로 180
@@ -7920,6 +8263,10 @@ places:
     weight: 1
     ad: false
   - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: tabling.co.kr
     date: '2026'
     weight: 1
     ad: false
@@ -7967,6 +8314,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 03:00
+    last_order: 02:00
+    dinner: true
   eval:
     revisit: 10
     side_soup: 6
@@ -7986,6 +8336,13 @@ places:
   - 맵기 70% 추천 후기
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 짬뽕 11000
+    - 짬뽕밥 11000
+    - 게살볶음밥 10000
 - id: c:cdb994b941
   name: 미사장어명가
   address: 하남시 신장동
@@ -8514,6 +8871,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 한우소머리곰탕
     price: 13000
@@ -8541,8 +8902,9 @@ places:
     serves: 3
     kind: side
   parking:
-    type: 미확인
+    type: 전용무료
     peak: null
+    note: 후기상 가게 앞 주차 넓음, 간이주차 표기
   hours:
     lunch_open: 09:00
     break_time: null
@@ -8844,7 +9206,8 @@ places:
   keywords:
   - 두툼삼겹살
   - 청국장
-  tips: []
+  tips:
+  - '방문 전 확인: 평일 16:00 개점, 주말만 12:00'
   flags: []
   confidence: mid
 - id: c:65c4c7649a
@@ -9100,6 +9463,9 @@ places:
     lunch_open: '11:00'
     break_time: '15:00'
     closed: null
+    close: '21:00'
+    last_order: '20:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 9
@@ -9121,6 +9487,8 @@ places:
   - 평일 점심만 들밥정식
   flags: []
   confidence: mid
+  solo:
+    order: false
 - id: c:3cfff15b50
   name: 긴자 하남미사점
   address: 하남미사
@@ -9167,6 +9535,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '22:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 8
@@ -9186,6 +9556,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 모둠초밥 25000
+    - 특초밥 38000
 - id: c:84ecc8a9af
   name: 봄봄 하남미사점
   address: 하남미사
@@ -9303,6 +9678,8 @@ places:
     lunch_open: '11:30'
     break_time: null
     closed: null
+    close: '22:00'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 8
@@ -9325,6 +9702,11 @@ places:
   - 단체룸은 예약 필수
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 함흥냉면 13000
+    - 本갈비탕 17000
 - id: c:613dd85fa5
   name: 미사리제면소
   address: 경기도 하남시 아리수로 570
@@ -9345,6 +9727,10 @@ places:
   - domain: polle.com
     date: '2025'
     weight: 2
+    ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 백탕라멘
@@ -9385,6 +9771,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 5
@@ -9402,6 +9791,13 @@ places:
   tips: []
   flags: []
   confidence: mid
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 백탕라멘 13000
+    - 냉라멘 13000
+    - 청탕라멘 15000
 - id: c:77d71ab73b
   name: 바다양푼이동태탕 하남시청점
   address: 하남시 신장동 하남시청 인근
@@ -9450,8 +9846,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 후기상 지하주차장 무료, 평일 1시 이후 웨이팅 없음
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -9524,7 +9921,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 화요일
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -9542,6 +9942,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 오늘은 짜장면 6500
+    - 오늘은 짬뽕 8500
+    - 짬뽕 1인 세트 17000
 - id: c:dec03f15e1
   name: 왕실짜장
   address: 경기도 하남시 미사강변동로84번길 29
@@ -9581,6 +9987,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '24:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -9598,6 +10006,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 짜장면 4900
+    - 삼선짬뽕 8900
 - id: c:cd724f326a
   name: 사미반점
   address: 하남시 풍산동
@@ -9764,6 +10177,14 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
+  - domain: autoreserve.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 한식뷔페 성인
     price: 8800
@@ -9778,6 +10199,9 @@ places:
     lunch_open: '10:00'
     break_time: '14:00'
     closed: 일
+    close: '20:00'
+    last_order: '19:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 8
@@ -9798,6 +10222,10 @@ places:
   - 14시까지만
   flags: []
   confidence: mid
+  solo:
+    order: true
+    menu:
+    - 한식뷔페 성인 8800
 - id: c:84a2ddb241
   name: 인생설렁탕 하남미사점
   address: 하남시 망월동
@@ -9814,6 +10242,10 @@ places:
   - domain: daangn.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 설렁탕
@@ -9847,7 +10279,10 @@ places:
   hours:
     lunch_open: null
     break_time: null
-    closed: null
+    closed: 월요일, 금요일
+    close: '20:30'
+    last_order: '19:50'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 8
@@ -9867,6 +10302,10 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 설렁탕 8900
 - id: c:979389f058
   name: 킹콩부대찌개 하남현대한강미사점
   address: 경기도 하남시 미사대로 540
@@ -10133,6 +10572,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 토마토파스타
     price: 6800
@@ -10151,6 +10594,9 @@ places:
     lunch_open: null
     break_time: null
     closed: 화
+    close: '21:30'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 10
     side_soup: 5
@@ -10169,6 +10615,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 토마토파스타 6800
+    - 베이컨토마토파스타 10800
 - id: c:2c6210a620
   name: 하남오징어물회
   address: 경기도 하남시 신장로 190
@@ -10297,6 +10749,9 @@ places:
     lunch_open: '16:00'
     break_time: null
     closed: null
+    close: 01:00
+    last_order: 00:30
+    dinner: true
   eval:
     revisit: 12
     side_soup: 7
@@ -10338,6 +10793,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 14일 숙성 생 삼겹살
     price: 18000
@@ -10376,6 +10835,9 @@ places:
     lunch_open: '12:00'
     break_time: null
     closed: null
+    close: '24:00'
+    last_order: '23:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -10441,6 +10903,8 @@ places:
     lunch_open: '14:30'
     break_time: null
     closed: null
+    close: 00:30
+    dinner: true
   eval:
     revisit: 12
     side_soup: 7
@@ -10503,6 +10967,9 @@ places:
     lunch_open: '12:00'
     break_time: 14:00-16:00
     closed: null
+    close: '22:30'
+    last_order: '21:40'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 6
@@ -10569,6 +11036,9 @@ places:
     lunch_open: '11:30'
     break_time: null
     closed: null
+    close: '22:30'
+    last_order: '21:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -10605,6 +11075,10 @@ places:
   - domain: diningcode.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 양념 소 갈비살
@@ -10644,6 +11118,9 @@ places:
     lunch_open: '16:00'
     break_time: null
     closed: null
+    close: '23:20'
+    last_order: '22:30'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -10713,6 +11190,9 @@ places:
     lunch_open: '17:00'
     break_time: null
     closed: null
+    close: 01:00
+    last_order: 00:00
+    dinner: true
   eval:
     revisit: 12
     side_soup: 5
@@ -10734,6 +11214,10 @@ places:
   - 접대·소규모 회식용
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 와규동 8500
 - id: c:143c148536
   name: 1953연남서서갈비 미사직영점
   address: 경기도 하남시 미사강변북로30번길 46
@@ -10820,6 +11304,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 숙성 삼겹살 160g
     price: 16000
@@ -10853,6 +11341,9 @@ places:
     lunch_open: '11:00'
     break_time: null
     closed: null
+    close: '23:00'
+    last_order: '22:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -10927,6 +11418,9 @@ places:
     lunch_open: '14:00'
     break_time: null
     closed: null
+    close: 01:00
+    last_order: 00:30
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -10948,6 +11442,12 @@ places:
   - 회식 2차용
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    drink: true
+    menu:
+    - 활어회덮밥 15000
 - id: c:05888314cc
   name: 하남어시장
   address: 경기도 하남시 미사동로40번길 29-6
@@ -10964,6 +11464,10 @@ places:
   - domain: diningcode.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: trip.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 특정식
@@ -10998,6 +11502,9 @@ places:
     lunch_open: '11:30'
     break_time: 15:30-17:00
     closed: 월
+    close: '22:00'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 13
     side_soup: 8
@@ -11064,6 +11571,8 @@ places:
     lunch_open: '14:30'
     break_time: null
     closed: null
+    close: 01:00
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -12306,8 +12815,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: null
+    note: 신평로84 주차빌딩 입주, 건물 전체 약 200대
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -13063,6 +13573,8 @@ places:
     lunch_open: '11:30'
     break_time: null
     closed: null
+    close: '22:00'
+    dinner: true
   eval:
     revisit: 13
     side_soup: 7
@@ -13085,6 +13597,12 @@ places:
   - 네이버 예약으로 대기 단축
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 발효춘장면 12000
+    - 새우볶음밥 15000
+    - 해물짬뽕 16000
 - id: c:b10e8dc853
   name: 마포집 돼지갈비전문점
   address: 경기도 하남시 미사강변중앙로158번길 27
@@ -13150,6 +13668,8 @@ places:
     lunch_open: '16:00'
     break_time: null
     closed: null
+    close: 02:00
+    dinner: true
   eval:
     revisit: 12
     side_soup: 8
@@ -13189,6 +13709,10 @@ places:
     date: '2026'
     weight: 2
     ad: false
+  - domain: siksinhot.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 한판모둠구이(600g)
     price: 36000
@@ -13222,6 +13746,9 @@ places:
     lunch_open: '16:00'
     break_time: null
     closed: 월
+    close: 01:00
+    last_order: '24:00'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 8
@@ -13242,6 +13769,8 @@ places:
   - 그랑파사쥬 지하주차
   flags: []
   confidence: low
+  solo:
+    drink: true
 - id: c:6c9d181183
   name: 완벽한생갈비 미사본점
   address: 경기도 하남시 미사강변한강로334번안길 21
@@ -13392,6 +13921,9 @@ places:
     lunch_open: '16:30'
     break_time: null
     closed: 월
+    close: '24:00'
+    last_order: '22:50'
+    dinner: true
   eval:
     revisit: 13
     side_soup: 7
@@ -13449,6 +13981,9 @@ places:
     lunch_open: '16:00'
     break_time: null
     closed: null
+    close: 02:00
+    last_order: 01:00
+    dinner: true
   eval:
     revisit: 13
     side_soup: 7
@@ -13518,6 +14053,8 @@ places:
     lunch_open: '15:00'
     break_time: null
     closed: null
+    close: 01:00
+    dinner: true
   eval:
     revisit: 11
     side_soup: 6
@@ -13537,6 +14074,8 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: false
 - id: c:3d77260ee5
   name: 라무진 미사점
   address: 경기도 하남시 미사강변중앙로 226
@@ -13553,6 +14092,10 @@ places:
   - domain: diningcode.com
     date: '2026'
     weight: 2
+    ad: false
+  - domain: mangoplate.com
+    date: '2026'
+    weight: 1
     ad: false
   menu:
   - name: 징기스칸 양갈비
@@ -13587,6 +14130,8 @@ places:
     lunch_open: '16:00'
     break_time: null
     closed: null
+    close: '23:00'
+    dinner: true
   eval:
     revisit: 12
     side_soup: 6
@@ -13608,6 +14153,14 @@ places:
   - 마늘밥 같이
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    drink: true
+    menu:
+    - 징기스칸 양고기 29000
+    - 징기스칸 양갈비 30000
+    - 징기스칸 프렌치랙 32000
 - id: c:2710cb42ae
   name: 미사국물닭발1982
   address: 경기도 하남시 미사강변한강로 10-1
@@ -13964,6 +14517,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '22:00'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -13982,6 +14538,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 소고기해장국 7900
+    - 소내장탕 10000
 - id: c:1c95d0b242
   name: 푸주옥 하남
   address: 경기도 하남시 풍초로 8
@@ -14168,7 +14730,9 @@ places:
   hours:
     lunch_open: 06:00
     break_time: 15:00-17:00
-    closed: null
+    closed: 연중무휴(일요일 단축)
+    close: '19:00'
+    dinner: true
   eval:
     revisit: 11
     side_soup: 7
@@ -14188,6 +14752,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 키조개해장국 13000
+    - 섭국 13000
 - id: c:d25a5c9655
   name: 하남칼국수
   address: 경기도 하남시 하남대로 981-3
@@ -14651,6 +15220,10 @@ places:
     date: '2025'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 고급생삼겹살
     price: 19000
@@ -14674,6 +15247,9 @@ places:
     lunch_open: '11:00'
     break_time: null
     closed: null
+    close: '22:00'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 8
     side_soup: 6
@@ -14696,6 +15272,9 @@ places:
   - 초벌구이해서 나옴
   flags: []
   confidence: low
+  solo:
+    menu:
+    - 고급생삼겹살 19000
 - id: c:8baaa68185
   name: 미미곱창
   address: 경기도 하남시 미사강변중앙로 193
@@ -14753,6 +15332,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '24:00'
+    last_order: '23:00'
+    dinner: true
   eval:
     revisit: 7
     side_soup: 6
@@ -14870,6 +15452,9 @@ places:
     lunch_open: '11:30'
     break_time: 15:00-17:00
     closed: 월
+    close: '22:00'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 7
     side_soup: 6
@@ -15238,6 +15823,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu: []
   parking:
     type: 전용무료
@@ -15246,6 +15835,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '21:20'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 7
     side_soup: 6
@@ -15268,6 +15860,9 @@ places:
   - 룸은 예약
   flags: []
   confidence: low
+  solo:
+    menu:
+    - 거한상 20000
 - id: c:42173292db
   name: 송추가마골 하남미사점
   address: 경기도 하남시 미사대로 438
@@ -15335,6 +15930,9 @@ places:
     lunch_open: '11:00'
     break_time: null
     closed: null
+    close: '21:30'
+    last_order: '20:50'
+    dinner: true
   eval:
     revisit: 7
     side_soup: 6
@@ -15356,6 +15954,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 갈비탕 17000
+    - 한우 소머리 곰탕 16000
+    - 메밀 물/비빔 냉면 12000
 - id: c:2b57e69fbe
   name: 한우리 하남점
   address: 경기도 하남시 미사대로 750
@@ -15586,6 +16190,9 @@ places:
     lunch_open: '11:00'
     break_time: 15:30~17:00
     closed: null
+    close: '23:30'
+    last_order: '22:30'
+    dinner: true
   eval:
     revisit: 7
     side_soup: 6
@@ -15607,6 +16214,9 @@ places:
   - 평일 점심특선
   flags: []
   confidence: low
+  solo:
+    menu:
+    - 오리뼈탕 15000
 - id: c:934b58073f
   name: 고골토박이
   address: 경기도 하남시 고골로398번길 71
@@ -15955,10 +16565,11 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 공영
     peak: 3
+    note: 전용 주차장 없음, 신장시장 공영주차장 이용
   hours:
-    lunch_open: null
+    lunch_open: '16:00'
     break_time: null
     closed: 일요일
   eval:
@@ -16586,6 +17197,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '23:00'
+    dinner: true
   eval:
     revisit: 5
     side_soup: 5
@@ -16640,6 +17253,8 @@ places:
     lunch_open: '10:30'
     break_time: null
     closed: null
+    close: 01:00
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -16744,6 +17359,8 @@ places:
     lunch_open: 00:00
     break_time: null
     closed: 연중무휴
+    close: '24:00'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -16763,6 +17380,13 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 얼큰내장국밥 11000
+    - 수육국밥 11000
+    - 시래기순대국 11000
 - id: c:f9d6dda1ed
   name: 삼백돈 돈가츠 하남미사점
   address: 경기도 하남시 미사강변동로 85
@@ -16810,6 +17434,9 @@ places:
     lunch_open: '11:30'
     break_time: 16:00~17:00
     closed: null
+    close: '21:00'
+    last_order: '20:30'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -16827,6 +17454,12 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 삼백돈 돈가츠 16500
+    - 특등심 돈가츠 16500
 - id: c:131393a665
   name: 샤오바오
   address: 경기도 하남시 미사강변동로 81
@@ -16856,6 +17489,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: '22:30'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -16873,6 +17508,13 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    drink: true
+    menu:
+    - 샤오마이 6000
+    - 요리류 1인 5000
 - id: c:b9b7dbc5ba
   name: 반 치앙마이
   address: 경기도 하남시 미사강변중앙로 157
@@ -16906,6 +17548,9 @@ places:
     lunch_open: '11:00'
     break_time: 15:00~17:00
     closed: 월요일
+    close: '21:30'
+    last_order: '20:45'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -17122,6 +17767,8 @@ places:
     lunch_open: null
     break_time: null
     closed: 월요일
+    close: '24:00'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -17172,6 +17819,8 @@ places:
     lunch_open: '11:30'
     break_time: 15:00~17:00
     closed: 연중무휴
+    close: '22:00'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -17188,6 +17837,11 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
+    menu:
+    - 회전초밥 접시당 주문
 - id: c:2ada9c0417
   name: 박승광 해물 손칼국수 하남미사점
   address: 경기도 하남시 미사강변한강로 135
@@ -17462,6 +18116,10 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    menu:
+    - 콩나물김밥 2500
 - id: c:405d1209af
   name: 조개야 해산물포차
   address: 경기도 하남시 미사강변중앙로204번길 22
@@ -17491,6 +18149,9 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 02:00
+    last_order: 01:00
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -17509,6 +18170,8 @@ places:
   - 폐업·이전 표시 있음, 방문 전 전화 확인
   flags: []
   confidence: low
+  solo:
+    seat: true
 - id: c:4d144fade5
   name: 엘레판트
   address: 경기도 하남시 미사강변중앙로111번길 22
@@ -17821,6 +18484,9 @@ places:
     lunch_open: '11:00'
     break_time: null
     closed: null
+    close: '22:00'
+    last_order: '21:00'
+    dinner: true
   eval:
     revisit: 7
     side_soup: 5
@@ -17839,6 +18505,9 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    menu:
+    - 평일점심 세트(15시 전) 16000
 - id: c:1bbf9ec4e8
   name: 풍원장 스타필드하남점
   address: 경기도 하남시 미사대로 750
@@ -18320,6 +18989,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu: []
   parking:
     type: 미확인
@@ -18373,7 +19046,7 @@ places:
   hours:
     lunch_open: '10:30'
     break_time: 15:30~17:00
-    closed: null
+    closed: 연중무휴
   eval:
     revisit: 7
     side_soup: 6
@@ -18703,6 +19376,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: diningcode.com
+    date: '2026'
+    weight: 1
+    ad: false
   menu: []
   parking:
     type: 노상
@@ -18711,6 +19388,9 @@ places:
     lunch_open: '11:00'
     break_time: 15:00~17:00
     closed: 월요일
+    close: '20:00'
+    last_order: '19:30'
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -18728,6 +19408,9 @@ places:
   tips: []
   flags: []
   confidence: low
+  solo:
+    order: true
+    seat: true
 - id: c:40ea65a34d
   name: 장어아빠
   address: 경기도 하남시 감일남로 56
@@ -19907,6 +20590,7 @@ places:
   - 배달
   tips:
   - 오후 2~3시 이후 영업 시작
+  - '방문 전 확인: 영업 17:00부터로 적힌 곳 있음, 점'
   flags: []
   confidence: low
 - id: c:bd0fa453f1
@@ -20787,8 +21471,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 전용무료
     peak: 3
+    note: 전용 주차장 있음, 대수 미기재
   hours:
     lunch_open: '10:00'
     break_time: null
@@ -21224,7 +21909,7 @@ places:
     type: 미확인
     peak: 3
   hours:
-    lunch_open: null
+    lunch_open: '18:00'
     break_time: null
     closed: null
   eval:
@@ -21434,8 +22119,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
+    type: 건물
     peak: 3
+    note: 앞 빈자리, 만차 시 국제주차장 4층 2시간 지원
   hours:
     lunch_open: '10:00'
     break_time: null
@@ -21462,9 +22148,9 @@ places:
   - 단체회식
   - 하남시청
   tips:
-  - 점심엔 찌개 식사 메뉴
   - 하남검단산역 4번 출구 도보 10분
   - 명절 전날·당일 휴무
+  - '방문 전 확인: 개점 10:00~10:30 출처별 상이,'
   flags: []
   confidence: low
 - id: c:59debb3084
@@ -21921,8 +22607,9 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 건물
     peak: 3
+    note: '트레벨 오피스텔 주차장, 현장요금 1시간 2,500원 '
   hours:
     lunch_open: 00:00
     break_time: 15:00~16:00
@@ -21951,6 +22638,7 @@ places:
   tips:
   - 이른 아침 식사 가능
   - 15~16시 브레이크
+  - '방문 전 확인: 24시간 영업, 연중무휴 표기'
   flags: []
   confidence: low
 - id: c:19debb29c0
@@ -22387,8 +23075,9 @@ places:
     serves: 2
     kind: side
   parking:
-    type: 미확인
+    type: 노상
     peak: 3
+    note: 전용주차장 매우 협소, 길가 주차
   hours:
     lunch_open: '11:00'
     break_time: 15:00~17:00
@@ -22418,6 +23107,7 @@ places:
   tips:
   - 15~17시 브레이크타임
   - 콩나물·무채 넣고 비벼 깻잎쌈
+  - '방문 전 확인: 월~토 영업으로 표기, 일요일 불명'
   flags: []
   confidence: low
 - id: c:7f84e21a96
@@ -24408,6 +25098,7 @@ places:
   tips:
   - 저녁 8시 반 마감이라 점심 위주 이용
   - 여럿이면 세트메뉴 주문
+  - '방문 전 확인: 디닝코드 영업 10:00~20:30(연도'
   flags: []
   confidence: low
 - id: c:633131e63c
@@ -26374,6 +27065,7 @@ places:
   tips:
   - 브레이크타임 15~16시 확인
   - 토요일은 12시 오픈
+  - '방문 전 확인: 토요일 12:00~20:00'
   flags: []
   confidence: low
 - id: c:ef1f3d9e95
@@ -26754,6 +27446,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 03:00
+    dinner: true
   eval:
     revisit: 6
     side_soup: 3
@@ -26975,8 +27669,9 @@ places:
     ad: false
   menu: []
   parking:
-    type: 미확인
+    type: 건물
     peak: 3
+    note: 건물 지하주차장 이용, 90분 등록
   hours:
     lunch_open: '11:00'
     break_time: null
@@ -27341,7 +28036,7 @@ places:
     type: 미확인
     peak: 3
   hours:
-    lunch_open: null
+    lunch_open: '16:00'
     break_time: null
     closed: 월요일
   eval:
@@ -27387,6 +28082,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: tabling.co.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 어묵매운탕
     price: 12000
@@ -27415,6 +28114,8 @@ places:
     lunch_open: null
     break_time: null
     closed: null
+    close: 05:00
+    dinner: true
   eval:
     revisit: 6
     side_soup: 5
@@ -27439,6 +28140,13 @@ places:
   - 프랜차이즈 표준 메뉴
   flags: []
   confidence: low
+  solo:
+    order: true
+    drink: true
+    menu:
+    - 닭산적 9500
+    - 팽이버섯말이꼬치 9000
+    - 새우볼꼬치 9000
 - id: c:ab183b21d8
   name: 마라탕에 빠진날
   address: 경기도 하남시 신장로 132, 2층 (덕풍동)
@@ -27709,12 +28417,13 @@ places:
     serves: 2
     kind: main
   parking:
-    type: 미확인
+    type: 없음
     peak: 3
+    note: 주차불가 키워드
   hours:
     lunch_open: '13:00'
     break_time: null
-    closed: null
+    closed: 화요일
   eval:
     revisit: 6
     side_soup: 5
@@ -27795,10 +28504,11 @@ places:
     serves: 1
     kind: side
   parking:
-    type: 미확인
+    type: 없음
     peak: 3
+    note: 같은 주소 다락방곱창은 주차 없음, 인근 은행 유료
   hours:
-    lunch_open: null
+    lunch_open: '14:00'
     break_time: null
     closed: null
   eval:
@@ -28684,8 +29394,9 @@ places:
     serves: 1
     kind: rice
   parking:
-    type: 미확인
+    type: 노상
     peak: 3
+    note: 장수돌판오리 동일주소, 앞 주차 가능 후기
   hours:
     lunch_open: '12:00'
     break_time: null
@@ -28810,8 +29521,9 @@ places:
     ad: false
   menu: []
   parking:
-    type: 미확인
+    type: 전용무료
     peak: 3
+    note: 무료주차 키워드, 대수 미기재
   hours:
     lunch_open: '12:00'
     break_time: null
@@ -28924,8 +29636,9 @@ places:
     ad: false
   menu: []
   parking:
-    type: 미확인
+    type: 노상
     peak: 3
+    note: 전용 없음, 시청쪽 길가 주차, 다소 불편
   hours:
     lunch_open: null
     break_time: null
@@ -29066,8 +29779,9 @@ places:
     ad: false
   menu: []
   parking:
-    type: 미확인
+    type: 건물
     peak: 3
+    note: 부영아파트 단지 내 빈 자리, 후면주차
   hours:
     lunch_open: 08:00
     break_time: null
@@ -29298,6 +30012,10 @@ places:
     date: '2026'
     weight: 1
     ad: false
+  - domain: korean.visitkorea.or.kr
+    date: '2026'
+    weight: 1
+    ad: false
   menu:
   - name: 프렌치토스트
     price: 11000
@@ -29310,8 +30028,9 @@ places:
     serves: 1
     kind: drink
   parking:
-    type: 미확인
+    type: 전용무료
     peak: 3
+    note: 카페웨더, 매장 앞 큰 전용 주차장
   hours:
     lunch_open: '10:00'
     break_time: null
@@ -29582,8 +30301,9 @@ places:
     serves: 1
     kind: main
   parking:
-    type: 미확인
-    peak: 3
+    type: 건물
+    peak: 4
+    note: 대동피렌체 건물 주차, 시간대 따라 자리 없음
   hours:
     lunch_open: '13:00'
     break_time: null

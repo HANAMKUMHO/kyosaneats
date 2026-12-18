@@ -12,10 +12,17 @@ anchor:
 
 search_radius_m: 7000        # 수집 반경 (Zone 3 포괄)
 
-home_station:               # 직원 거주지 기준 역 — 기동성·주차 점수는 현장(차량)과 이 역(도보) 중 유리한 쪽 적용
-  label: "미사역"
-  lat: 37.5631
+home_station:               # 직원 숙소 기준 — 기동성·주차 점수는 현장(차량)과 숙소(도보) 중 유리한 쪽 적용
+  label: "숙소"
+  lat: 37.5631               # 미사역 (기준점 목록이 없을 때 대신 사용)
   lng: 127.1929
+  points:                    # 숙소 오피스텔 위치 [위도, 경도] — 가장 가까운 곳 기준으로 도보 분 계산
+    - [37.563805, 127.190508]
+    - [37.564565, 127.189961]
+    - [37.563060, 127.190829]
+    - [37.563794, 127.191773]
+    - [37.565375, 127.197617]
+    - [37.564684, 127.198093]
   road_factor: 1.25          # 직선거리 → 실제 걷는 거리
   m_per_min: 70              # 도보 속도
   walk_ok_min: 15            # 이 안쪽이면 주차 걱정 없음
@@ -68,7 +75,7 @@ selection:                   # 수집 대상 선정
 
 sources:
   tavily: false              # Tavily 미사용 — 근거는 Claude 웹 검색(llm.web_search)으로 직접 찾음. Tavily로 되돌리려면 true
-  staff_sheet: false         # 직원 리뷰 백엔드 (나중에 추가 시 true + GAS_URL·GAS_EXPORT_TOKEN)
+  staff_sheet: true          # 직원 평가 백엔드 — GitHub Secret GAS_URL·GAS_EXPORT_TOKEN 이 없으면 자동으로 건너뜀
 
 tavily:
   query: "{name} {area} 메뉴 가격 주차 솔직후기"      # 1차: 후기·메뉴
@@ -89,9 +96,14 @@ public_data:                 # 행정안전부_식품_일반음식점 조회서�
   page_size: 100
   max_pages: 400
 
+dinner_solo:                 # 저녁 1인 혼밥(숙소 근처) — 아래 두 가지가 모두 확인된 집만 '저녁 1인'에 나옴
+  close_after: "20:00"       # 평일 이 시각 이후까지 영업 (라스트오더는 30분 전까지 인정)
+  walk_max: 15               # 가장 가까운 숙소에서 걸어서 이 분 안
 weights:
   staff_vs_external: 3       # 직원 근거 1건 = 외부 근거 3건
   min_evidence_for_grade: 2  # 근거(광고 제외) 2건 미만 → 별점 없이 '미개척 로컬'
+  confidence_high: 6         # 신뢰도 점수(출처·평점·인증·메뉴·영업시간·직원 평가 합산) 6점 이상 → 높음
+  confidence_mid: 4          # 4점 이상 → 보통, 그 아래 → 낮음
   min_tip_sources: 1         # 인사이더 팁 노출 최소 근거 수
   ad_hidden_ratio: 0.7       # 광고 비율 이 이상 + 직원 리뷰 0건 → 숨김
 
@@ -99,7 +111,7 @@ grades: { three: 86, two: 80, one: 70 }   # S = 상위권(86점+). 직접 조사
 
 party:                       # 회식 평가 (점심 등급과 별도) — 인원·1인 예산은 현장 기준에 맞게 고쳐 쓰세요
   team: { n: 4,  total: 100000, food_servings_per_person: 1.5, drink: normal }   # 팀 회식 — 팀 전체 10만 원선 (1인 한도 = 10만 ÷ 인원). 인원은 화면에서 바꿔 계산
-  all:  { n: 25, per_person: 40000, food_servings_per_person: 1.5, drink: normal, soft: true }   # 전체 회식 — 상한 없음, 1인 4만 원은 '눈치선' 참고값, 단체석+홀 필수. n은 기본값이고 화면에서 예상 인원 입력
+  all:  { n: 25, per_person: 40000, food_servings_per_person: 1.5, drink: normal, soft: true }   # 전체 회식 — 1인 4만 원 상한선(soft: true = 총액이 아니라 1인 상한으로 계산), 단체석+홀 필수. n은 기본값이고 화면에서 예상 인원을 바꿀 수 있음
 
 display:
   hide_unexplored: except_near    # 후기 2건 미만(미개척)은 화면에서 뺌. 단 현장 반경(license_all_within_m) 안은 인허가 식당 전체를 별점 없이 보여 줌
@@ -128,3 +140,9 @@ mock:                        # --mock 실행용 가상 기준점 (실제 현장 
     address: "(모의 실행)"
     lat: 37.5200
     lng: 127.2100
+
+# 직원 평가 저장소 — Firebase 무료 요금제 (Firestore + 익명 로그인). 두 값을 넣으면 켜짐, 비우면 꺼짐
+# 콘솔 › 프로젝트 설정 › 내 앱 › firebaseConfig 의 apiKey · projectId (공개돼도 되는 값)
+staff_firebase:
+  api_key: "AIzaSyCScxfP_LxWeXma8gzl7om7XkW59_wVHdE"
+  project_id: "bab-guide-47614"

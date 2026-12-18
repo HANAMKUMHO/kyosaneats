@@ -25,6 +25,7 @@ from common import (place_query, CONFIG, RAW, Http, estimate_drive_min, haversin
 from sources import curated as cur
 from sources.evidence import core_name
 from sources.public_data import PublicRestaurants
+from sources.staff_firebase import fetch_staff_fb
 from sources.staff_sheet import fetch_staff
 from sources.tavily import Tavily
 from state import load_state
@@ -403,8 +404,11 @@ def main() -> None:
     if kept:
         log.info("직접 조사 평가 유지 %d곳 (검색·AI 채점 생략, 조사 후 %d개월 지나면 다시 채점)", kept, keep_m)
 
-    staff = fetch_staff(os.environ.get("GAS_URL", ""), os.environ.get("GAS_EXPORT_TOKEN", ""), http,
-                        bool(cfg["sources"].get("staff_sheet")) and not args.mock)
+    # 직원 평가: Firebase 설정이 있으면 Firebase, 없으면 구글 시트(Apps Script) — 둘 다 없으면 빈 값
+    staff = fetch_staff_fb(cfg, os.environ.get("SITE_PASSCODE", ""), http, args.mock) if os.environ.get("SITE_PASSCODE") else None
+    if staff is None:
+        staff = fetch_staff(os.environ.get("GAS_URL", ""), os.environ.get("GAS_EXPORT_TOKEN", ""), http,
+                            bool(cfg["sources"].get("staff_sheet")) and not args.mock)
 
     write_json(RAW / "collected.json", {
         "generated_at": now_kst().isoformat(timespec="seconds"), "month": month, "mock": args.mock,

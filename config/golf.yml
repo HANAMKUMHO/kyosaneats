@@ -25,249 +25,672 @@
 #   골프존파크 미사펀치·풍산제일스크린(풍산동), 스윙온 미사강변점, 미사휴골프존파크(미사동)
 # 제외: SG골프 미사역점(폐업), 골프 레슨·아카데미
 
-month: "2026.12"
-price_note: "업체 게시가 기준(18홀 1인). 요일·시간대·회원가에 따라 다릅니다."
+month: '2026.12'
+price_note: 업체 게시가 기준(18홀 1인). 요일·시간대·회원가에 따라 다릅니다.
 
 # 라운딩 뒤 식사 추천(골프장 카드) — 동선 위 식당을 메뉴 취향으로 고른다. 키워드는 업종·대표 키워드에서 찾는다.
-# 점수(100) = 맛 25(밥슐랭 맛 점수) · 메뉴 20(아래 pt) · 여기서만 15(로컬 단독 매장) · 자리 15 · 주차 10 · 동선 15
+# 점수(100) = 맛 25(맛집 맛 점수) · 메뉴 20(아래 pt) · 여기서만 15(로컬 단독 매장) · 자리 15 · 주차 10 · 동선 15
 # 같은 데이터면 늘 같은 결과(랜덤 아님). 취향이 바뀌면 kw·pt 만 고치면 다음 갱신 때 반영된다.
+# 여기서만 먹을 수 있는 집 15 = 단독 매장 10(본점 8 · 체인 지점 0) + 현지 근거 5(후기 요약에 노포·현지인 등)
 after_round:
-  label: "라운딩 후 동선 추천 픽"
+  label: 라운딩 후 동선 추천 픽
   count: 5
   prefer:
-    - {kw: "한우|소고기|소갈비|갈비살|생갈비|등심|차돌|육회|야끼니꾸", pt: 20, why: "소고기"}
-    - {kw: "횟집|회정식|모둠회|참치|매운탕|생선|아구|복어|대구|코다리|동태", pt: 20, why: "회·매운탕"}
-    - {kw: "삼겹살|돼지갈비|돼지구이|목살|흑돼지|족발|보쌈", pt: 18, why: "돼지고기"}
-    - {kw: "한정식|한상", pt: 15, why: "한상차림"}
-    - {kw: "장어|오리|백숙|보양", pt: 15, why: "보양식"}
-    - {kw: "곰탕|설렁탕|갈비탕|도가니|추어탕|해장국|소머리", pt: 12, why: "국물"}
-  avoid: "분식|패스트푸드|카페|버거|피자|파스타|라멘|우동|돈까스|텐동|마라|떡볶이|한식뷔페|백반|칼국수|수제비|국수"
-  # 여기서만 먹을 수 있는 집 15 = 단독 매장 10(본점 8 · 체인 지점 0) + 현지 근거 5(후기 요약에 노포·현지인 등)
+  - kw: 한우|소고기|소갈비|갈비살|생갈비|등심|차돌|육회|야끼니꾸
+    pt: 20
+    why: 소고기
+  - kw: 횟집|회정식|모둠회|참치|매운탕|생선|아구|복어|대구|코다리|동태
+    pt: 20
+    why: 회·매운탕
+  - kw: 삼겹살|돼지갈비|돼지구이|목살|흑돼지|족발|보쌈
+    pt: 18
+    why: 돼지고기
+  - kw: 한정식|한상
+    pt: 15
+    why: 한상차림
+  - kw: 장어|오리|백숙|보양
+    pt: 15
+    why: 보양식
+  - kw: 곰탕|설렁탕|갈비탕|도가니|추어탕|해장국|소머리
+    pt: 12
+    why: 국물
+  avoid: 분식|패스트푸드|카페|버거|피자|파스타|라멘|우동|돈까스|텐동|마라|떡볶이|한식뷔페|백반|칼국수|수제비|국수
   local:
     single: 10
     flagship: 8
     branch: 0
-    signal_kw: "노포|현지인|토박이|30년|20년|대대로|원조|3대"
+    signal_kw: 노포|현지인|토박이|30년|20년|대대로|원조|3대
     signal_pt: 5
-
 screens:
-  - name: 미사스크린골프
-    brand: SG골프
-    address: 경기도 하남시 미사강변중앙로 220 우성미사타워 14층
-    geo: {lat: 37.5666, lng: 127.1895, src: "near:미사강변중앙로 218"}
-    rooms: 7
-    hours: "평일 09:30~02:00 · 주말 09:00~02:00"
-    feats: [무빙, 바닥스크린, 장비보관, 주차]
-    feats_full: true
-    rating: {score: 9.7, n: 421}
-    system: "SG P3 센서"
-    parking_n: 200
-    feats_no: [왼손]
-    spec_src: "SG골프 공식 매장정보(센서 P3 7대·매트디스플레이 7대·스윙플레이트 7대·주차 200대)"
-    price: {amount: 16000, src: "김캐디 게시가"}
-
-  - name: 미사역 프렌즈스크린골프
-    brand: 프렌즈스크린T
-    address: 경기도 하남시 미사강변중앙로 208 부강타워 11층
-    geo: {lat: 37.565055, lng: 127.189651, src: osm-addr}
-    hours: "24시간"
-    feats: [무빙, 새벽, 장비보관, 주차, 단체실, 샌드연습, 퍼팅연습, 의류대여]
-    feats_full: true
-    rating: {score: 9.9, n: 930}
-    price: {amount: 18000, src: "김캐디 게시가"}
-
-  - name: 에코스크린 미사
-    brand: SG골프
-    address: 경기도 하남시 미사강변동로84번길 39 에코타워 10층
-    geo: {lat: 37.5634, lng: 127.1950, src: "near:미사강변동로84번길 29"}
-    rating: {score: 9.9, n: 1449}
-    price: {amount: 15000, src: "김캐디 게시가"}
-
-  - name: 0753골프 미사점
-    brand: 프렌즈스크린T
-    address: 경기도 하남시 미사강변중앙로 164 601호
-    geo: {lat: 37.561415, lng: 127.191188, src: daangn}
-    hours: "24시간"
-    feats: [새벽, 주차]
-    feats_full: true
-    rating: {score: 9.4, n: 351}
-    price: {amount: 15000, src: "김캐디 게시가"}
-
-  - name: 골프존파크 미사 신성스크린
-    brand: 골프존 NX
-    system: "투비전NX"
-    address: 경기도 하남시 미사강변중앙로170번길 12 미사신성타워 8층
-    geo: {lat: 37.561834, lng: 127.191862, src: "같은 건물(미사강변중앙로170번길 12)"}
-    rating: {score: 9.8, n: 277}
-    price: {amount: 27000, src: "김캐디 게시가"}
-
-  - name: 골프존파크 미사 헤라스크린
-    brand: 골프존파크
-    address: 경기도 하남시 미사강변중앙로 218 성산타워 3층
-    geo: {lat: 37.566432, lng: 127.189672, src: osm-addr}
-    hours: "09:00~01:00"
-    rooms: 9
-    system: "투비전플러스"
-    feats: [주차]
-    spec_src: "teetime 매장정보(투비전플러스·룸 9·주차 가능). 김캐디 표기는 골프존NX — 매장 확인 필요"
-    rating: {score: 10, n: 5}
-    price: {amount: 25000, src: "김캐디 게시가"}
-
-  - name: 골프존파크 미사 더원스크린
-    brand: 골프존파크
-    address: 경기도 하남시 미사강변중앙로 일대
-    geo: {lat: 37.566181, lng: 127.189628, src: osm-poi}
-    q: 골프존파크 더원스크린 하남
-    price: {amount: 25000, src: "김캐디 게시가"}
-
-  - name: 골프존파크 미사 클린스크린
-    brand: 골프존파크
-    address: 경기도 하남시 망월동 1155-1
-    geo: {lat: 37.563227, lng: 127.199987, src: kimcaddie}
-    hours: "09:00~24:00"
-    rooms: 8
-    system: "투비전플러스"
-    feats: [무빙, 바닥스크린, 주차, 왼손]
-    feats_full: true
-    rating: {score: 9.4, n: 107}
-    price: {amount: 25000, src: "김캐디 게시가"}
-
-  - name: 더스윙제트 미사직영점
-    brand: 스윙제트
-    address: 경기도 하남시 미사강변중앙로158번길 27 8층
-    geo: {lat: 37.5622, lng: 127.1935, src: "같은 건물(미사강변중앙로158번길 27)"}
-    price: null
-
-  - name: 프렌즈스크린 민트팜 골프앤브런치
-    brand: 프렌즈스크린T
-    address: 경기도 하남시 미사강변한강로 135 스카이폴리스 지하1층
-    geo: {lat: 37.5745, lng: 127.1935, src: "near:미사강변한강로 155"}
-    hours: "08:00~24:00"
-    feats: [무빙, 새벽, 장비보관, 주차, 프로레슨, 단체실, 왼손, 샌드연습, 의류대여]
-    feats_full: true
-    rating: {score: 9.8, n: 1903}
-    price: null
-
-  - name: 골프존파크 미사스카이폴리스
-    brand: 골프존 NX
-    address: 경기도 하남시 미사강변한강로 135 스카이폴리스 (이름 기준)
-    geo: {lat: 37.5745, lng: 127.1935, src: "near:미사강변한강로 155"}
-    rating: {score: 9.7, n: 357}
-    price: {amount: 25000, src: "김캐디 게시가"}
-
-  - name: 프렌즈스크린 미사주차빌딩점
-    brand: 프렌즈스크린T
-    address: 경기도 하남시 미사강변대로54번길 15 5층
-    geo: {lat: 37.5557, lng: 127.1871, src: "near:미사강변대로 64"}
-    feats: [주차]            # 미사주차빌딩 5층 — 주차만 확인, 나머지 시설 미확인
-    rating: {score: 10, n: 1509}
-    price: {amount: 18000, src: "김캐디 게시가"}
-
-  - name: 미사어반스크린
-    brand: SG골프
-    address: 경기도 하남시 미사강변중앙로 43 하남에프앤비타워 5층
-    geo: {lat: 37.5497, lng: 127.1929, src: "osm-road(풍산동 구간)"}
-    hours: "09:00~01:00"
-    rooms: 6
-    system: "SG P3+ 센서"
-    parking_n: 127
-    feats: [무빙, 왼손, 주차]
-    feats_no: [바닥스크린]
-    spec_src: "SG골프 공식 매장정보(센서 P3+ 6대·스윙플레이트 6대·좌타석 1·매트디스플레이 없음·주차 127대)"
-    rating: {score: 10, n: 760}
-    price: null
-
-  - name: 프렌즈스크린 미사센텀점
-    brand: 프렌즈스크린T
-    address: 경기도 하남시 조정대로 45 미사센텀비즈 지하2층
-    geo: {lat: 37.550662, lng: 127.185015, src: osm-building}
-    feats: [무빙, 장비보관, 주차, 단체실, 퍼팅연습, 의류대여]
-    feats_full: true
-    rating: {score: 9.9, n: 943}
-    price: {amount: 19000, src: "김캐디 게시가"}
-
-  - name: 미사베스트 스크린골프
-    brand: 골프존
-    address: 경기도 하남시 조정대로 35 미사 하우스디 엘타워 지하2층
-    geo: {lat: 37.550196, lng: 127.183206, src: kimcaddie}
-    feats: [무빙, 장비보관, 주차, 프로레슨, 의류대여]
-    feats_full: true
-    rating: {score: 9.2, n: 179}
-    price: {amount: 16000, src: "김캐디 게시가"}
+- name: 미사스크린골프
+  brand: SG골프
+  address: 경기도 하남시 미사강변중앙로 220 우성미사타워 14층
+  geo:
+    lat: 37.5666
+    lng: 127.1895
+    src: near:미사강변중앙로 218
+  rooms: 7
+  hours: 평일 09:30~02:00 · 주말 09:00~02:00
+  feats:
+  - 무빙
+  - 바닥스크린
+  - 장비보관
+  - 주차
+  feats_full: true
+  rating:
+    score: 9.7
+    n: 421
+  system: SG P3 센서
+  parking_n: 200
+  feats_no:
+  - 왼손
+  spec_src: SG골프 공식 매장정보(센서 P3 7대·매트디스플레이 7대·스윙플레이트 7대·주차 200대)
+  price:
+    amount: 16000
+    src: 김캐디 게시가
+- name: 미사역 프렌즈스크린골프
+  brand: 프렌즈스크린T
+  address: 경기도 하남시 미사강변중앙로 208 부강타워 11층
+  geo:
+    lat: 37.565055
+    lng: 127.189651
+    src: osm-addr
+  hours: 24시간
+  feats:
+  - 무빙
+  - 새벽
+  - 장비보관
+  - 주차
+  - 단체실
+  - 샌드연습
+  - 퍼팅연습
+  - 의류대여
+  feats_full: true
+  rating:
+    score: 9.9
+    n: 930
+  price:
+    amount: 18000
+    src: 김캐디 게시가
+- name: 에코스크린 미사
+  brand: SG골프
+  address: 경기도 하남시 미사강변동로84번길 39 에코타워 10층
+  geo:
+    lat: 37.5634
+    lng: 127.195
+    src: near:미사강변동로84번길 29
+  rating:
+    score: 9.9
+    n: 1449
+  price:
+    amount: 15000
+    src: 김캐디 게시가
+  closed_hint: SG골프 공식에 같은 주소(에코타워 10층)의 SG골프 미사역점이 폐업으로 표기됨. 별도로 에코스크린골프미사
+- name: 0753골프 미사점
+  brand: 프렌즈스크린T
+  address: 경기도 하남시 미사강변중앙로 164 601호
+  geo:
+    lat: 37.561415
+    lng: 127.191188
+    src: daangn
+  hours: 24시간 무인
+  feats:
+  - 새벽
+  - 주차
+  feats_full: true
+  rating:
+    score: 9.4
+    n: 351
+  price:
+    amount: 15000
+    src: 김캐디 게시가
+  solo: true
+- name: 골프존파크 미사 신성스크린
+  brand: 골프존 NX
+  system: 투비전NX
+  address: 경기도 하남시 미사강변중앙로170번길 12 미사신성타워 8층
+  geo:
+    lat: 37.561834
+    lng: 127.191862
+    src: 같은 건물(미사강변중앙로170번길 12)
+  rating:
+    score: 9.8
+    n: 277
+  price:
+    amount: 27000
+    src: 김캐디 게시가
+- name: 골프존파크 미사 헤라스크린
+  brand: 골프존파크
+  address: 경기도 하남시 미사강변중앙로 218 성산타워 3층
+  geo:
+    lat: 37.566432
+    lng: 127.189672
+    src: osm-addr
+  hours: 평일 09:00~01:00
+  rooms: 9
+  system: 투비전플러스
+  feats:
+  - 주차
+  spec_src: teetime 매장정보(투비전플러스·룸 9·주차 가능). 김캐디 표기는 골프존NX — 매장 확인 필요
+  rating:
+    score: 10
+    n: 5
+  price:
+    amount: 25000
+    src: 김캐디 게시가
+- name: 골프존파크 미사 더원스크린
+  brand: 골프존파크
+  address: 경기도 하남시 미사강변중앙로 일대
+  geo:
+    lat: 37.566181
+    lng: 127.189628
+    src: osm-poi
+  q: 골프존파크 더원스크린 하남
+  price:
+    amount: 25000
+    src: 김캐디 게시가
+- name: 골프존파크 미사 클린스크린
+  brand: 골프존파크
+  address: 경기도 하남시 망월동 1155-1
+  geo:
+    lat: 37.563227
+    lng: 127.199987
+    src: kimcaddie
+  hours: 09:00~24:00
+  rooms: 8
+  system: 투비전플러스
+  feats:
+  - 무빙
+  - 바닥스크린
+  - 주차
+  - 왼손
+  feats_full: true
+  rating:
+    score: 9.4
+    n: 107
+  price:
+    amount: 25000
+    src: 김캐디 게시가
+- name: 더스윙제트 미사직영점
+  brand: 스윙제트
+  address: 경기도 하남시 미사강변중앙로158번길 27 8층
+  geo:
+    lat: 37.5622
+    lng: 127.1935
+    src: 같은 건물(미사강변중앙로158번길 27)
+  price: null
+- name: 프렌즈스크린 민트팜 골프앤브런치
+  brand: 프렌즈스크린T
+  address: 경기도 하남시 미사강변한강로 135 스카이폴리스 지하1층
+  geo:
+    lat: 37.5745
+    lng: 127.1935
+    src: near:미사강변한강로 155
+  hours: 08:00~24:00
+  feats:
+  - 무빙
+  - 새벽
+  - 장비보관
+  - 주차
+  - 프로레슨
+  - 단체실
+  - 왼손
+  - 샌드연습
+  - 의류대여
+  feats_full: true
+  rating:
+    score: 9.8
+    n: 1903
+  price: null
+- name: 골프존파크 미사스카이폴리스
+  brand: 골프존 NX
+  address: 경기도 하남시 미사강변한강로 135 스카이폴리스 (이름 기준)
+  geo:
+    lat: 37.5745
+    lng: 127.1935
+    src: near:미사강변한강로 155
+  rating:
+    score: 9.7
+    n: 357
+  price:
+    amount: 25000
+    src: 김캐디 게시가
+- name: 프렌즈스크린 미사주차빌딩점
+  brand: 프렌즈스크린T
+  address: 경기도 하남시 미사강변대로54번길 15 5층
+  geo:
+    lat: 37.5557
+    lng: 127.1871
+    src: near:미사강변대로 64
+  feats:
+  - 주차
+  rating:
+    score: 10
+    n: 1509
+  price:
+    amount: 18000
+    src: 김캐디 게시가
+- name: 미사어반스크린
+  brand: SG골프
+  address: 경기도 하남시 미사강변중앙로 43 하남에프앤비타워 5층
+  geo:
+    lat: 37.5497
+    lng: 127.1929
+    src: osm-road(풍산동 구간)
+  hours: 매일 09:00~01:00 (평일·주말 구분 없이 게시)
+  rooms: 6
+  system: SG P3+ 센서
+  parking_n: 127
+  feats:
+  - 무빙
+  - 왼손
+  - 주차
+  feats_no:
+  - 바닥스크린
+  spec_src: SG골프 공식 매장정보(센서 P3+ 6대·스윙플레이트 6대·좌타석 1·매트디스플레이 없음·주차 127대)
+  rating:
+    score: 10
+    n: 760
+  price: null
+- name: 프렌즈스크린 미사센텀점
+  brand: 프렌즈스크린T
+  address: 경기도 하남시 조정대로 45 미사센텀비즈 지하2층
+  geo:
+    lat: 37.550662
+    lng: 127.185015
+    src: osm-building
+  feats:
+  - 무빙
+  - 장비보관
+  - 주차
+  - 단체실
+  - 퍼팅연습
+  - 의류대여
+  feats_full: true
+  rating:
+    score: 9.9
+    n: 943
+  price:
+    amount: 19000
+    src: 김캐디 게시가
+  rooms: 7
+- name: 미사베스트 스크린골프
+  brand: 골프존
+  address: 경기도 하남시 조정대로 35 미사 하우스디 엘타워 지하2층
+  geo:
+    lat: 37.550196
+    lng: 127.183206
+    src: kimcaddie
+  feats:
+  - 무빙
+  - 장비보관
+  - 주차
+  - 프로레슨
+  - 의류대여
+  feats_full: true
+  rating:
+    score: 9.2
+    n: 179
+  price:
+    amount: 16000
+    src: 김캐디 게시가
 ranges:
-  - name: GDR아카데미 하남 미사1호점
-    address: 경기도 하남시 미사강변중앙로 220 우성미사타워 13층
-    geo: {lat: 37.566321, lng: 127.189226, src: teetime}
-    bays: 29
-    hours: "06:00~23:00"
-    price: null
+- name: GDR아카데미 하남 미사1호점
+  address: 경기도 하남시 미사강변중앙로 220 우성미사타워 13층
+  kind_detail: GDR
+  geo:
+    lat: 37.566292
+    lng: 127.189214
+    src: same-building
+  hours: 평일 06:00-23:00, 토·일 10:00-19:00
+  price:
+    note: 요금 페이지 미확인
+- name: 더블랙골프
+  address: 경기도 하남시 미사대로 410 미사강변오벨리스크 3층
+  kind_detail: 실내
+  geo:
+    lat: 37.566871
+    lng: 127.197113
+    src: same-building
+  bays: 60
+  hours: 06:00-24:00
+  price:
+    note: 쿠폰 10매 정가 200,000원(당근 게시 할인가 180,000원), 원포인트 레슨 33,000원, 1개월+레슨10회 정가 580,000원
+  facility:
+    screen_practice: true
+    lesson: true
+- name: 더라르고 골프하남미사
+  address: 경기도 하남시 미사강변한강로 295 2층 219호
+  kind_detail: 실내
+  geo:
+    lat: 37.564684
+    lng: 127.198093
+    src: same-building
+  hours: 평일 06:00-23:00
+  price:
+    per_session: 20000
+    session_note: 일일 타석 이용료
+    note: 주말 얼리버드 70,000원이라는 표기가 있으나 조건 불명
+  facility:
+    screen_practice: true
+    lesson: true
+  parking: 무료
+  closed_hint: 블로그에는 07-22시로 적혀 시간 불일치
+- name: AK골프클럽
+  address: 경기도 하남시 신장로 189 2층
+  kind_detail: 실외
+  geo:
+    lat: 37.542201
+    lng: 127.199403
+    src: same-building
+  hours: 06:30-22:00 (동계 12~2월 07:30 오픈)
+  price:
+    per_hour: 15000
+    session_note: 60분 15,000원부터, 90분 20,000원부터, 120분 25,000원부터
+    monthly_note: 월 회원은 시간 제한 없음(블로그)
+    note: 월 레슨 250,000원부터
+  facility:
+    putting: true
+    approach: true
+    bunker: true
+    screen_practice: false
+    lesson: true
+- name: GDR 아카데미 스타필드 하남점
+  address: 경기도 하남시 미사대로 750 스타필드 하남 B1
+  kind_detail: GDR
+  geo:
+    lat: 37.545485
+    lng: 127.223697
+    src: same-building
+  hours: 평일 06:00-22:00, 주말 10:00-22:00
+  parking: 무료
+- name: 세상에없던골프수업 GDR+ 하남미사점
+  address: 경기도 하남시 미사대로 424 미사트레비타워 3층
+  kind_detail: GDR
+  geo:
+    lat: 37.566237
+    lng: 127.197839
+    src: same-building
+  hours: 주중 06:00-23:00, 주말 10:00-20:00
+  price:
+    note: 요금 미확인
+- name: 보이스캐디 골프연습장 미사역점
+  address: 경기도 하남시 미사강변동로 95 힐스테이트 미사역 그랑파사쥬 12-1BL 2층 2006호
+  kind_detail: 실내
+  geo:
+    lat: 37.563794
+    lng: 127.191773
+    src: same-building
+  price:
+    per_session: 22000
+    session_note: 일일 입장권
+    note: 10회권 200,000원, 20회권 380,000원
+  facility:
+    screen_practice: true
+    lesson: true
+- name: 저스트골프스튜디오
+  address: 경기도 하남시 미사강변대로34번안길 16 이치프라자 2층
+  kind_detail: 실내
+  geo:
+    lat: 37.555864
+    lng: 127.188507
+    src: near:미사강변대로34번안길 19
+  hours: 07:00-23:00
+  price:
+    per_session: 20000
+    session_note: 70분 이용권
+    note: 레슨 20분 44,000원, 60분 110,000원
+  facility:
+    screen_practice: true
+    lesson: true
+- name: 제이로터스골프아카데미 하남점
+  address: 경기도 하남시 미사강변동로 95 3층 3002호
+  kind_detail: GDR
+  geo:
+    lat: 37.563794
+    lng: 127.191773
+    src: same-building
+  bays: 12
+  price:
+    note: 레슨 포함 쿠폰만 안내(3개월+레슨10회 390,000원 등), 단순 이용 요금 미확인
+  facility:
+    screen_practice: true
+    lesson: true
+- name: 더클래스골프GDR
+  address: 경기도 하남시 미사강변중앙로 11 두산프론트미사 2층
+  kind_detail: GDR
+  geo:
+    lat: 37.548136
+    lng: 127.19203
+    src: same-building
+  price:
+    note: 요금 미확인
+  facility:
+    lesson: true
 
-  - name: 더블랙골프
-    address: 경기도 하남시 미사대로 410
-    geo: {lat: 37.567063, lng: 127.197415, src: osm-poi}
-    bays: 60
-    hours: "06:00~24:00"
-    price: null
-
-# 가까운 골프장 — 그린피는 계절·요일·시간대마다 바뀌어 싣지 않고 공식 요금표 확인으로 안내.
-# type: 대중제 / 반회원제(대중 이용 가능) / 회원제 — 모르면 생략
 # 골프장 자동 추가 — 공공데이터포털 '행정안전부_생활_골프장 조회서비스'(DATA_GO_KR_KEY 같은 키, 활용신청 자동승인)
 # 미사역에서 radius_km 안의 영업 중 골프장을 인허가 좌표로 넣는다. 아래 ccs 에 적은 곳은 그대로 우선.
 auto_cc:
   radius_km: 40
-  exclude: "파크골프|연습|스크린|파3|par3|PAR3"
+  exclude: 파크골프|연습|스크린|파3|par3|PAR3
 
+# 가까운 골프장 — 그린피·카트·캐디비는 month 기준 조사값(비회원 18홀). 계절·요일·시간대마다 바뀌므로 화면에는 '공식 요금표 확인'을 함께 안내.
+# visitor_weekend: yes(비회원 주말 예약 가능) / limited(제한적) / no(어려움) — 모르면 생략, visitor_note 에 근거 한 줄
+# type: 대중제 / 반회원제(대중 이용 가능) / 회원제 — 모르면 생략
 ccs:
-  - name: 캐슬렉스서울GC
-    area: 하남시 감일동
-    geo: {lat: 37.497607, lng: 127.168023, src: osm-poi}
-    holes: 18
-    type: 반회원제
-  - name: 해비치CC 서울
-    area: 남양주시 화도읍
-    geo: {lat: 37.613424, lng: 127.295311, src: osm-poi}
-    q: 해비치컨트리클럽 서울
-  - name: 클럽비전힐스CC
-    area: 남양주시 화도읍
-    geo: {lat: 37.641446, lng: 127.268493, src: osm-poi}
-    q: 클럽비전힐스CC
-    holes: 18
-    type: 회원제
-  - name: 뉴서울CC
-    area: 광주시 삼동
-    geo: {lat: 37.4189754793, lng: 127.2065322379, src: "한국관광공사 관광정보(ktriptips)"}
-    q: 뉴서울컨트리클럽
-    holes: 36
-  - name: 남서울CC
-    area: 성남시 분당구 백현동
-    geo: {lat: 37.3818850823, lng: 127.0823150164, src: "한국관광공사 관광정보(ktriptips)"}
-    q: 남서울컨트리클럽
-    holes: 18
-    type: 회원제
-  - name: 큐로CC
-    area: 광주시 곤지암읍
-    geo: {lat: 37.3777832560, lng: 127.3723989167, src: "한국관광공사 관광정보(ktriptips)"}
-    q: 큐로CC 곤지암
-    holes: 27
-    type: 대중제
-  - name: 더시에나서울CC
-    area: 광주시 곤지암읍
-    geo: {lat: 37.342311034, lng: 127.3555280145, src: "한국관광공사 관광정보(koreacharts)"}
-    q: 더시에나 서울 컨트리클럽
-    holes: 18
-  - name: 남촌CC
-    area: 광주시 곤지암읍
-    geo: {lat: 37.3527063364, lng: 127.4126793148, src: "한국관광공사 관광정보(koreacharts)"}
-    q: 남촌CC
-    holes: 18
-    type: 회원제
-  - name: 그린힐CC
-    area: 광주시 곤지암읍
-    geo: {lat: 37.3595779823, lng: 127.4247252493, src: "한국관광공사 관광정보(koreacharts)"}
-    q: 그린힐컨트리클럽
-  - name: 양평TPC GC
-    area: 양평군 지평면
-    geo: {lat: 37.4177280458, lng: 127.6442620309, src: "한국관광공사 관광정보(koreacharts)"}
-    q: 양평TPC골프클럽
-    holes: 27
-    type: 대중제
+- name: 캐슬렉스서울GC
+  area: 하남시 감일동
+  geo:
+    lat: 37.497607
+    lng: 127.168023
+    src: osm-poi
+  holes: 18
+  type: 회원제
+  green_fee:
+    weekday: 230000
+    weekend: 280000
+    basis: 비회원 18홀 1인 · 공식 요금표(이용안내)
+  cart_fee: 110000
+  caddie_fee: 150000
+  no_caddie: false
+  booking:
+  - 공식홈페이지
+  visitor_weekend: limited
+  visitor_note: 비회원은 잔여 시간 1일 1팀
+- name: 해비치CC 서울
+  area: 남양주시 화도읍
+  geo:
+    lat: 37.613424
+    lng: 127.295311
+    src: osm-poi
+  q: 해비치컨트리클럽 서울
+  green_fee:
+    weekday: 250000
+    weekend: 300000
+    basis: 비회원 18홀 1인 · 요금 게시 자료(기준 시기 불명)
+  cart_fee: 130000
+  caddie_fee: 150000
+  no_caddie: false
+  booking:
+  - 전화
+  visitor_weekend: 'no'
+  visitor_note: 회원 동반 없이 비회원 단독 불가
+  holes: 18
+  type: 회원제
+- name: 클럽비전힐스CC
+  area: 남양주시 화도읍
+  geo:
+    lat: 37.641446
+    lng: 127.268493
+    src: osm-poi
+  q: 클럽비전힐스CC
+  holes: 18
+  type: 회원제
+  green_fee:
+    weekday: 220000
+    weekend: 290000
+    basis: 비회원 18홀 1인 · 요금 정리 자료(기준 시기 불명, 공식 요금표 직접 확인 못함)
+  caddie_fee: 150000
+  no_caddie: false
+  booking:
+  - 공식홈페이지
+  visitor_weekend: null
+  visitor_note: 비회원 주말 예약 가능 여부 미확인
+- name: 뉴서울CC
+  area: 광주시 삼동
+  geo:
+    lat: 37.4189754793
+    lng: 127.2065322379
+    src: 한국관광공사 관광정보(ktriptips)
+  q: 뉴서울컨트리클럽
+  holes: 36
+  green_fee:
+    weekday: 220000
+    weekend: 300000
+    basis: 비회원 18홀 1인 · 2024~2026 자료 일치
+  cart_fee: 100000
+  caddie_fee: 150000
+  no_caddie: false
+  booking:
+  - 공식홈페이지
+  - 전화
+  visitor_weekend: limited
+  visitor_note: 주말은 회원 예약·비회원 월 1회 위임
+  type: 회원제
+- name: 남서울CC
+  area: 성남시 분당구 백현동
+  geo:
+    lat: 37.3818850823
+    lng: 127.0823150164
+    src: 한국관광공사 관광정보(ktriptips)
+  q: 남서울컨트리클럽
+  holes: 18
+  type: 회원제
+  green_fee:
+    weekday: 270000
+    weekend: 320000
+    basis: 비회원 18홀 1인 · 2025~2026 정리 자료(공식 요금표 직접 확인 못함)
+  caddie_fee: 150000
+  no_caddie: false
+  booking:
+  - 전화
+  visitor_weekend: 'no'
+  visitor_note: 비회원은 회원 동반 시
+- name: 로제비앙GC 곤지암(구 큐로CC)
+  area: 광주시 곤지암읍
+  geo:
+    lat: 37.377783256
+    lng: 127.3723989167
+    src: 한국관광공사 관광정보(ktriptips)
+  q: 로제비앙 골프클럽 곤지암
+  holes: 27
+  type: 대중제
+  green_fee:
+    weekday: 180000
+    weekend: 270000
+    weekday_range: 주중 1부 약 18만~21만
+    weekend_range: 주말 1부 약 27만~29만
+    basis: 비회원 18홀 1인 · 로제비앙CC(구 큐로) 변동제, 2026.10 정리 자료의 하한값
+  cart_fee: 100000
+  caddie_fee: 150000
+  night: true
+  booking:
+  - 공식홈페이지
+  - 모바일웹
+  - 전화
+  - 골프존티스캐너
+  - 더블이글
+  visitor_weekend: 'yes'
+  visitor_note: 퍼블릭 · 4주 전 인터넷·앱 예약
+- name: 더시에나서울CC
+  area: 광주시 곤지암읍
+  geo:
+    lat: 37.342311034
+    lng: 127.3555280145
+    src: 한국관광공사 관광정보(koreacharts)
+  q: 더시에나 서울 컨트리클럽
+  holes: 18
+  green_fee:
+    weekday: 250000
+    weekend: 320000
+    basis: 비회원 18홀 1인 · 요금 정리 자료(구 중부CC, 공식 요금표 직접 확인 못함)
+  cart_fee: 100000
+  caddie_fee: 150000
+  no_caddie: false
+  booking:
+  - 공식홈페이지
+  - 전화
+  visitor_weekend: 'yes'
+  visitor_note: 비회원 이용 가능 · 홈페이지 직접 예약
+  type: 회원제
+- name: 남촌CC
+  area: 광주시 곤지암읍
+  geo:
+    lat: 37.3527063364
+    lng: 127.4126793148
+    src: 한국관광공사 관광정보(koreacharts)
+  q: 남촌CC
+  holes: 18
+  type: 회원제
+  green_fee:
+    weekday: 260000
+    weekend: 310000
+    basis: 비회원 18홀 1인 · 요금 정리 자료(공식 요금표 직접 확인 못함)
+  cart_fee: 120000
+  caddie_fee: 170000
+  no_caddie: false
+  booking:
+  - 전화
+  - 공식홈페이지
+  visitor_weekend: 'no'
+  visitor_note: 주말 회원 기준·비회원 위임 불가
+- name: 그린힐CC
+  area: 광주시 곤지암읍
+  geo:
+    lat: 37.3595779823
+    lng: 127.4247252493
+    src: 한국관광공사 관광정보(koreacharts)
+  q: 그린힐컨트리클럽
+  green_fee:
+    weekday: 195000
+    weekend: 270000
+    weekday_range: 월~목 약 19.5만~20만
+    weekend_range: 토·일·공휴일 약 27만~29만
+    basis: 비회원 18홀 1인 · 2026.10 정리 자료(공식 요금표 직접 확인 못함)
+  cart_fee: 100000
+  caddie_fee: 150000
+  no_caddie: false
+  night: true
+  booking:
+  - 공식홈페이지
+  - 전화
+  - 더블이글
+  visitor_weekend: 'yes'
+  visitor_note: 비회원 가능 · 인터넷 회원 가입 후 예약
+  holes: 18
+  type: 회원제
+- name: 양평TPC GC
+  area: 양평군 지평면
+  geo:
+    lat: 37.4177280458
+    lng: 127.6442620309
+    src: 한국관광공사 관광정보(koreacharts)
+  q: 양평TPC골프클럽
+  holes: 27
+  type: 대중제
+  green_fee:
+    weekday: 150000
+    weekend: 240000
+    weekday_range: 평일 15만~20만
+    weekend_range: 토 24만~29만, 일 22만~26만
+    basis: 18홀 1인 · 2026.10 인터넷회원 요금표 하한값
+  cart_fee: 120000
+  caddie_fee: 160000
+  no_caddie: false
+  night: true
+  booking:
+  - 공식홈페이지
+  - 전화
+  - 카카오골프
+  visitor_weekend: 'yes'
+  visitor_note: 퍼블릭 · 인터넷 회원 가입 후 3주 전 예약

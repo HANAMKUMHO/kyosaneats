@@ -1,5 +1,5 @@
 /**
- * 교산 A-3 밥슐랭 — 직원 리뷰 백엔드 (Google Apps Script)
+ * 교산이츠 — 직원 리뷰 백엔드 (Google Apps Script)
  * ------------------------------------------------------------
  * 시트에 붙어 있는(컨테이너 바인딩) 스크립트로 사용.
  * 웹앱 배포: 실행 계정 = 나 / 액세스 = 모든 사용자
@@ -506,7 +506,7 @@ function isAllowedMapUrl_(s) {
 
 function sheet_(name) {
   const sh = SpreadsheetApp.getActive().getSheetByName(name);
-  if (!sh) throw new Error('NO_SHEET:' + name + ' — 메뉴 [밥슐랭 관리 > ① 초기 설정]을 먼저 실행하세요.');
+  if (!sh) throw new Error('NO_SHEET:' + name + ' — 메뉴 [교산이츠 관리 > ① 초기 설정]을 먼저 실행하세요.');
   return sh;
 }
 
@@ -647,11 +647,11 @@ function logError_(where, err) {
 }
 
 /* ════════════════════════════════════════════════════════════
- *  관리자 메뉴 (시트 상단 '밥슐랭 관리')
+ *  관리자 메뉴 (시트 상단 '교산이츠 관리')
  * ════════════════════════════════════════════════════════════ */
 
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('밥슐랭 관리')
+  SpreadsheetApp.getUi().createMenu('교산이츠 관리')
     .addItem('① 초기 설정', 'menuSetup')
     .addItem('현장 코드 변경', 'menuSetCode')
     .addItem('배치용 토큰 재발급', 'menuNewToken')

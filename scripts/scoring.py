@@ -80,6 +80,115 @@ def staff_summary(reviews: list[dict]) -> dict | None:
             "_tags": tags, "_wait": sum(waits) / len(waits) if waits else None}
 
 
+# 나눠 먹는 게 기본인 업종 — 1인 주문이 따로 확인돼야 저녁 혼밥으로 인정
+SHARE_ONLY = ["고기", "구이", "삼겹", "갈비", "곱창", "막창", "대창", "족발", "보쌈", "찜", "전골", "샤브", "횟집", "회 ", "모둠회",
+              "닭갈비", "오리", "장어", "양꼬치", "조개", "아구", "닭볶음", "감자탕", "뼈다귀", "훠궈", "주꾸미", "쭈꾸미", "낙지볶음"]
+PARK_OVERHEAD = {"전용무료": 0, "건물": 2, "전용유료": 1, "공영": 4, "노상": 3, "없음": 6, "미확인": 3}   # 주차·걸어 들어가는 분
+
+
+def _mins(hhmm: str | None) -> int | None:
+    """'22:30' → 분. 새벽 0~5시 마감은 다음 날로 본다 (01:00 → 25:00)."""
+    if not hhmm:
+        return None
+    h, m = (int(x) for x in str(hhmm).split(":")[:2])
+    return (h + 24 if h < 6 else h) * 60 + m
+
+
+def dinner_check(p: dict, a: dict | None, menu: list[dict], tags: dict, cfg: dict, taste_pt: float) -> dict:
+    """숙소 근처 '진짜 저녁 혼밥' — 1인 주문 확인 + 평일 저녁 늦게까지 영업, 둘 다 확인돼야 통과(엄격).
+    통과하면 50~100점(숙소 도보·맛·1인 가격·마감 시각·혼자 앉기), 아니면 0점과 빠진 이유."""
+    d = cfg.get("dinner_solo") or {}
+    close_need = _mins(d.get("close_after", "20:00"))
+    walk_max = int(d.get("walk_max", 15))
+    h = (a or {}).get("hours") or {}
+    solo = (a or {}).get("solo") or {}
+    cat = p["category"]["full"] + " " + (p["category"].get("sub") or "")
+    walk = p["access"].get("home_walk_min")
+    ok_why, fails = [], []
+    one = sorted([m for m in menu if m.get("kind") == "main" and (m.get("serves") or 1) == 1 and m.get("unit") in (None, "1인")
+                  and (m.get("price") or 0) > 0], key=lambda m: m["price"])
+    share = any(k in cat for k in SHARE_ONLY)
+    st = tags.get("#혼밥가능", 0)
+    if solo.get("order") is False:
+        fails.append("1인 주문 안 됨(조사 확인)")
+    elif solo.get("order") is True:
+        ok_why.append("1인 주문 가능(조사 확인)")
+    elif st:
+        ok_why.append(f"직원 혼밥 태그 {st}건")
+    elif one and not share:
+        ok_why.append(f"1인 메뉴 {one[0]['name']} {one[0]['price']:,}원")
+    else:
+        fails.append("나눠 먹는 업종 — 1인 주문 확인 안 됨" if share else "1인 메뉴 확인 안 됨")
+    close, lo = _mins(h.get("close")), _mins(h.get("last_order"))
+    if h.get("dinner") is False:
+        fails.append("저녁 영업 안 함")
+    elif close is None and lo is None:
+        fails.append("마감 시간 확인 안 됨")
+    elif (lo if lo is not None else close) < (close_need - 30 if lo is not None else close_need):
+        fails.append(f"일찍 닫음({h.get('last_order') and '주문마감 ' + h['last_order'] or h.get('close')})")
+    else:
+        ok_why.append(f"마감 {h.get('close') or '-'}" + (f" · 주문마감 {h['last_order']}" if h.get("last_order") else ""))
+    if walk is None or walk > walk_max:
+        fails.append(f"숙소에서 도보 {walk if walk is not None else '?'}분 — {walk_max}분 밖")
+    if fails:
+        return {"ok": False, "score": 0, "why": ok_why, "fails": fails, "close": h.get("close"), "last_order": h.get("last_order")}
+    price = one[0]["price"] if one else None
+    late = close if close is not None else (lo + 30)
+    parts = [("숙소 도보", 15 if walk <= 5 else 12 if walk <= 8 else 8 if walk <= 12 else 4),
+             ("맛", round(taste_pt / 30 * 15)),
+             ("1인 가격", 10 if price and price <= 10000 else 8 if price and price <= 13000 else 5 if price and price <= 16000 else 2 if price else 4),
+             ("마감", 5 if late >= 22 * 60 else 3 if late >= 21 * 60 else 1),
+             ("혼자 앉기", 5 if (solo.get("seat") or st) else 0)]
+    return {"ok": True, "score": 50 + sum(v for _, v in parts), "why": ok_why, "fails": [], "parts": parts,
+            "close": h.get("close"), "last_order": h.get("last_order"), "solo_menu": (f"{one[0]['name']} {one[0]['price']:,}원" if one else None),
+            "seat": bool(solo.get("seat")), "drink": bool(solo.get("drink"))}
+
+
+def confidence(p: dict, a: dict | None, n_web: int, n_staff: int, sig: dict, cfg: dict) -> tuple[str, int, list[dict]]:
+    """신뢰도 = 근거의 양과 질을 점수로 합산 (출처 개수만 세던 방식 대체).
+
+      웹 출처      : 광고 아닌 출처 1건당 1점, 최대 4
+      평판 수치    : 다코점수·별점(평가 인원) 확인 +1
+      인증·이력    : 블루리본·백년가게·모범음식점·착한가격·방송·업력 10년+ 중 하나 +1
+      메뉴 가격    : 가격이 확인된 메뉴 2개 이상 +1
+      영업시간     : 오픈·휴무 중 하나라도 확인 +1
+      직원 평가    : 1건당 2점, 최대 6
+      광고성 글    : 광고 표식 비율 50% 이상 −1
+      AI 판정 불확실 : 웹 후기 AI 판정이 low 로 답한 경우 −1 (직접 조사 데이터는 해당 없음)
+    합계 ≥ high(6) 높음 · ≥ mid(4) 보통 · 그 아래 낮음 (site.yml weights 에서 조정)
+    """
+    w = cfg.get("weights") or {}
+    hi, mid = int(w.get("confidence_high", 6)), int(w.get("confidence_mid", 4))
+    why: list[dict] = []
+
+    def add(k: str, label: str, pt: int) -> None:
+        why.append({"k": k, "label": label, "pt": pt})
+
+    n_src = int(p.get("_n_domains", n_web))           # 같은 사이트의 여러 글은 1건으로 센다
+    add("src", f"웹 출처 {n_src}곳", min(n_src, 4))
+    if sig.get("dc") is not None or sig.get("rating") is not None:
+        add("rating", "평점·다코점수 확인", 1)
+    certs = [c for c in sig.get("certs") or [] if c]
+    hist = certs + list(sig.get("media") or []) + (["업력 %d년" % sig["years"]] if (sig.get("years") or 0) >= 10 else [])
+    if hist:
+        add("cert", "인증·방송·업력 (" + ", ".join(str(x) for x in hist[:2]) + ")", 1)
+    priced = [m for m in p.get("_menu") or [] if (m.get("price") or 0) > 0]
+    if len(priced) >= 2:
+        add("menu", f"메뉴 가격 {len(priced)}개 확인", 1)
+    h = (a or {}).get("hours") or {}
+    if h.get("lunch_open") or h.get("closed") or h.get("break_time"):
+        add("hours", "영업시간 확인", 1)
+    if n_staff:
+        add("staff", f"직원 평가 {n_staff}건", min(2 * n_staff, 6))
+    if p.get("_ad_ratio", 0) >= 0.5 and p.get("_web_total", 0) >= 2:
+        add("ad", "광고성 글 비율 높음", -1)
+    if a and not p.get("_by_curated") and a.get("confidence") == "low":
+        add("llm", "AI 판정 불확실", -1)
+    pts = sum(x["pt"] for x in why)
+    level = "high" if pts >= hi else "mid" if pts >= mid else "low"
+    return level, pts, why
+
+
 def evaluate(p: dict, a: dict | None, staff: dict | None, bud: dict, cfg: dict, n_web: int,
              staff_corrections: list[dict], month: str, first_run: bool) -> dict:
     w = cfg["weights"]
@@ -185,19 +294,22 @@ def evaluate(p: dict, a: dict | None, staff: dict | None, bud: dict, cfg: dict, 
     t_ok = _ts.verified(sig)
     if grade == 3 and not t_ok:
         grade = 2                              # 맛 근거(외부 점수·인증·방송·업력)가 없으면 S 대신 A까지
-    conf = "high" if evidence >= 5 and (a or {}).get("confidence") != "low" else "mid" if evidence >= 3 else "low"
+    conf, conf_pt, conf_why = confidence(p, a, n_web, n_staff, sig, cfg)
 
     # TPO
     sv = serving if serving is not None else 5
-    est_total = round(2 * drive + (30 - 1.8 * sv) + 20)
+    dinner = dinner_check(p, a, p.get("_menu") or [], tags, cfg, parts["taste"]["pt"])
+    est_total = round(2 * drive + PARK_OVERHEAD.get(ptype, 3) + (30 - 1.8 * sv) + 20)   # 왕복 + 주차 + 대기 + 식사
     solo_score = 0
     if sm is not None:
         solo_score = 40 + (25 if any(k in cat for k in SOLO_FRIENDLY) else 0) + round((solo_pts or 6) / 12 * 25)
         solo_score += 10 if tags.get("#혼밥가능") else 0
+    lo_open = _mins(((a or {}).get("hours") or {}).get("lunch_open"))
+    no_lunch = lo_open is not None and 14 * 60 <= lo_open < 24 * 60     # 오후 2시 이후 오픈 = 점심 장사 안 함
     tpo = {
-        "solo": _clamp(solo_score, 0, 100),
-        "speed50": _clamp(round(100 - max(0, est_total - 40) * 6), 0, 100),
-        "dinner_solo": _clamp(round(solo_score * 0.6 + parts["taste"]["pt"] / 30 * 40), 0, 100) if sm else 0,
+        "solo": 0 if no_lunch else _clamp(solo_score, 0, 100),
+        "speed50": 0 if no_lunch else _clamp(round(100 - max(0, est_total - 40) * 6), 0, 100),
+        "dinner_solo": dinner["score"],
         "team": _clamp((40 if seats else 10) + (40 if t4 and t4["fits"] else 15 if t4 else 0)
                        + (20 if any(k in cat for k in TEAM_FRIENDLY) else 0), 0, 100),
     }
@@ -221,9 +333,9 @@ def evaluate(p: dict, a: dict | None, staff: dict | None, bud: dict, cfg: dict, 
     badges += _ts.badges(sig)
 
     return {
-        "score": {"total": int(total), "grade": grade, "confidence": conf, "parts": parts, "adj": adj,
-                  "hard_cut": hard_cut, "evidence": evidence},
-        "status": status, "badges": badges, "tpo": tpo, "flags": flags, "est_lunch_min": est_total,
+        "score": {"total": int(total), "grade": grade, "confidence": conf, "conf_pt": conf_pt, "conf_why": conf_why,
+                  "parts": parts, "adj": adj, "hard_cut": hard_cut, "evidence": evidence},
+        "status": status, "badges": badges, "tpo": tpo, "flags": flags, "est_lunch_min": est_total, "dinner": dinner,
         "taste_src": {"base": round(taste_base, 1), "bonus": t_bonus, "why": t_why,
                       "dc": sig["dc"], "rating": sig["rating"], "n": sig["n"], "certs": sig["certs"], "media": sig["media"],
                       "years": sig.get("years"), "verified": t_ok},
