@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "실행 방식 (research_estimate = AI 조사 견적만, 0원 / research_pilot = 시험 운행 5곳만 실제 조사(약 $0.2~0.3), 잘 되는지 확인용 / research = AI 조사 실행: Haiku 수집 + Sonnet 검증, 아래 범위·곳 수·금액 상한 사용 / free = 무료 갱신 / real = 공공데이터 + Claude 웹 검색·채점 / export = 후보 목록만 / curated = 직접 조사 데이터만 / mock = 샘플 시험)"
+        description: "실행 방식 (research_estimate = AI 조사 견적만, 0원 / research_pilot = 시험 운행: 아래 범위에서 고르게 18곳만 조사(약 $0.6~0.9, 상한 $1.5) → 합격해야 research 가능 / research = AI 조사 본 실행: 같은 범위 시험 운행 합격(30일 안) 필요, 아래 범위·곳 수·금액 상한 사용 / free = 무료 갱신 / real = 공공데이터 + Claude 웹 검색·채점 / export = 후보 목록만 / curated = 직접 조사 데이터만 / mock = 샘플 시험)"
         type: choice
         options: [research_estimate, research_pilot, research, free, real, export, curated, mock]
         default: real
@@ -31,6 +31,10 @@ on:
         description: "AI 조사: 이번 실행 최대 사용 금액(달러). 넘기기 전에 멈춤"
         type: string
         default: "1"
+      research_force:
+        description: "시험 운행 합격 없이 본 실행 강제 (권장 안 함 — 실행 중 자동 중단 장치는 그대로 작동)"
+        type: boolean
+        default: false
       research_compare:
         description: "AI 조사: 처음 N곳은 Sonnet 혼자 조사도 같이 해서 결과 비교표 만들기 (0 = 안 함)"
         type: string
@@ -70,6 +74,7 @@ jobs:
       R_LIMIT: ${{ inputs.research_limit || '10' }}
       R_BUDGET: ${{ inputs.research_budget || '1' }}
       R_COMPARE: ${{ inputs.research_compare || '0' }}
+      R_FORCE: ${{ inputs.research_force && '--force' || '' }}
 
     steps:
       - name: 실행일 확인
@@ -166,24 +171,31 @@ jobs:
         if: steps.gate.outputs.run == 'true' && steps.mode.outputs.research != 'none'
         run: |
           r="${{ steps.mode.outputs.research }}"
+          set +e
           if [ "$r" = "estimate" ]; then
             python scripts/research.py --scope "$R_SCOPE" --limit 0 --estimate
           elif [ "$r" = "pilot" ]; then
-            python scripts/research.py --scope all --pilot 5 --budget 0.5 --compare "$R_COMPARE"
+            python scripts/research.py --scope "$R_SCOPE" --pilot 18 --budget 1.5 --compare "$R_COMPARE"
           else
-            python scripts/research.py --scope "$R_SCOPE" --limit "$R_LIMIT" --budget "$R_BUDGET" --compare "$R_COMPARE"
+            python scripts/research.py --scope "$R_SCOPE" --limit "$R_LIMIT" --budget "$R_BUDGET" --compare "$R_COMPARE" $R_FORCE
           fi
+          rc=$?
+          if [ $rc -eq 3 ]; then
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "::error::시험 운행 합격 전이라 본 실행을 막았습니다 (사용 금액 0원). 실행 요약을 확인하세요."
+          fi
+          exit $rc
 
       - name: 조사 반영 — 공공데이터 목록 다시 수집
-        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && hashFiles('data/research.enc.json') != ''
+        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && steps.research.outputs.blocked != 'true' && hashFiles('data/research.enc.json') != ''
         run: python scripts/collect_apis.py --public-only
 
       - name: 조사 반영 — 채점 · 암호화
-        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && hashFiles('data/raw/collected.json') != ''
+        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && steps.research.outputs.blocked != 'true' && hashFiles('data/raw/collected.json') != ''
         run: python scripts/screen_with_llm.py
 
       - name: 조사 반영 — 저장소 반영 (조사 장부는 실패해도 저장)
-        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot')
+        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && steps.research.outputs.blocked != 'true'
         run: |
           git config user.name "guide-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
