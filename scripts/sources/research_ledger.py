@@ -16,8 +16,9 @@ from common import DATA, haversine_m, read_json, write_json
 
 log = logging.getLogger("research")
 PATH = DATA / "research.enc.json"
-# 목록에서 빼는 판정. none(인터넷에서 못 찾음)은 빼지 않음 — 후기가 없을 뿐 실제로 있는 가게일 수 있어서 '미탐색'으로 남김
-NEGATIVE = {"delivery", "closed", "not_restaurant", "filtered"}
+# 목록에서 빼는 판정. none(인터넷에 후기·정보 흔적 없음 = 동네 소규모 식당)도 뺌 — 직원 가이드에 올릴 근거가 없어서
+# thin(가게는 확인됐으나 정보 부족)은 빼지 않고 '미탐색'으로 남김
+NEGATIVE = {"delivery", "closed", "not_restaurant", "filtered", "none"}
 
 
 def empty() -> dict:
@@ -48,7 +49,13 @@ def save(led: dict, code: str, iterations: int = 300000) -> None:
 
 def negatives(led: dict) -> set[str]:
     """화면에서 뺄 인허가 번호 (유령·배달 전용·폐업·흔적 없음·식당 아님·무료 거르기)."""
-    return {str(e.get("src_id")) for e in led.get("items", {}).values() if e.get("verdict") in NEGATIVE and e.get("src_id")}
+    return {str(e.get("src_id")) for e in led.get("items", {}).values()
+            if e.get("verdict") in NEGATIVE and e.get("src_id") and not recheck(e)}
+
+
+def recheck(e: dict) -> bool:
+    """예전 방식에서 1단계는 가게를 확인했는데(dinein) 2단계에서 놓쳐 '없음'이 된 곳 → 버리지 말고 다시 조사."""
+    return e.get("verdict") == "none" and (e.get("exist") or {}).get("verdict") == "dinein"
 
 
 def apply(curated: list[dict], led: dict | None = None) -> list[dict]:

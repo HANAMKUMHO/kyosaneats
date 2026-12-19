@@ -425,6 +425,7 @@ def build_targets(scope: str, rows: list[dict], curated: list[dict], led: dict, 
     # '못 찾음(none)'은 검색 2번 방식(rv 2)으로 확인한 것만 믿음 — 예전 1번 검색 결과는 다시 조사
     fresh = lambda key: key in items and items[key].get("verdict") not in (None, "error") \
         and not (items[key].get("verdict") == "none" and int(items[key].get("rv") or 1) < 3) \
+        and not ledger.recheck(items[key]) \
         and months_since(items[key].get("checked"), today) < int(rc["refresh_months"])
     cur_names = {core_name(c["name"]) for c in curated}
     def is_curated(r):
@@ -651,10 +652,12 @@ class Runner:
                                     self.api.tools(self.rc["collect_searches"], self.rc.get("collect_fetches", 0)) + [T_EVID], max_tokens=4000)
         o = self.api.tool_input(msg, "record_evidence") or {}
         ev = [s for s in o.get("sources") or [] if isinstance(s, dict) and s.get("url")]
-        if not ev and hint_urls:                  # 수집이 비면 1단계에서 같은 가게로 본 페이지·근거로 대신 (검증이 빈손으로 끝나지 않게)
-            ev = [{"url": u.get("url"), "date": u.get("date"), "kind": u.get("kind") or "other", "ad": False,
-                   "address_or_phone_seen": hint_note.get("matched_by"), "facts": [hint_note.get("note") or ""]}
-                  for u in hint_urls[:3] if u.get("url")]
+        if hint_urls:                             # 1단계에서 같은 가게로 본 페이지·근거를 항상 함께 넘김 (2단계가 엉뚱한 자료를 모아도 놓치지 않게)
+            have = {s.get("url") for s in ev}
+            seen = {"address": "주소 일치", "phone": "전화 일치", "name_area": "이름·동네 일치"}.get(hint_note.get("matched_by"))
+            ev = ev + [{"url": u.get("url"), "date": u.get("date"), "kind": u.get("kind") or "other", "ad": False,
+                        "address_or_phone_seen": seen, "facts": ["1단계 확인 담당이 같은 가게로 판단: " + str(hint_note.get("note") or "")]}
+                       for u in hint_urls[:3] if u.get("url") and u.get("url") not in have]
         for i, s in enumerate(ev, 1):
             s["n"] = i
             s["facts"] = [str(f)[:80] for f in (s.get("facts") or [])][:10]
@@ -702,7 +705,10 @@ class Runner:
             e.update(verdict="error", note="검증 답 형식 오류")
             return e
         if not v.get("same_store"):
-            e.update(verdict="none", note=str(v.get("why") or "같은 가게 근거 없음")[:60])
+            if ex.get("matched_by") in ("address", "phone"):     # 1단계에서 주소·전화로 확인한 가게는 버리지 않음
+                e.update(verdict="thin", note="가게 확인, 정보 부족: " + str(v.get("why") or "")[:45])
+            else:
+                e.update(verdict="none", note=str(v.get("why") or "같은 가게 근거 없음")[:60])
             return e
         if v.get("verdict") != "real":
             e.update(verdict=v.get("verdict") or "none", note=str(v.get("why") or "")[:60])
@@ -744,14 +750,14 @@ def fmt_brief(p: dict | None) -> str:
 # ════════════════════════════════════════════════════════════
 #  돈 안 새게: 시험 운행 합격 관문 · 실행 중 자동 차단
 # ════════════════════════════════════════════════════════════
-FOUND = {"real", "delivery", "closed", "not_restaurant"}   # 인터넷에서 '같은 가게'로 확인된 판정 (none·error 는 못 찾음)
+FOUND = {"real", "thin", "delivery", "closed", "not_restaurant"}   # 인터넷에서 '같은 가게'로 확인된 판정 (none·error 는 못 찾음)
 PILOT_FILL_MAX = 3            # 시험 운행에 섞는 빈 칸 채우기 최대 수
 PILOT_MIN_NEW = 10            # 새 가게 판정에 필요한 최소 표본
-PILOT_MIN_FOUND = 0.25        # 새 가게 중 인터넷에서 확인되는 비율이 이보다 낮으면 불합격
+PILOT_MIN_FOUND = 0.12        # 새 가게 중 확인 비율이 이보다 낮으면 불합격 ('흔적 없음'은 한 곳 약 $0.02로 걸러지는 정상 결과라 기준은 고장 감지용)
 PILOT_MAX_ERR = 0.2           # 오류 비율이 이보다 높으면 불합격
 PILOT_VALID_DAYS = 30         # 합격 유효 기간
 BREAK_AFTER = 30              # 본 실행: 새 가게 30곳 조사 후부터 감시
-BREAK_FOUND = 0.15            # 본 실행: 확인 비율이 이 아래로 떨어지면 멈춤
+BREAK_FOUND = 0.08            # 본 실행: 확인 비율이 이 아래로 떨어지면 멈춤 (검색 고장 의심)
 BREAK_ERR = 0.3               # 본 실행: 오류 비율이 이 위로 올라가면 멈춤 (10곳 이후)
 
 
@@ -779,7 +785,7 @@ def judge_pilot(run_items: list[dict]) -> dict:
     if n >= PILOT_MIN_NEW:
         if pv["found_rate"] < PILOT_MIN_FOUND:
             pv["reasons"].append(f"새 가게를 인터넷에서 확인한 비율이 {pv['found_rate']:.0%}로 기준({PILOT_MIN_FOUND:.0%}) 미만 — "
-                                 "이대로 돌리면 대부분 '못 찾음'으로 끝나 돈만 씁니다")
+                                 "검색이 제대로 안 되는 것으로 보입니다")
     elif n:
         pv["reasons"].append(f"새 가게 표본이 {n}곳뿐이라 판단 불가 — 시험 곳 수를 늘리세요(최소 {PILOT_MIN_NEW}곳)")
     elif fills and fill_ok == 0:
