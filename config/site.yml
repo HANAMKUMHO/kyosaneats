@@ -118,7 +118,10 @@ research:
   collect_model: "claude-haiku-5-5"    # 검색·근거 수집 (싼 모델)
   verify_model: "claude-sonnet-5-5"    # 같은 가게인지 검증 + 기준표 평가
   ws_tool: web_search_20250305         # 기본 검색 도구 (안정). 사전 확인에서 오류 나면 여기서 바꿈
-  exist_searches: 1                    # 1단계 실존 확인 검색 수
+  exist_searches: 2                    # 1단계 실존 확인 검색 수 (못 찾았을 때만 2번째)
+  exist_fetches: 2                     # 1단계: 검색 결과 페이지를 직접 열어 주소 확인 (추가 요금 없음, 읽은 분량만 토큰 비용)
+  collect_fetches: 3                   # 2단계: 페이지를 열어 메뉴·가격·시간 확인
+  fetch_tool: web_fetch_20250910       # 페이지 열기 도구. 사전 확인에서 안 되면 자동으로 끄고 검색만으로 진행
   collect_searches: 2                  # 2단계 근거 수집 검색 수 (한 곳 최대 3번)
   refresh_months: 6                    # 한 번 조사한 곳은 이 기간 동안 다시 안 함
   site_m: 2000                         # 범위 site2km: 현장에서 이 거리 안

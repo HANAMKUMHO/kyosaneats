@@ -44,6 +44,10 @@ DEFAULTS = {
     "ws_tool": "web_search_20250305",
     "exist_searches": 2,         # 1번째 검색에서 못 찾으면 다른 검색어로 1번 더 (찾으면 1번으로 끝)
     "collect_searches": 2,
+    "fetch_tool": "web_fetch_20250910",   # 검색 결과 페이지를 직접 열어 주소·메뉴 확인 (추가 요금 없음, 읽은 분량만 토큰 비용)
+    "exist_fetches": 2,
+    "collect_fetches": 3,
+    "fetch_max_tokens": 6000,             # 페이지 하나에서 읽을 최대 분량
     "refresh_months": 6,
     "site_m": 2000,
     "home_walk_max": 15,
@@ -93,6 +97,20 @@ class Claude:
         self.usd = 0.0
         self.searches = 0
         self.calls = 0
+        self.fetch_ok = bool(rc.get("fetch_tool"))
+
+    def fetch(self, n: int) -> dict:
+        t = {"type": self.rc["fetch_tool"], "name": "web_fetch", "max_uses": int(n),
+             "max_content_tokens": int(self.rc.get("fetch_max_tokens") or 6000)}
+        if self.rc.get("blocked_domains"):
+            t["blocked_domains"] = list(self.rc["blocked_domains"])
+        return t
+
+    def tools(self, n_search: int, n_fetch: int) -> list[dict]:
+        out = [self.ws(n_search)]
+        if self.fetch_ok and n_fetch:
+            out.append(self.fetch(n_fetch))
+        return out
 
     def ws(self, n: int) -> dict:
         t = {"type": self.rc["ws_tool"], "name": "web_search", "max_uses": int(n),
@@ -177,6 +195,13 @@ class Claude:
             except ConfigError as e:
                 hint = "웹 검색이 조직 설정(Console → Settings → Capabilities)에서 꺼져 있습니다." if "web search" in str(e).lower() else ""
                 raise ConfigError(f"{m} 사전 확인 실패 — {hint} {e}")
+        if self.fetch_ok:                         # 페이지 열기 도구는 안 되면 끄고 계속 (검색만으로 진행)
+            try:
+                self.call(self.rc["collect_model"], "설정 확인용 호출이다. 도구를 쓰지 말고 OK 한 단어만 답한다.", "OK",
+                          [self.ws(1), self.fetch(1)], max_tokens=20)
+            except ConfigError as e:
+                self.fetch_ok = False
+                log.warning("페이지 열기(web_fetch) 도구를 쓸 수 없어 검색만으로 진행합니다: %s", str(e)[:160])
         log.info("사전 확인 통과: %s (비용 $%.4f)", ", ".join(models), self.usd)
 
 
@@ -247,16 +272,21 @@ COMMON_RULES = """규칙
 - 체험단·협찬·광고 글은 ad=true 로 표시한다."""
 
 SYS_EXIST = f"""너는 경기도 하남시 식당 목록에서 '지금 손님이 가서 앉아 먹을 수 있는 가게인지'만 확인하는 담당이다.
-web_search 는 최대 2번 쓴다. 1번째 검색어는 '가게이름 + 도로명(또는 동) + 하남'. 여기서 같은 가게가 확인되면 더 검색하지 않는다.
-못 찾았을 때만 2번째로 '가게이름 + 하남 + 동 이름' 또는 전화번호로 다시 찾는다. 그 결과만 보고 record_exist 도구로 답한다.
+순서
+1) web_search: '가게이름 하남 동이름' (동 이름은 주소에서). 검색 결과 요약에는 주소가 잘 안 나오므로 요약만 보고 포기하지 않는다.
+2) 결과에 식당 정보 페이지(diningcode, siksinhot, tabling, catchtable, polle, mangoplate, daangn 가게 프로필, 블로그 후기)가 있으면
+   web_fetch 로 열어 주소·전화·메뉴·영업시간을 확인한다 (최대 2개).
+3) 그래도 같은 가게를 못 찾았을 때만 web_search 를 한 번 더: '가게이름 도로명' 또는 전화번호.
 판정
-- dinein: 최근 1년 안 날짜의 방문 후기·가게 프로필(영업시간·메뉴)·매장 좌석 언급 등 매장에서 먹은 흔적이 있고, 주소나 전화가 입력과 맞는다.
+- dinein: 같은 가게이고 매장 식사 흔적(방문 후기·메뉴판·영업시간·좌석 언급)이 있다. 날짜가 안 보이는 가게 프로필도 폐업 표시가 없으면 인정.
+  같은 가게 = 도로명+번지가 맞음(address) / 전화가 맞음(phone) / 이름과 하남 같은 동네가 맞고 다른 지점일 가능성이 낮음(name_area).
 - delivery: 배달앱·배달 전용 흔적만 있고 매장 식사 흔적이 없다.
 - closed: 폐업·이전·장기 휴업 언급이 최근 자료에 있다.
-- not_restaurant: 식사·술을 파는 가게가 아니거나 골프장·사내식당처럼 일반인이 못 쓰는 곳이다.
-- none: 같은 가게로 확인되는 결과가 없다.
+- not_restaurant: 식사·술을 파는 가게가 아니거나(카페 전용·공장·회사 등) 골프장·사내식당처럼 일반인이 못 쓰는 곳이다.
+- none: 위 방법을 다 써도 같은 가게로 볼 만한 결과가 없다.
 {COMMON_RULES}
-note 는 판단 근거 한 문장(40자 이내)."""
+urls 에는 같은 가게라고 본 페이지를 넣는다. note 는 판단 근거 한 문장(40자 이내).
+마지막에 반드시 record_exist 도구를 한 번 호출해 답한다. 글로만 답하지 않는다."""
 
 FIELDS = {
     "hours": "영업시간(점심 오픈, 브레이크타임, 정기휴무, 평일 마감, 라스트오더, 저녁 영업 여부)",
@@ -270,14 +300,15 @@ FIELDS = {
 
 def sys_collect(fields: list[str], n: int) -> str:
     want = "\n".join(f"- {FIELDS[f]}" for f in fields)
-    return f"""너는 경기도 하남시 식당 정보 수집 담당이다. web_search 를 최대 {n}번 써서 아래 항목의 근거를 모은다. 판단이나 점수는 매기지 않는다.
+    return f"""너는 경기도 하남시 식당 정보 수집 담당이다. web_search 를 최대 {n}번 쓰고, 찾은 식당 정보 페이지는 web_fetch 로 직접 열어(최대 3개)
+아래 항목의 근거를 모은다. 검색 요약만으로는 메뉴·가격·시간이 빠지기 쉬우니 페이지를 열어 확인한다. 판단이나 점수는 매기지 않는다.
 모을 것
 {want}
 이미 찾은 페이지가 주어지면 그 가게가 맞는지 확인하면서 빈 항목을 찾는다.
 쓸 만한 출처: diningcode, siksinhot, tabling, catchtable, polle, daangn 가게 프로필, mangoplate, 블로그 후기(날짜 확인), 매장 공식 인스타.
 네이버 플레이스·카카오맵 페이지는 쓰지 않는다.
 {COMMON_RULES}
-record_evidence 도구로만 답한다. 출처마다 n(1부터), url, 날짜(YYYY-MM, 모르면 null), kind(review_page=후기가 여러 건 모인 페이지, blog=후기 글 1건, profile=가게 정보, menu=메뉴판), 광고 여부, 그 페이지에 보이는 주소·전화, facts(사실 한 줄씩, 60자 이내, 최대 10개)를 적는다."""
+마지막에 반드시 record_evidence 도구로 답한다(찾은 것이 적어도 확인한 출처는 적는다). 출처마다 n(1부터), url, 날짜(YYYY-MM, 모르면 null), kind(review_page=후기가 여러 건 모인 페이지, blog=후기 글 1건, profile=가게 정보, menu=메뉴판), 광고 여부, 그 페이지에 보이는 주소·전화, facts(사실 한 줄씩, 60자 이내, 최대 10개)를 적는다."""
 
 
 def sys_verify(rubric: str, fill: list[str] | None) -> str:
@@ -285,7 +316,8 @@ def sys_verify(rubric: str, fill: list[str] | None) -> str:
         "가게 전체를 평가한다."
     return f"""너는 건설 현장 직원용 식당 가이드의 검증·평가 담당이다. 수집 담당이 모은 근거 묶음만 보고 record_place 도구로 답한다. 검색은 하지 않는다.
 1단계 검증
-- same_store: 근거의 주소·전화가 입력 가게와 맞는 출처가 하나라도 있으면 true. 다른 지점·다른 동네 근거는 버린다.
+- same_store: 근거의 주소·전화가 입력 가게와 맞는 출처가 하나라도 있으면 true. 주소·전화가 안 보여도 가게 이름과 하남의 같은 동네가 맞고
+  다른 지점이라는 근거가 없으면 true. 다른 지점·다른 동네 근거는 버린다.
 - verdict: real(매장 식사 가능) / delivery(배달 전용) / closed(폐업·이전) / none(같은 가게 근거 없음).
 - 근거끼리 숫자가 다르면 날짜가 최근인 쪽을 쓰고, 애매하면 null.
 - sources_used 에 실제로 쓴 출처 번호, ad_sources 에 광고 출처 번호.
@@ -392,7 +424,7 @@ def build_targets(scope: str, rows: list[dict], curated: list[dict], led: dict, 
     items = led.get("items", {})
     # '못 찾음(none)'은 검색 2번 방식(rv 2)으로 확인한 것만 믿음 — 예전 1번 검색 결과는 다시 조사
     fresh = lambda key: key in items and items[key].get("verdict") not in (None, "error") \
-        and not (items[key].get("verdict") == "none" and int(items[key].get("rv") or 1) < 2) \
+        and not (items[key].get("verdict") == "none" and int(items[key].get("rv") or 1) < 3) \
         and months_since(items[key].get("checked"), today) < int(rc["refresh_months"])
     cur_names = {core_name(c["name"]) for c in curated}
     def is_curated(r):
@@ -596,23 +628,33 @@ class Runner:
         self.api, self.rc, self.rubric = api, rc, rubric
 
     def exist(self, r: dict) -> tuple[dict, float]:
-        msg, usd, n = self.api.call(self.rc["collect_model"], SYS_EXIST,
-                                    place_text(r["name"], r["address"], r.get("category"), r.get("phone")),
-                                    [self.api.ws(self.rc["exist_searches"]), T_EXIST], max_tokens=1200)
-        o = self.api.tool_input(msg, "record_exist") or {}
-        if o.get("verdict") not in ("dinein", "delivery", "closed", "not_restaurant", "none"):
-            o = {"verdict": "none", "urls": [], "note": "답 형식 오류"}
+        usd, n, o = 0.0, 0, {}
+        for attempt in range(2):                  # 도구로 답하지 않고 끝나면 한 번 더 (그래도 안 되면 error → 다음 실행 때 다시)
+            msg, u, k = self.api.call(self.rc["collect_model"], SYS_EXIST,
+                                      place_text(r["name"], r["address"], r.get("category"), r.get("phone")),
+                                      self.api.tools(self.rc["exist_searches"], self.rc.get("exist_fetches", 0)) + [T_EXIST], max_tokens=2500)
+            usd, n = usd + u, n + k
+            o = self.api.tool_input(msg, "record_exist") or {}
+            if o.get("verdict") in ("dinein", "delivery", "closed", "not_restaurant", "none"):
+                break
+        else:
+            o = {"verdict": "error", "urls": [], "note": "답 형식 오류 — 다음 실행 때 다시"}
         if n == 0 and o["verdict"] != "dinein":
             o = {**o, "verdict": "error", "note": "검색 없이 답함 — 다음 실행 때 다시"}   # 검색 안 하고 낸 부정 판정은 믿지 않음
         return o, usd
 
-    def collect(self, name, address, category, phone, fields, hint_urls) -> tuple[list[dict], float]:
+    def collect(self, name, address, category, phone, fields, hint_urls, hint_note=None) -> tuple[list[dict], float]:
+        hint_note = hint_note or {}
         extra = ("이미 찾은 페이지:\n" + "\n".join(f"- {u.get('url')}" for u in hint_urls[:3])) if hint_urls else ""
         msg, usd, _ = self.api.call(self.rc["collect_model"], sys_collect(fields, self.rc["collect_searches"]),
                                     place_text(name, address, category, phone, extra),
-                                    [self.api.ws(self.rc["collect_searches"]), T_EVID], max_tokens=2500)
+                                    self.api.tools(self.rc["collect_searches"], self.rc.get("collect_fetches", 0)) + [T_EVID], max_tokens=4000)
         o = self.api.tool_input(msg, "record_evidence") or {}
         ev = [s for s in o.get("sources") or [] if isinstance(s, dict) and s.get("url")]
+        if not ev and hint_urls:                  # 수집이 비면 1단계에서 같은 가게로 본 페이지·근거로 대신 (검증이 빈손으로 끝나지 않게)
+            ev = [{"url": u.get("url"), "date": u.get("date"), "kind": u.get("kind") or "other", "ad": False,
+                   "address_or_phone_seen": hint_note.get("matched_by"), "facts": [hint_note.get("note") or ""]}
+                  for u in hint_urls[:3] if u.get("url")]
         for i, s in enumerate(ev, 1):
             s["n"] = i
             s["facts"] = [str(f)[:80] for f in (s.get("facts") or [])][:10]
@@ -640,7 +682,7 @@ class Runner:
     def new_place(self, t: dict) -> dict:
         r = t["row"]
         e = {"key": t["key"], "kind": "new", "src_id": r["src_id"], "name": r["name"], "address": r["address"],
-             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"], "rv": 2}
+             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"], "rv": 3}
         if t.get("drop"):
             e.update(verdict="filtered", note=t["drop"])
             return e
@@ -652,7 +694,8 @@ class Runner:
             e["verdict"] = ex["verdict"]
             e["note"] = e["exist"]["note"]
             return e
-        ev, u2 = self.collect(r["name"], r["address"], r.get("category"), r.get("phone"), list(FIELDS), ex.get("urls") or [])
+        ev, u2 = self.collect(r["name"], r["address"], r.get("category"), r.get("phone"), list(FIELDS), ex.get("urls") or [], ex)
+        e["n_ev"] = len(ev)
         v, u3 = self.verify(r["name"], r["address"], r.get("category"), r.get("phone"), ev)
         e["usd_parts"]["deep"] = round(u2 + u3, 5)
         if not v:
@@ -670,7 +713,7 @@ class Runner:
     def fill(self, t: dict) -> dict:
         c = t["cur"]
         e = {"key": t["key"], "kind": "fill", "target": c["id"], "name": c["name"], "need": t["need"],
-             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"], "rv": 2}
+             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"], "rv": 3}
         cat = f"{(c.get('category') or {}).get('main', '')} > {(c.get('category') or {}).get('sub', '')}"
         ev, u2 = self.collect(c["name"], c["address"], cat, c.get("phone"), t["need"], [])
         v, u3 = self.verify(c["name"], c["address"], cat, c.get("phone"), ev, fill=t["need"])
@@ -922,7 +965,9 @@ def main() -> None:
             verdicts[e.get("verdict")] += 1
             nm = e.get("name")
             got = e.get("place") if e["kind"] == "new" else e.get("patch")
-            lines.append(f"| {nm} | {e['why']} | {e.get('verdict')} | {fmt_brief(got) if e['kind'] == 'new' else ', '.join(e.get('need') or [])} | ${e.get('usd', 0):.3f} |")
+            info = (fmt_brief(got) if got else str(e.get("note") or "-")[:45]) if e["kind"] == "new" else \
+                (", ".join(e.get("need") or []) + ("" if got else " · " + str(e.get("note") or "")[:35]))
+            lines.append(f"| {nm} | {e['why']} | {e.get('verdict')} | {info} | ${e.get('usd', 0):.3f} |")
             if c is not None:
                 cv = c.get("v") or {}
                 cmp_rows.append(f"| {nm} | {e.get('verdict')} · {fmt_brief(e.get('place'))} · ${e.get('usd', 0):.3f} | "
