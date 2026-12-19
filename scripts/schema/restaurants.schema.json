@@ -290,7 +290,7 @@
                 "HYG_B",
                 "HYG_C",
                 "GOODPRICE",
-                "MEDIA"
+                "MEDIA", "LOCAL_PICK", "LOCAL_PICK2"
               ]
             }
           },

@@ -30909,3 +30909,328 @@ places:
   tips: []
   flags: []
   confidence: low
+- id: c:fea076a96a
+  name: 쭈꾸미와 낙지세상 하남본점
+  address: 경기도 하남시 미사대로 624, 1층
+  category:
+    main: 한식
+    sub: 낙지·쭈꾸미
+  geo:
+    lat: 37.552065
+    lng: 127.212292
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:9baf9ce5f3
+  name: 오형제황제누룽지탕
+  address: 경기도 하남시 미사대로 616-1, 1층
+  category:
+    main: 중식
+    sub: 누룽지탕
+  geo:
+    lat: 37.552713
+    lng: 127.211684
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:f2608c00ff
+  name: 어부네 코다리 미사리점
+  address: 경기도 하남시 월호로 62, 1층
+  category:
+    main: 한식
+    sub: 코다리조림
+  geo:
+    lat: 37.554702
+    lng: 127.208458
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:d6dac0713e
+  name: 천지연 하남미사점
+  address: 경기도 하남시 미사대로 430, 힐스테이트에코미사강변 1층
+  category:
+    main: 한식
+    sub: 돼지고기구이
+  geo:
+    lat: 37.56561
+    lng: 127.198222
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:3418c8e12c
+  name: 방태 막국수(하남본점)
+  address: 경기도 하남시 미사대로 596, 1층
+  category:
+    main: 한식
+    sub: 막국수
+  geo:
+    lat: 37.554161
+    lng: 127.20988
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:251b684570
+  name: 풍천장어농원
+  address: 경기도 하남시 서하남로 356, 1,2층
+  category:
+    main: 한식
+    sub: 장어
+  geo:
+    lat: 37.522216
+    lng: 127.179768
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:38200b1db7
+  name: 장위동 유성집
+  address: 경기도 하남시 덕풍로 71, 1층
+  category:
+    main: 한식
+    sub: 소고기(등심)
+  geo:
+    lat: 37.551342
+    lng: 127.205346
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:d2b020203c
+  name: 만돌
+  address: 경기도 하남시 하남대로 1043-21, E2동 202호 (하남수산시장)
+  category:
+    main: 일식
+    sub: 횟집
+  geo:
+    lat: 37.548524
+    lng: 127.184936
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:a7463e7e7b
+  name: 기와집 순두부
+  address: 경기도 하남시 윗배알미길 223
+  category:
+    main: 한식
+    sub: 순두부
+  geo:
+    lat: 37.512041
+    lng: 127.273071
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:f39aee3b10
+  name: 둥지동태탕
+  address: 경기도 하남시 서하남로 440, 1층
+  category:
+    main: 한식
+    sub: 동태탕
+  geo:
+    lat: 37.521811
+    lng: 127.188551
+    src: permit
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:6c61adb986
+  name: 기와집 양대창 센타
+  address: 경기도 하남시 감일남로 16
+  category:
+    main: 한식
+    sub: 양대창·곱창
+  geo:
+    lat: 37.507
+    lng: 127.1425
+    src: addr-near
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:9d9bfacc74
+  name: 이옥진 시인마을 제빵소
+  address: 경기도 하남시 미사동로40번길 74
+  category:
+    main: 카페
+    sub: 베이커리카페
+  geo:
+    lat: 37.5683
+    lng: 127.2037
+    src: addr-near
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low
+- id: c:6a2bb19f41
+  name: 홍종흔 베이커리 미사한강점
+  address: 경기도 하남시 미사동로 52-5
+  category:
+    main: 카페
+    sub: 베이커리카페
+  geo:
+    lat: 37.571
+    lng: 127.202
+    src: addr-near
+  checked: 2026-12
+  summary: ''
+  sources: []
+  menu: []
+  parking:
+    type: 미확인
+    peak: null
+  hours: {}
+  eval: {}
+  pros: []
+  cons: []
+  keywords: []
+  tips: []
+  flags: []
+  confidence: low

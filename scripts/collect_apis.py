@@ -223,6 +223,15 @@ def main() -> None:
     state = load_state(code, args.mock)
     prev_ids = set((state.get("snapshot") or {}).keys())
     ov = load_overrides()
+    if not args.mock:          # AI 조사에서 유령·배달 전용·폐업·흔적 없음으로 판정된 곳은 목록에서 뺀다
+        try:
+            from sources import research_ledger
+            neg = research_ledger.negatives(research_ledger.load())
+            if neg:
+                ov["exclude_ids"] |= neg
+                log.info("AI 조사 판정으로 제외: %d곳 (배달 전용·폐업·흔적 없음 등)", len(neg))
+        except Exception as e:
+            log.warning("AI 조사 장부 읽기 건너뜀: %s", e)
     seeds = load_seed_menu()
     locality = list(cfg["selection"]["locality_tokens"])
 

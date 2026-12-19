@@ -136,6 +136,8 @@ header.top h1{margin:0 0 10px;font-size:24px;letter-spacing:-.3px}
 .gvseg button{padding:8px 12px;font-size:14px;color:var(--navy);background:#fff}
 .gvseg button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:700}
 .wxc{color:inherit;text-decoration:underline;font-size:11px}
+#pbReset{background:none;border:0;color:#2F6FED;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:0 4px}
+#partyBar input[type=number]{font:inherit}
 .gvseg.gmodes{overflow-x:auto;max-width:100%;flex-wrap:nowrap}.gvseg.gmodes button{white-space:nowrap;flex:0 0 auto}
 .gvbar{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .gvsort{display:flex;gap:4px}
@@ -328,6 +330,11 @@ table.price button{color:var(--navy);text-decoration:underline;text-underline-of
 .badge.cert.b-HYG_A,.badge.cert.b-HYG_B,.badge.cert.b-HYG_C{background:#0d7480}
 .badge.cert.b-GOODPRICE{background:#c95a0a}
 .badge.cert.b-CENTURY{background:#8b1d2c}
+.card.picked{border-left:4px solid var(--orange)}
+.pickbar{display:inline-flex;align-items:center;gap:6px;margin:-2px 0 8px;padding:3px 10px 3px 8px;background:var(--orange);color:#fff;font-size:12px;letter-spacing:.2px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.pickbar b{font-weight:800}.pickbar span{color:#FFE3C2;font-weight:800}
+.pickbar .pico{width:15px;height:15px;flex:0 0 auto}.pickbar .pbsub{font-weight:600;font-size:.86em;opacity:.92;margin-left:2px}.pickbar.big .pico{width:18px;height:18px}
+.pickbar.lv2{background:#D9531E}.pickbar.big{font-size:14px;padding:5px 14px 5px 10px;margin:0 0 10px}
 .badge.cert.b-MEDIA{background:#5a3ea6}
 .tsrc{margin:8px 0 2px;font-size:13px;line-height:1.6}
 .tsrc b{color:var(--orange)}
@@ -612,7 +619,14 @@ const DAYS = "일월화수목금토", TODAY = DAYS[new Date().getDay()];
 const closedToday = r => !!(r.hours && r.hours.closed && String(r.hours.closed).includes(TODAY));
 const PM = () => MODES.find(x => x.id === S.mode)?.party;
 const eff = r => { const k = PM(); return k && r.party ? partyCalc(r, k) : r.score; };
-const PCFG = k => ({ food_servings_per_person: 1.5, drink: "normal", ...((S.data.meta.party || {})[k] || {}) });
+const PB_DEF = { team: 100000, all: 40000 };          // 기본값: 팀 회식 총 10만원 · 전체 회식 1인 4만원 (직접 바꾸면 이 폰에 저장)
+const PCFG = k => {
+  const b = { food_servings_per_person: 1.5, drink: "normal", ...((S.data.meta.party || {})[k] || {}) };
+  if (k === "team") b.total = b.total || PB_DEF.team; else b.per_person = b.per_person || PB_DEF.all;
+  const u = +store.get("pb_" + k, 0);
+  if (u > 0) { if (k === "team") b.total = u; else b.per_person = u; }
+  return b;
+};
 const partyN = k => S.pn[k] || store.get("pn_" + k, null) || PCFG(k).n || (k === "team" ? 4 : 25);
 function coverMin(items, need) {
   const best = new Array(need + 1).fill(Infinity), pick = new Array(need + 1).fill(-1); best[0] = 0;
@@ -648,16 +662,21 @@ function renderPartyBar() {
   if (!k) { el.hidden = true; return; }
   const pc = PCFG(k), n = partyN(k);
   el.hidden = false;
+  const bv = k === "team" ? pc.total : pc.per_person, changed = +store.get("pb_" + k, 0) > 0;
   el.innerHTML = `<label for="pnIn" class="pn">${k === "team" ? "팀 회식" : "전체 회식"} 예상 인원</label>
-    <input id="pnIn" type="number" inputmode="numeric" min="2" max="80" value="${n}"> 명 <span id="pnInfo"></span>
-    <div class="note">${k === "team" ? `팀 회식비 총 ${won(pc.total || 100000)} 안에서 1인 1.5인분 + 술 1병으로 계산합니다.`
-      : `전체 회식은 1인 ${won(pc.per_person || 40000)}을 상한선으로 계산합니다. 단체석과 홀이 확인된 곳만 나옵니다.`}</div>`;
+    <input id="pnIn" type="number" inputmode="numeric" min="2" max="80" value="${n}"> 명
+    <label for="pbIn" class="pn" style="margin-left:10px">${k === "team" ? "회식비 총" : "1인 상한선"}</label>
+    <input id="pbIn" type="number" inputmode="numeric" step="${k === "team" ? 10000 : 5000}" min="${k === "team" ? 20000 : 10000}" max="${k === "team" ? 3000000 : 300000}" value="${bv}" style="width:110px"> 원
+    <button type="button" id="pbReset" class="lnk"${changed ? "" : " hidden"}>기본값(${won(PB_DEF[k])})</button>
+    <span id="pnInfo"></span>
+    <div class="note">${k === "team" ? "입력한 회식비 총액 안에서 1인 1.5인분 + 술 1병으로 계산합니다."
+      : "입력한 1인 상한선으로 계산합니다. 단체석과 홀이 확인된 곳만 나옵니다."} 금액은 이 폰에만 저장됩니다.</div>`;
   partyInfo();
 }
 function partyInfo() {
   const k = PM(); if (!k) return;
   const pc = PCFG(k), n = partyN(k), el = $("#pnInfo"); if (!el) return;
-  el.textContent = k === "team" ? `· 1인 한도 ${won(Math.round((pc.total || 100000) / n))}` : `· 상한선 총 ${won((pc.per_person || 40000) * n)}`;
+  el.textContent = k === "team" ? ` · 1인 한도 ${won(Math.round(pc.total / n))}` : ` · 상한선 총 ${won(pc.per_person * n)}`;
 }
 const LIC_ONLY = r => r.status === "unexplored" && !(r.score.evidence || 0) && !(r.signals?.web_sources || 0);
 const txt = r => [r.category.main, r.category.sub, ...(r.facts.keywords || []), ...(r.facts.pros || []), ...r.menu.map(m => m.name)].join(" ");
@@ -1015,7 +1034,8 @@ function renderFilters() {
     chip("budgets", "13K_PERFECT", `혼자 ${fmtK(pp)}원 이내`, "1인 메뉴 한 그릇") + chip("budgets", "13K_COMBO", "같이 시켜 정산하면 이내", `2~4명이 나눠 1인 ${fmtK(pp)}원 이내`) +
     chip("budgets", "13K_OVER_MINOR", `${fmtK(B().over_minor_margin || 2000)}원 초과까지`, "조금 넘어도 보기");
   $("#optRow").innerHTML = '<span class="lab">조건</span>' +
-    chip("opts", "park", "주차 가능") + chip("opts", "graded", "B등급 이상") + chip("opts", "unvisited", "안 가본 집", "이 폰에서 방문 체크 기준");
+    chip("opts", "trusted", "임직원 추천만", "임직원 별점 4점 이상이거나 임직원 추천 받은 집") +
+    chip("opts", "park", "주차 가능") + chip("opts", "graded", "B등급 이상") + chip("opts", "unvisited", "안 가본 집", "이 폰에서 방문 체크 기준") + chip("opts", "thin", "정보 부족한 가게도", "후기·메뉴 확인 전 가게까지 보기");
   $("#themeRow").innerHTML = '<span class="lab">테마</span>' + THEMES.map(t => chip("themes", t.id, t.label)).join("");
 }
 
@@ -1037,6 +1057,8 @@ function filtered() {
     if (S.opts.has("park") && !PARK_OK.includes(r.parking.type)) return false;
     if (S.opts.has("graded") && !(eff(r).grade >= 1)) return false;
     if (S.opts.has("unvisited") && S.visited.has(r.id)) return false;
+    if (S.opts.has("trusted") && !TRUSTED(r)) return false;
+    if (r.status === "unexplored" && !S.opts.has("thin") && !q && !stf(r)) return false;   // 깜깜이(후기·메뉴 확인 전) 가게는 기본 숨김 — 검색하거나 켜면 보임, 직원 평가가 붙으면 바로 보임
     if (q) {
       const hay = [r.name, r.reg_name, r.category.main, r.category.sub, ...(r.facts.keywords || []), ...r.menu.map(x => x.name)].join("|").replace(/\s+/g, "").toLowerCase();
       if (!hay.includes(q)) return false;
@@ -1120,13 +1142,13 @@ function renderToday() {
 }
 const CERT_BADGES = new Set(["BLUERIBBON", "BLUEPICK", "CENTURY", "MOBUM", "HYG_A", "HYG_B", "HYG_C", "GOODPRICE", "MEDIA"]);
 function badgeRow(r, certOnly) {
-  const list = (r.badges || []).filter(c => c !== "UNEXPLORED" && (!certOnly || CERT_BADGES.has(c)))
+  const list = (r.badges || []).filter(c => c !== "UNEXPLORED" && c !== "LOCAL_PICK" && c !== "LOCAL_PICK2" && (!certOnly || CERT_BADGES.has(c)))   // 임직원 추천 은 이름 위 띠로 따로
     .sort((a, b) => CERT_BADGES.has(b) - CERT_BADGES.has(a));
   return list.length ? `<div class="badges">${list.map(c => `<span class="badge cut-s${c === "NEW" ? " alt" : CERT_BADGES.has(c) ? " cert b-" + c : ""}">${esc(badgeLabel(c))}</span>`).join("")}</div>` : "";
 }
 function badgeLabel(code) {
   return { BIB: "식대 가성비", SPEED50: "50분 스피드컷", TEAM100K: `${fmtK(B().team_cap)}원 회식왕`, SOLO: "혼밥 성지",
-    STAFF_VERIFIED: "임직원 검증", UNEXPLORED: "미개척 로컬", NEW: "신규",
+    STAFF_VERIFIED: "임직원 검증", UNEXPLORED: "미개척 로컬", NEW: "신규", LOCAL_PICK: "임직원 추천", LOCAL_PICK2: "임직원 강력 추천",
     BLUERIBBON: "블루리본", BLUEPICK: "블루리본 Pick", CENTURY: "백년가게", MOBUM: "모범음식점", HYG_A: "위생등급 매우우수", HYG_B: "위생등급 우수", HYG_C: "위생등급 좋음", GOODPRICE: "착한가격업소", MEDIA: "방송 소개" }[code] || code;
 }
 function zoneLabel(z) { return (S.data.meta.zones || []).find(x => x.id === z)?.label || ""; }
@@ -1146,7 +1168,8 @@ function render() {
   $("#list").innerHTML = list.map(r => {
     const e = eff(r), graded = e.grade != null, pq = PM() && r.party ? e : null;
     const tip = (r.tips || [])[0];
-    return `<button class="card cut cutb" data-id="${esc(r.id)}">
+    return `<button class="card cut cutb${PICKLV(r) ? " picked" : ""}" data-id="${esc(r.id)}">
+      ${pickBar(r)}
       <div class="head">
         <div><div class="nm">${esc(r.name)}</div><div class="cat">${esc(r.category.sub || r.category.main)} · ${esc(zoneLabel(r.access.zone))}</div></div>
         <div class="score">${plaque(r, false, e)}${graded ? `<div class="pts">${e.total}점</div>` : ""}</div>
@@ -1195,6 +1218,7 @@ function drawDetail() {
   $("#sheetInner").innerHTML = `
   <header class="navy sig">
     <button class="close cut-s cutb" data-act="close">닫기</button>
+    ${pickBar(r, true)}
     <h2>${esc(r.name)}</h2>
     <div class="sub">${esc(r.category.main)}${r.category.sub ? " · " + esc(r.category.sub) : ""} · ${esc(zoneLabel(r.access.zone))} · 차량 ${Math.round(r.access.drive_min)}분${r.access.drive_src === "est" ? "(추정)" : ""}${misaWalk(r) <= 25 ? ` · ${MISA.label} 도보 ${misaWalk(r)}분` : ""}${ME.pos ? " · " + meLabel(r.geo) : ""}</div>
     <div class="sub">${esc(r.address)}${r.reg_name ? ` · 등록 상호 ${esc(r.reg_name)}` : ""}${r.geo && r.geo.approx ? ' <span class="tag">위치 대략 · 거리 오차 있음</span>' : ""}</div>
@@ -1220,7 +1244,7 @@ function drawDetail() {
       const byTxt = p.by.startsWith("rule+") ? "규칙 계산 + " + (BY_LABEL[by] || by) : (BY_LABEL[p.by] || p.by);
       return `<div class="bar"><span>${lab}</span><span class="tr"><span class="fi" style="width:${Math.round(p.pt / p.max * 100)}%"></span></span><span style="text-align:right">${p.pt}/${p.max}</span><span class="by">${esc(byTxt)}${p.ev ? " · 근거 " + p.ev : ""}</span></div>`; }).join("")}
     ${r.taste_src && !LIC_ONLY(r) ? `<div class="tsrc"><span class="note" style="margin:0">맛 근거</span> ${r.taste_src.why.length ? r.taste_src.why.map(esc).join(" · ") + ` <b>+${r.taste_src.bonus}</b>` : "후기 평가만 있음"}${r.taste_src.verified === false ? ` <span class="tpend">맛 검증 대기 · S등급 보류</span>` : ""}</div>` : ""}
-    ${sc.adj.map(a => `<div class="adj">감점 ${a.pt} · ${esc(a.label || a.code)}</div>`).join("")}
+    ${sc.adj.map(a => `<div class="adj">${a.pt > 0 ? "가점 +" + a.pt : "감점 " + a.pt} · ${esc(a.label || a.code)}</div>`).join("")}
     <div class="legend legend-box">${legendHtml()}</div>
     ${r.flags.length ? `<div style="margin-top:10px">${r.flags.map(f => `<div class="warn">주의 · ${esc(f.label)} (근거 ${f.n})</div>`).join("")}</div>` : ""}
   </section>
@@ -1310,6 +1334,21 @@ const SF = { kind: "", url: "", sum: {}, rv: {}, form: null, f: null, busy: fals
 const staffOn = () => !!SF.kind && !S.sample && (SF.kind === "fb" || !!S.code);
 // 직원 평점: 실시간 우선, 없으면 월간 갱신 데이터
 const stf = r => { const s = SF.sum[r.id]; return s && s.count ? s : (r.staff && r.staff.count ? r.staff : null); };
+// 믿을 만한 집: 임직원 별점 4점 이상 또는 임직원 추천
+// 임직원 추천 단계: 추천 명단(배지) 또는 임직원 별점이 쌓이면 자동으로 띠가 붙음
+// 별점 기준 — 강력 추천: 3명 이상 평균 4.5 이상 / 추천: 2명 이상 평균 4.0 이상 (1명 점수로는 안 붙음)
+const STAFF_PICK = { lv2: { n: 3, avg: 4.5 }, lv1: { n: 2, avg: 4.0 } };
+const STAFFLV = r => { const s = stf(r); if (!s) return 0; const n = s.count || 0, v = s.avg || 0;
+  return n >= STAFF_PICK.lv2.n && v >= STAFF_PICK.lv2.avg ? 2 : n >= STAFF_PICK.lv1.n && v >= STAFF_PICK.lv1.avg ? 1 : 0; };
+const BADGELV = r => (r.badges || []).includes("LOCAL_PICK2") ? 2 : (r.badges || []).includes("LOCAL_PICK") ? 1 : 0;
+const PICKLV = r => Math.max(BADGELV(r), STAFFLV(r));
+// 띠 아이콘: 강력 추천 = 왕관, 추천 = 메달
+const PICK_ICO = {
+  crown: `<svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.6 4.2L12 5l4.4 7.2L21 8l-1.8 9.5H4.8z" fill="#FFD36B"/><rect x="4.8" y="18.6" width="14.4" height="2.2" rx=".6" fill="#FFD36B"/><circle cx="12" cy="4.2" r="1.3" fill="#FFF3D1"/><circle cx="3" cy="7.6" r="1.1" fill="#FFF3D1"/><circle cx="21" cy="7.6" r="1.1" fill="#FFF3D1"/></svg>`,
+  medal: `<svg class="pico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2h3.2l1.3 4-2.6 2zM16.5 2h-3.2l-1.3 4 2.6 2z" fill="#FFE3C2"/><circle cx="12" cy="14.5" r="6.5" fill="#FFD36B"/><circle cx="12" cy="14.5" r="4.4" fill="none" stroke="#C2410C" stroke-width="1.3"/><path d="M9.9 14.6l1.5 1.5 2.9-3" fill="none" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const pickBar = (r, big) => { const lv = PICKLV(r); return lv ? `<div class="pickbar${big ? " big" : ""}${lv === 2 ? " lv2" : ""}">${lv === 2 ? PICK_ICO.crown : PICK_ICO.medal}<b>임직원 ${lv === 2 ? "강력 추천" : "추천"}</b>${big && STAFFLV(r) ? (s => `<span class="pbsub">직원 별점 ${(+s.avg).toFixed(1)} · ${s.count}명</span>`)(stf(r)) : ""}</div>` : ""; };
+const TRUSTED = r => { const s = stf(r); return !!(s && s.count && (s.avg || 0) >= 4) || (r.badges || []).some(b => b === "LOCAL_PICK" || b === "LOCAL_PICK2"); };
 const starTxt = v => "★★★★★".slice(0, Math.round(v || 0)) + "☆☆☆☆☆".slice(0, 5 - Math.round(v || 0));
 // 화면에서 먼저 막는 표현 (서버 규칙과 같은 기준)
 const SF_BAD = /씨발|씨바|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|개새|좆|존나|지랄|염병|닥쳐|꺼져|미친놈|미친년/;
@@ -2209,7 +2248,18 @@ $("#golfView").addEventListener("click", e => {
 });
 matchMedia("(min-width:860px)").addEventListener("change", () => { if (S.view === "golf") drawGolfView(); });
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (!b) return; S.mode = b.dataset.mode; renderTabs(); renderFilters(); renderPartyBar(); render(); });
+$("#partyBar").addEventListener("click", e => {
+  if (e.target.id !== "pbReset") return;
+  const k = PM(); store.del("pb_" + k); S._pc.clear(); renderPartyBar(); renderFilters(); render();
+});
 $("#partyBar").addEventListener("input", e => {
+  if (e.target.id === "pbIn") {
+    const k = PM(), v = Math.round(+e.target.value / 1000) * 1000;
+    if (!(v >= (k === "team" ? 20000 : 10000) && v <= (k === "team" ? 3000000 : 300000))) return;
+    store.set("pb_" + k, v); S._pc.clear(); partyInfo(); $("#pbReset").hidden = v === PB_DEF[k];
+    clearTimeout(render._p); render._p = setTimeout(() => { renderFilters(); render(); }, 250);
+    return;
+  }
   if (e.target.id !== "pnIn") return;
   const v = Math.round(+e.target.value); if (!(v >= 2 && v <= 80)) return;
   const k = PM(); S.pn[k] = v; store.set("pn_" + k, v); S._pc.clear(); partyInfo();

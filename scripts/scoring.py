@@ -180,6 +180,8 @@ def confidence(p: dict, a: dict | None, n_web: int, n_staff: int, sig: dict, cfg
         add("hours", "영업시간 확인", 1)
     if n_staff:
         add("staff", f"직원 평가 {n_staff}건", min(2 * n_staff, 6))
+    if sig.get("pick"):
+        add("pick", "임직원 강력 추천" if sig["pick"]["stars"] >= 2 else "임직원 추천", 2)
     if p.get("_ad_ratio", 0) >= 0.5 and p.get("_web_total", 0) >= 2:
         add("ad", "광고성 글 비율 높음", -1)
     if a and not p.get("_by_curated") and a.get("confidence") == "low":
@@ -269,6 +271,10 @@ def evaluate(p: dict, a: dict | None, staff: dict | None, bud: dict, cfg: dict, 
         if f["code"] in PENALTY_CODES and (n_w >= 3 or n_s >= 2):
             adj.append({"pt": -10, "code": f["code"], "label": FLAG_LABELS[f["code"]]})
     adj = adj[:2]
+    if sig.get("pick"):                     # 임직원 추천 가점 (하남 거주 임직원 추천, config/local_picks.yml) — 맛 가점과 별도로 총점에
+        st = int(sig["pick"]["stars"] or 0)
+        adj.append({"pt": 12 if st >= 2 else 8 if st == 1 else 4, "code": "LOCAL_PICK",
+                    "label": "임직원 강력 추천" if st >= 2 else "임직원 추천 · 가성비" if st == 1 else "임직원 추천"})
 
     parts = {
         "taste": {"pt": round(taste), "max": 30, "by": _by(taste_web, taste_st), "ev": taste_ev},
@@ -277,8 +283,12 @@ def evaluate(p: dict, a: dict | None, staff: dict | None, bud: dict, cfg: dict, 
         "value": {"pt": round(value), "max": 20, "by": "rule", "ev": len([m for m in p.get("_menu", [])])},
         "hygiene": {"pt": round(hygiene), "max": 10, "by": _by(hy_web, hy_st), "ev": (n_web if hy_web is not None else 0) + n_staff},
     }
+    if n_staff and st_avg:                  # 임직원 평가 가점·감점 — 별점 3점 기준, 건수가 많을수록 크게 (최대 +12 / -10)
+        spt = int(round(max(-10, min(12, (st_avg - 3.0) * 4 * min(n_staff, 3)))))
+        if spt:
+            adj.append({"pt": spt, "code": "STAFF_RATING", "label": f"임직원 평가 ★{st_avg:.1f} ({n_staff}건)"})
     total = _clamp(sum(v["pt"] for v in parts.values()) + sum(x["pt"] for x in adj), 0, 100)
-    evidence = n_web + n_staff
+    evidence = n_web + n_staff + (2 if sig.get("pick") else 0)     # 임직원 추천 = 직원 평가 1건만큼
 
     # 상태·등급
     status, hard_cut = "active", None
@@ -294,6 +304,14 @@ def evaluate(p: dict, a: dict | None, staff: dict | None, bud: dict, cfg: dict, 
     t_ok = _ts.verified(sig)
     if grade == 3 and not t_ok:
         grade = 2                              # 맛 근거(외부 점수·인증·방송·업력)가 없으면 S 대신 A까지
+    if grade is not None:                      # 검증된 추천은 등급 바닥을 깔아 줌
+        st_pick = int((sig.get("pick") or {}).get("stars") or 0) if sig.get("pick") else -1
+        floor = 2 if st_pick >= 2 else 1 if st_pick == 1 else -1        # 임직원 강력 추천 → 최소 A, 가성비 추천 → 최소 B
+        if n_staff >= 2 and (st_avg or 0) >= 4.5:
+            floor = max(floor, 2)                                       # 임직원 2건 이상 ★4.5 이상 → 최소 A
+        elif n_staff >= 1 and (st_avg or 0) >= 4.0:
+            floor = max(floor, 1)                                       # 임직원 ★4 이상 → 최소 B
+        grade = max(grade, floor)
     conf, conf_pt, conf_why = confidence(p, a, n_web, n_staff, sig, cfg)
 
     # TPO

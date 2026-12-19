@@ -113,6 +113,19 @@ party:                       # 회식 평가 (점심 등급과 별도) — 인�
   team: { n: 4,  total: 100000, food_servings_per_person: 1.5, drink: normal }   # 팀 회식 — 팀 전체 10만 원선 (1인 한도 = 10만 ÷ 인원). 인원은 화면에서 바꿔 계산
   all:  { n: 25, per_person: 40000, food_servings_per_person: 1.5, drink: normal, soft: true }   # 전체 회식 — 1인 4만 원 상한선(soft: true = 총액이 아니라 1인 상한으로 계산), 단체석+홀 필수. n은 기본값이고 화면에서 예상 인원을 바꿀 수 있음
 
+# AI 조사 (Actions → mode: research_estimate / research) — 3단계 깔때기, 결과는 data/research.enc.json 장부
+research:
+  collect_model: "claude-haiku-5-5"    # 검색·근거 수집 (싼 모델)
+  verify_model: "claude-sonnet-5-5"    # 같은 가게인지 검증 + 기준표 평가
+  ws_tool: web_search_20250305         # 기본 검색 도구 (안정). 사전 확인에서 오류 나면 여기서 바꿈
+  exist_searches: 1                    # 1단계 실존 확인 검색 수
+  collect_searches: 2                  # 2단계 근거 수집 검색 수 (한 곳 최대 3번)
+  refresh_months: 6                    # 한 번 조사한 곳은 이 기간 동안 다시 안 함
+  site_m: 2000                         # 범위 site2km: 현장에서 이 거리 안
+  home_walk_max: 15                    # 범위 home15: 숙소에서 걸어서 이 분 안 (빈 칸 채우기의 저녁 혼밥 기준도 같음)
+  concurrency: 4                       # 동시에 조사하는 가게 수
+  max_minutes: 320                     # 한 번 실행에서 조사하는 최대 시간(분). 넘으면 저장하고 다음 실행 때 이어서
+
 display:
   hide_unexplored: except_near    # 후기 2건 미만(미개척)은 화면에서 뺌. 단 현장 반경(license_all_within_m) 안은 인허가 식당 전체를 별점 없이 보여 줌
 

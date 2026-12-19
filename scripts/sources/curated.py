@@ -18,11 +18,20 @@ from sources.evidence import core_name
 PATH = CONFIG / "curated.yml"
 
 
-def load() -> list[dict]:
+def load(with_research: bool = True) -> list[dict]:
+    """직접 조사 목록 + AI 조사 장부(data/research.enc.json)의 확인된 가게·빈 칸 채움."""
     if not PATH.exists():
         return []
     doc = yaml.safe_load(PATH.read_text(encoding="utf-8")) or {}
-    return [c for c in doc.get("places") or [] if c.get("name") and c.get("geo")]
+    out = [c for c in doc.get("places") or [] if c.get("name") and c.get("geo")]
+    if with_research:
+        try:
+            from sources import research_ledger
+            out = research_ledger.apply(out)
+        except Exception as e:  # 장부 문제로 정기 갱신이 멈추지 않게
+            import logging
+            logging.getLogger("curated").warning("AI 조사 장부 반영 건너뜀: %s", e)
+    return out
 
 
 def evidence(c: dict) -> list[dict]:

@@ -23,6 +23,7 @@ from common import CONFIG
 from sources.evidence import core_name
 
 PATH = CONFIG / "taste_signals.yml"
+PICKS = CONFIG / "local_picks.yml"       # 임직원 추천 (하남 거주 임직원이 고른 집, 추천인 비공개)
 CERT_DIR = CONFIG / "certs"
 # config/certs/ 에 넣은 CSV 파일 이름 → 인증 이름 (공공데이터포털에서 받은 파일을 그대로 넣으면 됨)
 CERT_FILES = [("착한가격", "착한가격업소"), ("goodprice", "착한가격업소"), ("모범", "모범음식점"),
@@ -47,6 +48,17 @@ def load() -> dict[str, dict]:
         return {}
     doc = yaml.safe_load(PATH.read_text(encoding="utf-8")) or {}
     return {core_name(k): (v or {}) for k, v in (doc.get("places") or {}).items()}
+
+
+_PICKS: dict | None = None
+
+
+def picks() -> dict[str, dict]:
+    global _PICKS
+    if _PICKS is None:
+        doc = yaml.safe_load(PICKS.read_text(encoding="utf-8")) if PICKS.exists() else {}
+        _PICKS = {core_name(k): (v or {}) for k, v in ((doc or {}).get("places") or {}).items()}
+    return _PICKS
 
 
 def _text(p: dict, a: dict | None) -> str:
@@ -142,7 +154,9 @@ def collect(p: dict, a: dict | None, table: dict[str, dict]) -> dict:
         elif c != "블루리본" and c not in certs:
             certs.append(c)
     media = list(dict.fromkeys(list(row.get("media") or []) + MEDIA.findall(txt)))
-    return {"dc": row.get("dc"), "rating": row.get("rating"), "n": row.get("n"), "certs": certs, "media": media,
+    pk = picks().get(core_name(p["name"]))
+    return {"pick": {"stars": int(pk.get("stars") or 0), "note": str(pk.get("note") or ""), "area": str(pk.get("area") or "")} if pk else None,
+            "dc": row.get("dc"), "rating": row.get("rating"), "n": row.get("n"), "certs": certs, "media": media,
             "tags": list(row.get("tags") or []), "years": years_open(p, row),
             "hygiene_grade": hy_grade,
             "repeat": bool(REPEAT.search(txt)), "queue": bool(QUEUE.search(txt)), "craft": bool(CRAFT.search(txt)),
@@ -154,7 +168,7 @@ def verified(s: dict) -> bool:
     """S(3스타) 자격: 외부 점수·맛 인증·방송·맛집 큐레이션·업력 10년+ 중 하나 이상."""
     taste_cert = any(c.startswith(TASTE_CERTS) for c in s["certs"])
     return bool(s["dc"] is not None or s["rating"] is not None or taste_cert or s["media"] or s["tags"]
-                or (s.get("years") or 0) >= 10)
+                or (s.get("years") or 0) >= 10 or bool(s.get("pick")))
 
 
 def bonus(s: dict) -> tuple[int, list[str]]:
@@ -204,8 +218,14 @@ def bonus(s: dict) -> tuple[int, list[str]]:
     minus = len(s["decline"])
     if minus:
         why.append("최근 맛·양 변화 언급")
-    total = rep + beh + craft + cert + age - minus - low
-    if s.get("chain") and not any(c.startswith("블루리본") or c == "백년가게" for c in s["certs"]):
+    pick = 0
+    if s.get("pick"):
+        st = s["pick"]["stars"]
+        pick = 3 if st >= 2 else 2 if st == 1 else 1
+        why.insert(0, ("임직원 강력 추천" if st >= 2 else "임직원 추천 · 가성비" if st == 1 else "임직원 추천")
+                   + (f" — {s['pick']['note']}" if s["pick"]["note"] else ""))
+    total = rep + beh + craft + cert + age + pick - minus - low
+    if s.get("chain") and not s.get("pick") and not any(c.startswith("블루리본") or c == "백년가게" for c in s["certs"]):
         total = min(total, 1)                       # 프랜차이즈는 본사 표준 맛 — 지역 근거가 강하지 않으면 가점 1점까지
         why.append("프랜차이즈(가점 제한)")
     return max(0, min(8, total)), why
@@ -213,6 +233,8 @@ def bonus(s: dict) -> tuple[int, list[str]]:
 
 def badges(s: dict) -> list[str]:
     out = []
+    if s.get("pick"):
+        out.append("LOCAL_PICK2" if s["pick"]["stars"] >= 2 else "LOCAL_PICK")
     if any(c.startswith("블루리본") and c != "블루리본Pick" for c in s["certs"]):
         out.append("BLUERIBBON")
     elif "블루리본Pick" in s["certs"]:
