@@ -128,6 +128,9 @@ research:
   home_walk_max: 15                    # 범위 home15: 숙소에서 걸어서 이 분 안 (빈 칸 채우기의 저녁 혼밥 기준도 같음)
   concurrency: 4                       # 동시에 조사하는 가게 수
   max_minutes: 320                     # 한 번 실행에서 조사하는 최대 시간(분). 넘으면 저장하고 다음 실행 때 이어서
+  ghost_zone_m: 1000                   # 현장에서 이 거리 안(신장동 구도심)은 인터넷 흔적 없는 가게가 대부분 (확인 10%)
+  ghost_zone_cats: [주점, 기타]         # 위 구역에서 이 업종은 조사 없이 무료로 버림
+  ghost_zone_skip: false               # true 로 바꾸면 위 구역 전체를 조사 없이 버림 (약 $4 절약, 확인될 가게 15곳 안팎도 같이 버림)
 
 display:
   hide_unexplored: except_near    # 후기 2건 미만(미개척)은 화면에서 뺌. 단 현장 반경(license_all_within_m) 안은 인허가 식당 전체를 별점 없이 보여 줌

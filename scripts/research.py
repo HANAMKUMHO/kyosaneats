@@ -52,7 +52,10 @@ DEFAULTS = {
     "site_m": 2000,
     "home_walk_max": 15,
     "concurrency": 4,
-    "max_minutes": 320,          # 이 시간이 지나면 새 가게 조사를 멈추고 저장 (Actions 6시간 한도 안에서 사이트 반영까지 끝내기 위해)
+    "max_minutes": 320,
+    "ghost_zone_m": 1000,                 # 현장에서 이 거리 안(구도심)은 인터넷 흔적 없는 가게가 대부분
+    "ghost_zone_cats": ["주점", "기타"],   # 위 구역에서 이 업종은 조사 없이 무료로 버림 (시험 결과 주점 0/8 · 기타 1/10 확인)
+    "ghost_zone_skip": False,             # True 면 위 구역 전체를 조사 없이 버림          # 이 시간이 지나면 새 가게 조사를 멈추고 저장 (Actions 6시간 한도 안에서 사이트 반영까지 끝내기 위해)
     "blocked_domains": ["place.naver.com", "m.place.naver.com", "pcmap.place.naver.com", "map.naver.com",
                         "map.kakao.com", "place.map.kakao.com", "kimcaddie.com", "localmap.co.kr", "duli.co.kr"],
     # 달러 / 100만 토큰. Haiku 5.5 는 한 요청 입력이 10만 토큰을 넘으면 비싼 요금
@@ -445,7 +448,7 @@ def build_targets(scope: str, rows: list[dict], curated: list[dict], led: dict, 
     stats = collections.Counter()
     out, seen = [], set()
 
-    def add_new(r, why):
+    def add_new(r, why, force_drop=None):
         key = "p:" + str(r["src_id"])
         if key in seen:
             return
@@ -460,7 +463,7 @@ def build_targets(scope: str, rows: list[dict], curated: list[dict], led: dict, 
         if sk:
             stats["미룸: " + sk] += 1
             return
-        reason = prefilter({**r, "phone": re.sub(r"\D", "", r["phone"]) if r.get("phone") else None}, unit_count, unit_cats, phone_count)
+        reason = force_drop or prefilter({**r, "phone": re.sub(r"\D", "", r["phone"]) if r.get("phone") else None}, unit_count, unit_cats, phone_count)
         out.append({"key": key, "kind": "new", "row": r, "why": why, "drop": reason})
 
     want = {"fill": ["fill"], "site2km": ["site"], "home15": ["home"], "all": ["fill", "site", "home"]}[scope]
@@ -497,7 +500,18 @@ def build_targets(scope: str, rows: list[dict], curated: list[dict], led: dict, 
         for r in near:
             add_new(r, "현장 인근 미개척")
     if "site" in want:
-        for r in sorted([r for r in rows if (r.get("dist_m") or 1e9) <= int(rc["site_m"])], key=lambda r: r["dist_m"]):
+        # 먼 곳부터 조사: 현장 바로 옆 구도심은 흔적 없는 가게가 대부분이라, 확인될 가능성이 높은 곳(스타필드·창우동 쪽)을 먼저 끝냄
+        gz = int(rc.get("ghost_zone_m") or 0)
+        gcats = tuple(rc.get("ghost_zone_cats") or ())
+        for r in sorted([r for r in rows if (r.get("dist_m") or 1e9) <= int(rc["site_m"])], key=lambda r: -r["dist_m"]):
+            if gz and r["dist_m"] < gz:
+                main = (r.get("category") or "").split(">")[0].strip()
+                if rc.get("ghost_zone_skip"):                     # 장부에 '무료 거르기'로 남겨 목록에서도 뺌 (0원)
+                    add_new(r, "현장 2km", f"현장 {gz}m 안 구도심(설정으로 제외)")
+                    continue
+                if main in gcats:
+                    add_new(r, "현장 2km", f"현장 {gz}m 안 {'·'.join(gcats)}(흔적 없는 가게가 대부분)")
+                    continue
             add_new(r, "현장 2km")
     if "home" in want:
         hrows = [(hw(r), r) for r in rows]
