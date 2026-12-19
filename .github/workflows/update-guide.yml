@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "실행 방식 (real = 공공데이터 + Claude 웹 검색·채점 / export = 후보 목록만 뽑기: 공공데이터 수집·중복 제외·후보 선정까지, 검색·AI·저장소 변경 없음 / free = 무료 갱신: 공공데이터+직접 조사만, 후기 검색·AI 호출 없음 / curated = 직접 조사 데이터만 / mock = 샘플 시험)"
+        description: "실행 방식 (research_estimate = AI 조사 견적만, 0원 / research_pilot = 시험 운행 5곳만 실제 조사(약 $0.2~0.3), 잘 되는지 확인용 / research = AI 조사 실행: Haiku 수집 + Sonnet 검증, 아래 범위·곳 수·금액 상한 사용 / free = 무료 갱신 / real = 공공데이터 + Claude 웹 검색·채점 / export = 후보 목록만 / curated = 직접 조사 데이터만 / mock = 샘플 시험)"
         type: choice
-        options: [real, export, free, curated, mock]
+        options: [research_estimate, research_pilot, research, free, real, export, curated, mock]
         default: real
       force:
         description: "AI 채점 캐시 무시 (전체 재채점)"
@@ -18,6 +18,23 @@ on:
         description: "시험 실행: 새 식당을 이 수만큼만 채점 (예: 5). 비워 두면 설정값(첫 실행 250곳)"
         type: string
         default: ""
+      research_scope:
+        description: "AI 조사 범위 (fill = 기존 식당 빈 칸 + 현장 인근 미개척 / site2km = 현장 2km 안 새 식당 / home15 = 숙소 걸어서 15분 안 새 식당 / all = 전부)"
+        type: choice
+        options: [fill, site2km, home15, all]
+        default: fill
+      research_limit:
+        description: "AI 조사: 이번에 조사할 최대 곳 수 (0 = 범위 전체)"
+        type: string
+        default: "10"
+      research_budget:
+        description: "AI 조사: 이번 실행 최대 사용 금액(달러). 넘기기 전에 멈춤"
+        type: string
+        default: "1"
+      research_compare:
+        description: "AI 조사: 처음 N곳은 Sonnet 혼자 조사도 같이 해서 결과 비교표 만들기 (0 = 안 함)"
+        type: string
+        default: "0"
       retry_run_id:
         description: "AI 단계만 다시 돌리기: 실패한 실행의 Run ID (주소의 runs/ 뒤 숫자). 비워 두면 처음부터 실행. 수집 결과는 3일간 보관"
         type: string
@@ -34,7 +51,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 360          # GitHub 무료 실행기 최대 6시간. AI 조사는 320분에 스스로 멈추고 저장·반영까지 마침
     env:
       TZ: Asia/Seoul
       PYTHONUNBUFFERED: "1"
@@ -49,6 +66,10 @@ jobs:
       FORCE_FLAG: ${{ inputs.force && '--force' || '' }}
       RETRY_RUN_ID: ${{ inputs.retry_run_id || '' }}
       NEW_LIMIT: ${{ inputs.new_limit || '' }}
+      R_SCOPE: ${{ inputs.research_scope || 'fill' }}
+      R_LIMIT: ${{ inputs.research_limit || '10' }}
+      R_BUDGET: ${{ inputs.research_budget || '1' }}
+      R_COMPARE: ${{ inputs.research_compare || '0' }}
 
     steps:
       - name: 실행일 확인
@@ -70,6 +91,14 @@ jobs:
           if [ -z "$SITE_PASSCODE" ]; then missing="$missing SITE_PASSCODE"; fi
           if [ "$mode" != "mock" ] && [ -z "$SITE_PRIVATE_YML" ]; then missing="$missing SITE_PRIVATE_YML"; fi
           if [ "$mode" = "export" ] && [ -z "$DATA_GO_KR_KEY" ]; then missing="$missing DATA_GO_KR_KEY"; fi
+          research="none"
+          if [ "$mode" = "research_estimate" ] || [ "$mode" = "research" ] || [ "$mode" = "research_pilot" ]; then
+            if [ -z "$DATA_GO_KR_KEY" ]; then missing="$missing DATA_GO_KR_KEY"; fi
+            if [ "$mode" != "research_estimate" ] && [ -z "$ANTHROPIC_API_KEY" ]; then missing="$missing ANTHROPIC_API_KEY"; fi
+            if [ "$mode" = "research" ]; then research="run"; elif [ "$mode" = "research_pilot" ]; then research="pilot"; else research="estimate"; fi
+            mode="export"                     # 후보 목록부터 뽑음 (검색·AI 없이)
+          fi
+          echo "research=$research" >> "$GITHUB_OUTPUT"
           if [ "$mode" = "free" ]; then
             if [ -n "$DATA_GO_KR_KEY" ]; then mode="public"; else mode="curated"; fi
             echo "무료 갱신: 후기 검색(Tavily)·AI 채점(Claude)을 호출하지 않습니다."
@@ -131,6 +160,40 @@ jobs:
           name: candidates-enc
           path: data/raw/candidates.enc.json
           retention-days: 7
+
+      - name: AI 조사 (견적 또는 실행 — 장부는 한 곳마다 저장)
+        id: research
+        if: steps.gate.outputs.run == 'true' && steps.mode.outputs.research != 'none'
+        run: |
+          r="${{ steps.mode.outputs.research }}"
+          if [ "$r" = "estimate" ]; then
+            python scripts/research.py --scope "$R_SCOPE" --limit 0 --estimate
+          elif [ "$r" = "pilot" ]; then
+            python scripts/research.py --scope all --pilot 5 --budget 0.5 --compare "$R_COMPARE"
+          else
+            python scripts/research.py --scope "$R_SCOPE" --limit "$R_LIMIT" --budget "$R_BUDGET" --compare "$R_COMPARE"
+          fi
+
+      - name: 조사 반영 — 공공데이터 목록 다시 수집
+        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && hashFiles('data/research.enc.json') != ''
+        run: python scripts/collect_apis.py --public-only
+
+      - name: 조사 반영 — 채점 · 암호화
+        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot') && hashFiles('data/raw/collected.json') != ''
+        run: python scripts/screen_with_llm.py
+
+      - name: 조사 반영 — 저장소 반영 (조사 장부는 실패해도 저장)
+        if: always() && steps.gate.outputs.run == 'true' && (steps.mode.outputs.research == 'run' || steps.mode.outputs.research == 'pilot')
+        run: |
+          git config user.name "guide-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research.enc.json data/restaurants.enc.json data/changes.enc.json data/state.enc.json data/public_meta.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "AI 조사 반영 ($R_SCOPE, 최대 ${R_LIMIT}곳 / \$${R_BUDGET})"
+            git push
+          fi
 
       - name: 수집 결과 암호화 보관 (AI 단계 실패 시 재사용)
         if: steps.gate.outputs.run == 'true' && env.RETRY_RUN_ID == '' && steps.mode.outputs.export != 'true'
