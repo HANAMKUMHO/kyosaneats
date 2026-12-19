@@ -16,7 +16,8 @@ from common import DATA, haversine_m, read_json, write_json
 
 log = logging.getLogger("research")
 PATH = DATA / "research.enc.json"
-NEGATIVE = {"delivery", "closed", "none", "not_restaurant", "filtered"}
+# 목록에서 빼는 판정. none(인터넷에서 못 찾음)은 빼지 않음 — 후기가 없을 뿐 실제로 있는 가게일 수 있어서 '미탐색'으로 남김
+NEGATIVE = {"delivery", "closed", "not_restaurant", "filtered"}
 
 
 def empty() -> dict:

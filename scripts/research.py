@@ -42,7 +42,7 @@ DEFAULTS = {
     "collect_model": "claude-haiku-5-5",
     "verify_model": "claude-sonnet-5-5",
     "ws_tool": "web_search_20250305",
-    "exist_searches": 1,
+    "exist_searches": 2,         # 1번째 검색에서 못 찾으면 다른 검색어로 1번 더 (찾으면 1번으로 끝)
     "collect_searches": 2,
     "refresh_months": 6,
     "site_m": 2000,
@@ -55,7 +55,7 @@ DEFAULTS = {
     "prices": {"claude-haiku-5-5": {"in": 0.10, "out": 0.50, "in_long": 0.50, "out_long": 2.50, "long_over": 100000},
                "claude-sonnet-5-5": {"in": 2.0, "out": 10.0}, "search": 0.01},
     # 견적용 평균 (장부에 실제 기록이 10건 넘게 쌓이면 실제 평균으로 바뀜)
-    "est": {"exist": 0.012, "deep": 0.040, "fill": 0.040, "survive": 0.6},
+    "est": {"exist": 0.018, "deep": 0.040, "fill": 0.040, "survive": 0.6},
 }
 
 BAN_SRC = ("place.naver", "map.naver", "map.kakao", "place.map.kakao", "kimcaddie", "localmap", "duli.co.kr", "jidoro",
@@ -247,7 +247,8 @@ COMMON_RULES = """규칙
 - 체험단·협찬·광고 글은 ad=true 로 표시한다."""
 
 SYS_EXIST = f"""너는 경기도 하남시 식당 목록에서 '지금 손님이 가서 앉아 먹을 수 있는 가게인지'만 확인하는 담당이다.
-web_search 를 1번만 쓴다. 검색어는 '가게이름 + 도로명(또는 동) + 하남' 형태로 한다. 그 결과만 보고 record_exist 도구로 답한다.
+web_search 는 최대 2번 쓴다. 1번째 검색어는 '가게이름 + 도로명(또는 동) + 하남'. 여기서 같은 가게가 확인되면 더 검색하지 않는다.
+못 찾았을 때만 2번째로 '가게이름 + 하남 + 동 이름' 또는 전화번호로 다시 찾는다. 그 결과만 보고 record_exist 도구로 답한다.
 판정
 - dinein: 최근 1년 안 날짜의 방문 후기·가게 프로필(영업시간·메뉴)·매장 좌석 언급 등 매장에서 먹은 흔적이 있고, 주소나 전화가 입력과 맞는다.
 - delivery: 배달앱·배달 전용 흔적만 있고 매장 식사 흔적이 없다.
@@ -351,8 +352,14 @@ def soft_skip(row: dict, why: str, today: dt.date) -> str | None:
     return None
 
 
+CORP = re.compile(r"주식회사|\(주\)|㈜|유한회사|농업회사법인")
+NOT_FOOD_BIZ = re.compile(r"세라믹|산업|건설|건축|엔지니어링|물산|상사|테크|전자|기계|철강|인테리어|부동산|중개|물류|운수|개발")
+
+
 def prefilter(row: dict, unit_count: dict, unit_cats: dict, phone_count: dict | None = None) -> str | None:
     cat, name, addr = row.get("category") or "", row.get("name") or "", row.get("address") or ""
+    if CORP.search(name) and NOT_FOOD_BIZ.search(CORP.sub("", name)):
+        return "식당이 아닌 회사 이름(구내식당 등)"
     if NOT_EAT_CAT.search(cat):
         return "카페·제과 등 식사 외 업종"
     if NOT_EAT_NAME.search(name):
@@ -383,7 +390,9 @@ PICK_NAMES = _pick_names()
 def build_targets(scope: str, rows: list[dict], curated: list[dict], led: dict, cfg: dict, rc: dict) -> tuple[list[dict], collections.Counter]:
     today = now_kst().date()
     items = led.get("items", {})
+    # '못 찾음(none)'은 검색 2번 방식(rv 2)으로 확인한 것만 믿음 — 예전 1번 검색 결과는 다시 조사
     fresh = lambda key: key in items and items[key].get("verdict") not in (None, "error") \
+        and not (items[key].get("verdict") == "none" and int(items[key].get("rv") or 1) < 2) \
         and months_since(items[key].get("checked"), today) < int(rc["refresh_months"])
     cur_names = {core_name(c["name"]) for c in curated}
     def is_curated(r):
@@ -631,7 +640,7 @@ class Runner:
     def new_place(self, t: dict) -> dict:
         r = t["row"]
         e = {"key": t["key"], "kind": "new", "src_id": r["src_id"], "name": r["name"], "address": r["address"],
-             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"]}
+             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"], "rv": 2}
         if t.get("drop"):
             e.update(verdict="filtered", note=t["drop"])
             return e
@@ -661,7 +670,7 @@ class Runner:
     def fill(self, t: dict) -> dict:
         c = t["cur"]
         e = {"key": t["key"], "kind": "fill", "target": c["id"], "name": c["name"], "need": t["need"],
-             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"]}
+             "checked": now_kst().date().isoformat(), "usd_parts": {}, "why": t["why"], "rv": 2}
         cat = f"{(c.get('category') or {}).get('main', '')} > {(c.get('category') or {}).get('sub', '')}"
         ev, u2 = self.collect(c["name"], c["address"], cat, c.get("phone"), t["need"], [])
         v, u3 = self.verify(c["name"], c["address"], cat, c.get("phone"), ev, fill=t["need"])
@@ -689,6 +698,94 @@ def fmt_brief(p: dict | None) -> str:
     return " · ".join(bits)
 
 
+# ════════════════════════════════════════════════════════════
+#  돈 안 새게: 시험 운행 합격 관문 · 실행 중 자동 차단
+# ════════════════════════════════════════════════════════════
+FOUND = {"real", "delivery", "closed", "not_restaurant"}   # 인터넷에서 '같은 가게'로 확인된 판정 (none·error 는 못 찾음)
+PILOT_FILL_MAX = 3            # 시험 운행에 섞는 빈 칸 채우기 최대 수
+PILOT_MIN_NEW = 10            # 새 가게 판정에 필요한 최소 표본
+PILOT_MIN_FOUND = 0.25        # 새 가게 중 인터넷에서 확인되는 비율이 이보다 낮으면 불합격
+PILOT_MAX_ERR = 0.2           # 오류 비율이 이보다 높으면 불합격
+PILOT_VALID_DAYS = 30         # 합격 유효 기간
+BREAK_AFTER = 30              # 본 실행: 새 가게 30곳 조사 후부터 감시
+BREAK_FOUND = 0.15            # 본 실행: 확인 비율이 이 아래로 떨어지면 멈춤
+BREAK_ERR = 0.3               # 본 실행: 오류 비율이 이 위로 올라가면 멈춤 (10곳 이후)
+
+
+def spread(items: list, n: int) -> list:
+    """목록 전체에서 고르게 n개 (앞에서부터 n개가 아니라)."""
+    if n <= 0 or not items:
+        return []
+    if n >= len(items):
+        return list(items)
+    step = len(items) / n
+    return [items[int(i * step + step / 2)] for i in range(n)]
+
+
+def judge_pilot(run_items: list[dict]) -> dict:
+    new = [e for e in run_items if e.get("kind") == "new" and e.get("verdict") != "filtered"]
+    fills = [e for e in run_items if e.get("kind") == "fill"]
+    n, found = len(new), sum(1 for e in new if e.get("verdict") in FOUND)
+    err = sum(1 for e in run_items if e.get("verdict") == "error")
+    fill_ok = sum(1 for e in fills if e.get("verdict") == "filled")
+    pv = {"new_n": n, "new_found": found, "new_real": sum(1 for e in new if e.get("verdict") == "real"),
+          "found_rate": (found / n) if n else 0.0, "err": err, "fill_n": len(fills), "fill_ok": fill_ok, "reasons": []}
+    total = len(run_items) or 1
+    if err / total > PILOT_MAX_ERR:
+        pv["reasons"].append(f"오류가 {err}곳({err / total:.0%}) — API 키·모델·사용 한도를 확인하세요")
+    if n >= PILOT_MIN_NEW:
+        if pv["found_rate"] < PILOT_MIN_FOUND:
+            pv["reasons"].append(f"새 가게를 인터넷에서 확인한 비율이 {pv['found_rate']:.0%}로 기준({PILOT_MIN_FOUND:.0%}) 미만 — "
+                                 "이대로 돌리면 대부분 '못 찾음'으로 끝나 돈만 씁니다")
+    elif n:
+        pv["reasons"].append(f"새 가게 표본이 {n}곳뿐이라 판단 불가 — 시험 곳 수를 늘리세요(최소 {PILOT_MIN_NEW}곳)")
+    elif fills and fill_ok == 0:
+        pv["reasons"].append("빈 칸 채우기를 하나도 성공하지 못함")
+    elif not fills:
+        pv["reasons"].append("조사한 곳이 없음")
+    pv["pass"] = not pv["reasons"]
+    if pv["pass"]:
+        pv["reasons"].append("기준 통과: 확인 비율·오류 비율 정상")
+    return pv
+
+
+def pilot_gate(led: dict, scope: str, force: bool) -> str | None:
+    """본 실행 전 확인. 문제가 있으면 막는 이유(문자열), 통과면 None."""
+    if force:
+        log.warning("시험 운행 확인을 건너뜁니다(--force).")
+        return None
+    pv = (led.get("pilot") or {}).get(scope) or (led.get("pilot") or {}).get("all")
+    if not pv:
+        return f"범위 `{scope}` 시험 운행 기록이 없습니다. 먼저 mode: research_pilot (같은 범위)을 실행하세요."
+    try:
+        age = (now_kst() - dt.datetime.fromisoformat(pv["at"])).days
+    except Exception:
+        age = 999
+    if age > PILOT_VALID_DAYS:
+        return f"시험 운행이 {age}일 전이라 만료됐습니다({PILOT_VALID_DAYS}일). 시험 운행을 다시 하세요."
+    if not pv.get("pass"):
+        return "최근 시험 운행이 불합격입니다: " + " / ".join(pv.get("reasons") or [])
+    return None
+
+
+def pilot_status(led: dict, scope: str) -> list[str]:
+    pv = (led.get("pilot") or {}).get(scope) or (led.get("pilot") or {}).get("all")
+    if not pv:
+        return ["", f"- 시험 운행 기록(범위 `{scope}`): 없음 → 본 실행 전에 research_pilot 필요"]
+    return ["", f"- 최근 시험 운행(범위 `{scope}`): {pv.get('at', '')[:16]} · {'합격' if pv.get('pass') else '불합격'} · "
+                f"확인 비율 {pv.get('found_rate', 0):.0%} · 남은 예상 ${pv.get('est_rest', 0):.1f}~${pv.get('est_hi', 0):.1f}"]
+
+
+def breaker(state: dict) -> str | None:
+    """본 실행 중 자동 차단: 돈이 헛으로 나가는 흐름이면 멈춤 (그때까지 결과는 저장됨)."""
+    if state["new_n"] >= BREAK_AFTER and state["new_found"] / state["new_n"] < BREAK_FOUND:
+        return (f"자동 중단: 새 가게 {state['new_n']}곳 중 {state['new_found']}곳만 확인({state['new_found'] / state['new_n']:.0%}) — "
+                "검색으로 가게를 거의 못 찾아 돈 낭비 방지로 멈춤")
+    if state["done"] >= 10 and state["err"] / state["done"] > BREAK_ERR:
+        return f"자동 중단: 오류 {state['err']}곳 / {state['done']}곳 — API 상태를 확인하세요"
+    return None
+
+
 def main() -> None:
     setup_logging()
     ap = argparse.ArgumentParser()
@@ -698,7 +795,8 @@ def main() -> None:
     ap.add_argument("--estimate", action="store_true", help="API 호출 없이 대상 수·예상 비용만")
     ap.add_argument("--compare", type=int, default=0, help="처음 N곳은 Sonnet 혼자 조사도 함께 해 보고서로 비교")
     ap.add_argument("--max-minutes", type=float, default=None, help="이 시간(분)이 지나면 새 조사를 멈추고 저장")
-    ap.add_argument("--pilot", type=int, default=0, help="시험 운행: 빈 칸 채우기·새 가게를 섞어 N곳만 조사하고 실제 단가로 전체 비용을 다시 계산")
+    ap.add_argument("--pilot", type=int, default=0, help="시험 운행: 범위 안에서 고르게 N곳만 조사 → 합격해야 본 실행 가능")
+    ap.add_argument("--force", action="store_true", help="시험 운행 합격 없이 본 실행 (권장 안 함)")
     args = ap.parse_args()
 
     cfg = load_config()
@@ -716,13 +814,16 @@ def main() -> None:
     targets, stats = build_targets(args.scope, rows, curated_all, led, cfg, rc)
     est = averages(led, rc)
     usd_all, n_new, n_fill = estimate(targets, est)
-    if args.pilot:                                      # 시험 운행: 두 경로(빈 칸 채우기·새 가게)를 모두 써 보도록 섞어서 고름
+    gate_msg = None
+    if args.pilot:                                      # 시험 운행: 범위 전체에서 고르게 뽑음 (앞쪽만 뽑으면 한 동네 결과만 보게 됨)
         fills = [t for t in targets if t["kind"] == "fill"]
         news = [t for t in targets if t["kind"] == "new" and not t.get("drop")]
-        k = min(len(fills), max(1, args.pilot // 2)) if fills else 0
-        work = fills[:k] + news[: args.pilot - k]
+        k = min(len(fills), PILOT_FILL_MAX if news else args.pilot)
+        work = fills[:k] + spread(news, args.pilot - k)
     else:
         work = targets[: args.limit] if args.limit else targets
+        if not args.estimate:
+            gate_msg = pilot_gate(led, args.scope, args.force)
     usd_run, _, _ = estimate(work, est)
     summary = [f"## AI 조사 — 범위 `{args.scope}`", "",
                f"- 대상: 새 가게 {n_new}곳(무료 거르기 후) · 빈 칸 채우기 {n_fill}곳 → 전체 예상 **${usd_all:.1f}**",
@@ -731,8 +832,12 @@ def main() -> None:
                "- 제외·건너뜀: " + (", ".join(f"{k} {v}" for k, v in stats.items() if k not in ("새 가게", "빈 칸 채우기")) or "없음"), ""]
     log.info("\n".join(summary))
     if args.estimate:
-        write_summary(summary + ["(견적만 — API 호출 없음, 0원)"])
+        write_summary(summary + ["(견적만 — API 호출 없음, 0원)"] + pilot_status(led, args.scope))
         return
+    if gate_msg:                                         # 시험 운행 합격 전에는 본 실행을 막음 (API 호출 0번)
+        write_summary(summary + ["### ⛔ 본 실행을 시작하지 않았습니다 (사용 금액 0원)", f"- {gate_msg}"] + pilot_status(led, args.scope))
+        log.error(gate_msg)
+        sys.exit(3)                                      # 3 = 관문에서 막힘 (워크플로가 뒤 단계를 건너뜀)
 
     key = os.environ.get("ANTHROPIC_API_KEY", "")
     if not key:
@@ -744,7 +849,7 @@ def main() -> None:
         raise SystemExit(f"설정 오류로 시작하지 않습니다(사용 금액 0에 가까움): {e}")
     runner = Runner(api, rc, load_rubric())
     lock = threading.Lock()
-    state = {"reserved": 0.0, "stop": None, "done": 0, "cfg_err": 0}
+    state = {"reserved": 0.0, "stop": None, "done": 0, "cfg_err": 0, "new_n": 0, "new_found": 0, "err": 0}
     lines, cmp_rows, verdicts = [], [], collections.Counter()
     led.setdefault("items", {})
     budget = float(args.budget)
@@ -778,6 +883,15 @@ def main() -> None:
                 state["done"] += 1
                 ledger.save(led, code)                                   # 한 곳마다 저장
                 state["cfg_err"] = 0
+                if e.get("verdict") == "error":
+                    state["err"] += 1
+                if t["kind"] == "new" and e.get("verdict") != "filtered":
+                    state["new_n"] += 1
+                    state["new_found"] += e.get("verdict") in FOUND
+                if not args.pilot and not state["stop"]:
+                    trip = breaker(state)
+                    if trip:
+                        state["stop"] = trip
             return e, c, api.usd - u0
         except ConfigError as ex:
             with lock:
@@ -839,12 +953,26 @@ def main() -> None:
         ex_n = len(parts["exist"])
         if ex_n:
             real["survive"] = len(parts["deep"]) / ex_n
+        if ex_n < 5:                                  # 표본이 적으면 통과율은 기본값(60%)으로 계산 (0%로 계산하면 비용이 너무 낮게 나옴)
+            real["survive"] = est["survive"]
         rest = [t for t in targets if t["key"] not in led["items"]]
         u_rest, n_new_r, n_fill_r = estimate(rest, real)
-        res += ["", "### 시험 운행 결과로 다시 계산한 비용",
-                f"- 실제 단가: 실존 확인 ${real['exist']:.4f} · 정밀 조사 ${real['deep']:.4f} · 빈 칸 채우기 ${real['fill']:.4f} · 통과율 {real['survive']:.0%} (시험 {state['done']}곳 기준이라 오차 큼)",
-                f"- 남은 대상(범위 `{args.scope}`): 새 가게 {n_new_r}곳 · 빈 칸 채우기 {n_fill_r}곳 → 약 **${u_rest:.1f}**",
-                "- 위 표의 정보가 맞는지 몇 곳 직접 확인한 뒤 mode: research 로 넘어가세요."]
+        u_hi = n_new_r * (real["exist"] + max(real["survive"], 0.7) * real["deep"]) + n_fill_r * real["fill"]
+        pv = judge_pilot(run_items)
+        pv.update(at=started.isoformat(timespec="seconds"), usd=round(api.usd, 4), est_rest=round(u_rest, 2),
+                  est_hi=round(u_hi, 2), n_rest_new=n_new_r, n_rest_fill=n_fill_r)
+        led.setdefault("pilot", {})[args.scope] = pv
+        ledger.save(led, code)
+        budget_hint = max(1, int(u_hi * 1.15 + 0.999))
+        res += ["", "### 시험 운행 판정: " + ("✅ 합격 — 본 실행(mode: research) 가능" if pv["pass"] else "❌ 불합격 — 본 실행이 막혀 있습니다"),
+                f"- 새 가게 {pv['new_n']}곳 중 인터넷에서 확인 {pv['new_found']}곳({pv['found_rate']:.0%}) · 실제 매장 {pv['new_real']}곳 · 오류 {pv['err']}곳"
+                + (f" · 빈 칸 채우기 {pv['fill_n']}곳 중 성공 {pv['fill_ok']}곳" if pv["fill_n"] else ""),
+                *[f"- {x}" for x in pv["reasons"]],
+                f"- 실제 단가: 실존 확인 ${real['exist']:.4f} · 정밀 조사 ${real['deep']:.4f} · 빈 칸 채우기 ${real['fill']:.4f} · 통과율 {real['survive']:.0%}",
+                f"- 남은 대상(범위 `{args.scope}`): 새 가게 {n_new_r}곳 · 빈 칸 채우기 {n_fill_r}곳 → 예상 **${u_rest:.1f} ~ ${u_hi:.1f}**",
+                (f"- 본 실행 권장 입력: research_scope `{args.scope}` · research_limit `0` · research_budget `{budget_hint}`" if pv["pass"]
+                 else "- 고칠 점을 확인한 뒤 시험 운행을 다시 하세요. 이미 조사한 곳은 다시 돈을 쓰지 않습니다."),
+                "- 표에서 '실제 매장(real)'으로 나온 곳 2~3개를 지도 앱으로 직접 확인해 보세요."]
     if cmp_rows:
         res += ["", "### 비교 시험: Haiku 수집 + Sonnet 검증 vs Sonnet 혼자", "| 가게 | Haiku+Sonnet | Sonnet 혼자 |", "|---|---|---|"] + cmp_rows
     log.info("\n".join(res[:3]))
